@@ -1041,7 +1041,7 @@ header::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height
 (function(){ const ph=e=>{ const im=e.target.closest&&e.target.closest('img'); return im&&!im.closest('a[href^="http"]'); };
   document.addEventListener('contextmenu',e=>{ if(ph(e)) e.preventDefault(); },true);
   document.addEventListener('dragstart',e=>{ if(e.target.closest&&e.target.closest('img')) e.preventDefault(); },true); })();</script>
-<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261129145034"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script><button type="button" id="toTop" aria-label="back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15L12 8L19 15"/></svg></button><script id="totop-js">(function(){var b=document.getElementById('toTop');if(!b)return;
+<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261129150743"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script><button type="button" id="toTop" aria-label="back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15L12 8L19 15"/></svg></button><script id="totop-js">(function(){var b=document.getElementById('toTop');if(!b)return;
 function upd(){var y=innerHeight-10;document.querySelectorAll('.pbar').forEach(function(p){var r=p.getBoundingClientRect(),bt=parseFloat(getComputedStyle(p).bottom);if(!isNaN(bt)&&r.height&&r.bottom>=innerHeight-bt-3&&r.top<y)y=r.top;});
  b.style.bottom=Math.max(10,innerHeight-y+8)+'px';b.classList.toggle('on',scrollY>260);}
 b.onclick=function(){scrollTo({top:0,behavior:'smooth'});};addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();</script><script id="ticks-js">(function(){var q=function(s){return document.querySelector(s)};
@@ -1140,7 +1140,7 @@ function check(){raf=0;var bars=document.querySelectorAll(".hb"),i,b,r,c,ct,top,
 document.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(check)},{passive:true,capture:true});
 setTimeout(check,300);
 })();</script>
-<script src="../lang.js?v=20261127b"></script>
+<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="../lang.js?v=20261127b"></script>
 <script id="morebar-js">(function(){document.querySelectorAll('.more.mbar').forEach(function(b){var g=document.getElementById(b.dataset.g),n=b.querySelector('.mn');if(g&&n)n.textContent='('+g.children.length+')';});})();</script>
 
 <style id="look-css">/* 28.11. Look-Audit */html body .cvb.more .mo .de{font-size:12px!important;letter-spacing:.12em!important}html body .cvb.more .mo .mn{font-size:12px!important}html body #ddlang button{font-size:12px!important}html body #updbtn,html body #homebtn{height:44px!important}html body .cvb.cvb.cvb.more.mbar{margin-top:0!important;background-size:100% 0,100% 0!important}html body .cvb.cvb.cvb.more:not(.mbar){background-size:100% 0,100% 0,auto!important}html body.mzv #toTop#toTop{opacity:0!important;pointer-events:none!important}
@@ -1151,6 +1151,8 @@ setTimeout(check,300);
 <!--tableiste--><style id="tableiste-css">
 /* Tab-Leiste unten, eine Seite pro Tab (wie PASSAGE 1170_tableiste.css) */
 header .logo{transform:translateY(-5px)}header .logo>span{position:relative}header .logo .tag{position:absolute;left:2px;top:calc(100% - 1px);font:600 11px/1 Carlito,Calibri,sans-serif;letter-spacing:.06em;color:#555;white-space:nowrap;font-style:normal;pointer-events:none}
+.enT{position:fixed;z-index:60;background:#333;color:#fff;font:600 13px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}.enT.on{opacity:1;transform:none}
+/* F5 Tippflaechen & Kontrast */#ddlang button{position:relative}#ddlang button::after{content:"";position:absolute;top:-1px;bottom:-5px;left:-6px;right:-3px}#ddlang button[data-l="en"]::after{left:-3px;right:-6px}#ddlang button[data-l="en"]{opacity:1!important;color:#757571}header .logo::after{content:"";position:absolute;left:0;right:0;top:-3px;bottom:-3px}a[href^="tel:"]::after,a[href^="mailto:"]::after{top:-13px;bottom:-13px}#us a[href^="tel:"]::after{top:-11px;bottom:-1px}#us a[href^="mailto:"]::after{top:-1px;bottom:-11px}#legal a[href^="tel:"]::after,#legal a[href^="mailto:"]::after{top:-15px;bottom:-15px}#zin,#zout,#zhome,#toTop{position:relative}#zin::before,#zout::before,#zhome::before,#toTop::before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;bottom:-4px}#zin::before{bottom:-2px}#zout::before{top:-2px}#toTop::before{left:-5px;right:-5px;top:-5px;bottom:-5px}body.tabs #toTop{position:fixed}.ucr{color:#666}
 body.tabs .hb,body.tabs .pbar,body.tabs .sbar,body.tabs .bar,body.tabs.stack::after{display:none!important}
 body.tabs main{padding-top:var(--head)!important;padding-bottom:84px!important}
 body.tabs main>section.pg{scroll-snap-align:none;margin-top:0!important}
@@ -1293,6 +1295,12 @@ body.tabs #toTop{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
  /* Zeile unter dem Logo (Steuart: nur „Architektur & Design“) */
  const lg=document.querySelector('header .logo>span');if(lg&&!lg.querySelector('.tag')){const tg=document.createElement('em');tg.className='tag';lg.appendChild(tg);
   const tw=()=>{tg.textContent=de()?'Architektur & Design':'Architecture & Design';};tw();new MutationObserver(tw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
+  /* EN vorerst aus: Knopf bleibt als Erinnerung, zeigt kurz einen Hinweis */
+ let tst;document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ddlang button[data-l="en"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+  if(!tst){tst=document.createElement('div');tst.className='enT';tst.setAttribute('role','status');tst.textContent='English version coming soon';document.body.appendChild(tst);}
+  const r=b.getBoundingClientRect();tst.style.top=(r.bottom+6)+'px';tst.style.right=Math.max(8,innerWidth-r.right-4)+'px';tst.classList.add('on');clearTimeout(tst._t);tst._t=setTimeout(()=>tst.classList.remove('on'),2600);},true);
+  /* deutsche Bildschirmleser-Texte (App vorerst nur Deutsch) */
+ const AL={zin:'hineinzoomen',zout:'herauszoomen',zhome:'zurück zur Startansicht',toTop:'nach oben'};const al=()=>{for(const id in AL){const e=$(id);if(e&&e.getAttribute('aria-label')!==AL[id])e.setAttribute('aria-label',AL[id]);}};al();setTimeout(al,1500);
  window.daseinTab=k=>go(k,k,false);
 })();
 </script><!--/tableiste--></body>

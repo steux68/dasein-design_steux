@@ -10,6 +10,8 @@ s=re.sub(re.escape(A)+'.*?'+re.escape(B),'',s,flags=re.S)
 CSS=r'''
 /* Tab-Leiste unten, eine Seite pro Tab (wie PASSAGE 1170_tableiste.css) */
 header .logo{transform:translateY(-5px)}header .logo>span{position:relative}header .logo .tag{position:absolute;left:2px;top:calc(100% - 1px);font:600 11px/1 Carlito,Calibri,sans-serif;letter-spacing:.06em;color:#555;white-space:nowrap;font-style:normal;pointer-events:none}
+.enT{position:fixed;z-index:60;background:#333;color:#fff;font:600 13px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}.enT.on{opacity:1;transform:none}
+/* F5 Tippflaechen & Kontrast */#ddlang button{position:relative}#ddlang button::after{content:"";position:absolute;top:-1px;bottom:-5px;left:-6px;right:-3px}#ddlang button[data-l="en"]::after{left:-3px;right:-6px}#ddlang button[data-l="en"]{opacity:1!important;color:#757571}header .logo::after{content:"";position:absolute;left:0;right:0;top:-3px;bottom:-3px}a[href^="tel:"]::after,a[href^="mailto:"]::after{top:-13px;bottom:-13px}#us a[href^="tel:"]::after{top:-11px;bottom:-1px}#us a[href^="mailto:"]::after{top:-1px;bottom:-11px}#legal a[href^="tel:"]::after,#legal a[href^="mailto:"]::after{top:-15px;bottom:-15px}#zin,#zout,#zhome,#toTop{position:relative}#zin::before,#zout::before,#zhome::before,#toTop::before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;bottom:-4px}#zin::before{bottom:-2px}#zout::before{top:-2px}#toTop::before{left:-5px;right:-5px;top:-5px;bottom:-5px}body.tabs #toTop{position:fixed}.ucr{color:#666}
 body.tabs .hb,body.tabs .pbar,body.tabs .sbar,body.tabs .bar,body.tabs.stack::after{display:none!important}
 body.tabs main{padding-top:var(--head)!important;padding-bottom:84px!important}
 body.tabs main>section.pg{scroll-snap-align:none;margin-top:0!important}
@@ -154,9 +156,18 @@ JS=r'''
  /* Zeile unter dem Logo (Steuart: nur „Architektur & Design“) */
  const lg=document.querySelector('header .logo>span');if(lg&&!lg.querySelector('.tag')){const tg=document.createElement('em');tg.className='tag';lg.appendChild(tg);
   const tw=()=>{tg.textContent=de()?'Architektur & Design':'Architecture & Design';};tw();new MutationObserver(tw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
+  /* EN vorerst aus: Knopf bleibt als Erinnerung, zeigt kurz einen Hinweis */
+ let tst;document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ddlang button[data-l="en"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+  if(!tst){tst=document.createElement('div');tst.className='enT';tst.setAttribute('role','status');tst.textContent='English version coming soon';document.body.appendChild(tst);}
+  const r=b.getBoundingClientRect();tst.style.top=(r.bottom+6)+'px';tst.style.right=Math.max(8,innerWidth-r.right-4)+'px';tst.classList.add('on');clearTimeout(tst._t);tst._t=setTimeout(()=>tst.classList.remove('on'),2600);},true);
+  /* deutsche Bildschirmleser-Texte (App vorerst nur Deutsch) */
+ const AL={zin:'hineinzoomen',zout:'herauszoomen',zhome:'zurück zur Startansicht',toTop:'nach oben'};const al=()=>{for(const id in AL){const e=$(id);if(e&&e.getAttribute('aria-label')!==AL[id])e.setAttribute('aria-label',AL[id]);}};al();setTimeout(al,1500);
  window.daseinTab=k=>go(k,k,false);
 })();
 '''
+LS='<script src="../lang.js'
+PRE='<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script>'
+if PRE not in s and LS in s: s=s.replace(LS,PRE+LS,1)  # vorerst nur Deutsch (Steuart 29.11.)
 OLD="var t=q('.tk.t'),b=q('.tk.b'),m=q('.tk.m');if(!t||!b)return;"
 NEW="var t=q('.tk.t'),b=q('.tk.b'),m=q('.tk.m');if(!t||!b||document.body.classList.contains('tabs'))return;"
 if OLD in s: s=s.replace(OLD,NEW)  # altes Strich-Skript schweigt im Tab-Modus (sonst flackern die Striche)

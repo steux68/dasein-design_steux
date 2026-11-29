@@ -1,0 +1,1 @@
+a[href*="openstreetmap"]{position:relative}a[href*="openstreetmap"]::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:44px;transform:translateY(-50%)}

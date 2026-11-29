@@ -1041,7 +1041,7 @@ header::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height
 (function(){ const ph=e=>{ const im=e.target.closest&&e.target.closest('img'); return im&&!im.closest('a[href^="http"]'); };
   document.addEventListener('contextmenu',e=>{ if(ph(e)) e.preventDefault(); },true);
   document.addEventListener('dragstart',e=>{ if(e.target.closest&&e.target.closest('img')) e.preventDefault(); },true); })();</script>
-<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261129140915"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script><button type="button" id="toTop" aria-label="back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15L12 8L19 15"/></svg></button><script id="totop-js">(function(){var b=document.getElementById('toTop');if(!b)return;
+<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261129141833"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script><button type="button" id="toTop" aria-label="back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15L12 8L19 15"/></svg></button><script id="totop-js">(function(){var b=document.getElementById('toTop');if(!b)return;
 function upd(){var y=innerHeight-10;document.querySelectorAll('.pbar').forEach(function(p){var r=p.getBoundingClientRect(),bt=parseFloat(getComputedStyle(p).bottom);if(!isNaN(bt)&&r.height&&r.bottom>=innerHeight-bt-3&&r.top<y)y=r.top;});
  b.style.bottom=Math.max(10,innerHeight-y+8)+'px';b.classList.toggle('on',scrollY>260);}
 b.onclick=function(){scrollTo({top:0,behavior:'smooth'});};addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();</script><script id="ticks-js">(function(){var q=function(s){return document.querySelector(s)};
@@ -1197,11 +1197,18 @@ body.tabs #services .more[data-g=g-svc]{display:none!important}
  transform:rotate(-90deg) translateY(44px);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
 .crail.on{transform:rotate(-90deg);opacity:1;pointer-events:auto}
 .crail img{height:20px;width:auto;display:block;flex:none}
+.crail img.mk{height:12px;margin-left:-2px}
+.crail span b{font-weight:700}
 .crail span{color:#c00010}
 .crail button{all:unset;position:relative;font-size:12px;font-weight:700;letter-spacing:.06em;color:#1a5fd0;background:#dfe9fa;padding:1px 8px 2px;line-height:1.2;cursor:pointer}
 .crail button::after{content:"";position:absolute;left:-8px;right:-8px;top:-14px;bottom:-14px}
 .crail button:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.crail{transition:none}}
+/* Kunden-Leitfäden ausblenden, bis die PDFs da sind (Steuart 29.11.) */
+body.tabs #downloads .body>p.lab.first,body.tabs #downloads .body>p.lab.first+p.intro,body.tabs #downloads ul.pdfs{display:none!important}
+/* Ende des Impressums: Käfer aufrecht über Logo & Copyright (wie PASSAGE) */
+#legal .finm img.finbug{display:block;height:110px!important;width:auto!important;max-width:none!important;margin:0 auto 8px!important}
+.finbugw{display:flex;justify-content:center}
 body.tabs #toTop{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 </style><script>
 (function(){
@@ -1218,7 +1225,7 @@ body.tabs #toTop{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
   downloads:'<path d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7l1.6-1.6"/>',
   contact:'<rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m3.5 6.5 8.5 7 8.5-7"/>'};
  const TABS=[['us','Über uns','About us'],['services','Leistungen','Services'],['projects','Projekte','Projects'],['downloads','Links','Links'],['contact','Kontakt','Contact']];
- const TIT={us:['Über uns','About us'],services:['Leistungen','Services'],projects:['Projekte','Projects'],downloads:['Downloads & Links','Downloads & links'],contact:['Kontakt','Contact'],legal:['Impressum','Impressum']};
+ const TIT={us:['Über uns','About us'],services:['Leistungen','Services'],projects:['Projekte','Projects'],downloads:['Links','Links'],contact:['Kontakt','Contact'],legal:['Impressum','Impressum']};
  const OF={start:'us',us:'us',services:'services',projects:'projects',downloads:'downloads',contact:'contact',legal:'contact'};
  /* Seitentitel */
  const heads=[];Object.keys(TIT).forEach(id=>{const sec=$(id);if(!sec)return;const host=sec.querySelector(':scope>.body')||sec;let h=host.querySelector(':scope>h2.secH');
@@ -1275,10 +1282,11 @@ body.tabs #toTop{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 
  /* Copyright-Leiste rechts auf der Titelseite */
  const cr=document.createElement('footer');cr.className='crail';
- cr.innerHTML='<img src="../img/steux.png" alt="steux" width="640" height="226"><span>© 2026 dasein-design &amp; steux</span><button type="button">[Impressum]</button>';
+ cr.innerHTML='<img src="../img/dd-kaefer.webp" alt="" width="300" height="135"><img class="mk" src="../img/m-mark.png" alt="" width="200" height="200"><span>© 2026 dasein<b>-design</b></span><button type="button">[Impressum]</button>';
  document.body.appendChild(cr);cr.querySelector('button').addEventListener('click',()=>go('contact','legal',false));
  function crail(){const st=$('start'),w=$('wonder');const on=tab==='us'&&st&&!(w&&!w.hidden)&&st.getBoundingClientRect().bottom>innerHeight*.6;cr.classList.toggle('on',!!on);}
  setTimeout(crail,900);addEventListener('scroll',crail,{passive:true});setInterval(crail,700);
+ const fin=document.querySelector('#legal .finm');if(fin&&!fin.querySelector('.finbugw')){const w=document.createElement('div');w.className='finbugw';w.innerHTML='<img class="finbug" src="../img/m-bug-up.webp" alt="" loading="lazy">';fin.prepend(w);}
  window.daseinTab=k=>go(k,k,false);
 })();
 </script><!--/tableiste--></body>

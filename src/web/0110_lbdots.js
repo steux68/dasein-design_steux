@@ -1,0 +1,1 @@
+document.getElementById("lbdots")&&document.getElementById("lbdots").addEventListener("click",e=>{ const i=e.target.closest("i"); if(i){ const b=document.querySelector("#lbst button[data-k='"+i.dataset.k+"']"); if(b) b.click(); } });

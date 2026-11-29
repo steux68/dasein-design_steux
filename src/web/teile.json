@@ -1,0 +1,146 @@
+[
+ {
+  "art": "html",
+  "text": "<!doctype html>\n<html lang=\"de\">\n<head>"
+ },
+ {
+  "art": "script",
+  "datei": "0010_hash-impressum.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "script",
+  "datei": "0020_handy-weiterleitung.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "html",
+  "datei": "0030_kopf.html"
+ },
+ {
+  "art": "script",
+  "datei": "0040_sw-reg.js",
+  "tag": "<script id=\"sw-reg\">"
+ },
+ {
+  "art": "html",
+  "datei": "0050_kopf-meta.html"
+ },
+ {
+  "art": "style",
+  "datei": "0060_basis.css",
+  "tag": "<style>"
+ },
+ {
+  "art": "html",
+  "text": "\n"
+ },
+ {
+  "art": "style",
+  "datei": "0070_a11y-css.css",
+  "tag": "<style id=\"a11y-css\">"
+ },
+ {
+  "art": "html",
+  "datei": "0080_seite.html"
+ },
+ {
+  "art": "script",
+  "datei": "0090_app.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "html",
+  "text": "\n"
+ },
+ {
+  "art": "script",
+  "datei": "0100_wunder.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "script",
+  "datei": "0110_lbdots.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "script",
+  "datei": "0120_lebenslauf.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "script",
+  "datei": "0130_herz.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "script",
+  "datei": "0140_links-neuer-tab.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "html",
+  "text": "<!--fromphone-->"
+ },
+ {
+  "art": "script",
+  "datei": "0150_impressum.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "script",
+  "datei": "0160_popup-schalter.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "style",
+  "datei": "0170_fotoschutz.css",
+  "tag": "<style>"
+ },
+ {
+  "art": "html",
+  "text": "\n"
+ },
+ {
+  "art": "script",
+  "datei": "0180_fotoschutz.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "html",
+  "text": "\n"
+ },
+ {
+  "art": "script",
+  "datei": "0190_a11y-js.js",
+  "tag": "<script id=\"a11y-js\">"
+ },
+ {
+  "art": "html",
+  "text": "\n"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"de-only\">",
+  "datei": "0195_de-only.js"
+ },
+ {
+  "art": "script",
+  "tag": "<script src=\"lang.js?v={{VERSION}}\">",
+  "text": ""
+ },
+ {
+  "art": "style",
+  "tag": "<style id=\"en-hinweis-css\">",
+  "datei": "0200_en-hinweis.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"en-hinweis-js\">",
+  "datei": "0210_en-hinweis.js"
+ },
+ {
+  "art": "html",
+  "text": "\n</body>\n</html>\n"
+ }
+]

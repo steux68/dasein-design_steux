@@ -50,6 +50,17 @@ body.tabs #services p.lab{display:none}
 body.tabs #services .cut{max-height:none!important}
 body.tabs #services .cut::after{display:none!important}
 body.tabs #services .more[data-g=g-svc]{display:none!important}
+/* Copyright senkrecht rechts, nur auf der Titelseite (wie PASSAGE): Käfer, Credit, [Impressum]; fliegt herein */
+.crail{--cw:250px;position:fixed;right:calc(18px - var(--cw) / 2);bottom:calc(84px + 72px + var(--cw) / 2 - 12px);width:var(--cw);height:24px;z-index:30;
+ display:flex;align-items:center;justify-content:flex-start;gap:8px;white-space:nowrap;font:12px/1 Carlito,Calibri,Lato,sans-serif;
+ transform:rotate(-90deg) translateY(44px);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.crail.on{transform:rotate(-90deg);opacity:1;pointer-events:auto}
+.crail img{height:20px;width:auto;display:block;flex:none}
+.crail span{color:#c00010}
+.crail button{all:unset;position:relative;font-size:12px;font-weight:700;letter-spacing:.06em;color:#1a5fd0;background:#dfe9fa;padding:1px 8px 2px;line-height:1.2;cursor:pointer}
+.crail button::after{content:"";position:absolute;left:-8px;right:-8px;top:-14px;bottom:-14px}
+.crail button:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.crail{transition:none}}
 body.tabs #toTop{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 '''
 
@@ -85,7 +96,7 @@ JS=r'''
  const head=()=>{const h=document.querySelector('header');return h?h.getBoundingClientRect().bottom:0;};
  const toEl=(el,sm)=>{if(!el)return;scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-head()),behavior:sm?'smooth':'auto'});};
  function wonderOff(){const w=$('wonder');if(w&&!w.hidden){const s=$('wsw');if(s)s.click();}}
- function setTab(k){const ch=k!==document.body.dataset.tab;tab=k;document.body.dataset.tab=k;mark();if(window.AppBack)AppBack.sync();req();
+ function setTab(k){setTimeout(()=>{try{crail()}catch(e){}},0);const ch=k!==document.body.dataset.tab;tab=k;document.body.dataset.tab=k;mark();if(window.AppBack)AppBack.sync();req();
   /* eingeklappte Raster (.cut) messen sich bei resize neu; versteckte Seiten hatten Höhe 0 */
   if(ch)dispatchEvent(new Event('resize'));}
  /* Tab wählen; target = Abschnitt, zu dem gesprungen wird */
@@ -122,6 +133,13 @@ JS=r'''
  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);setInterval(req,1000);
  /* Start per Adresse (#projects …) */
  const H0=(location.hash||'').slice(1);if(H0 in OF&&H0!=='start'){go(OF[H0],H0,false);}else{document.body.dataset.tab='us';mark();}
+
+ /* Copyright-Leiste rechts auf der Titelseite */
+ const cr=document.createElement('footer');cr.className='crail';
+ cr.innerHTML='<img src="../img/steux.png" alt="steux" width="640" height="226"><span>© 2026 dasein-design &amp; steux</span><button type="button">[Impressum]</button>';
+ document.body.appendChild(cr);cr.querySelector('button').addEventListener('click',()=>go('contact','legal',false));
+ function crail(){const st=$('start'),w=$('wonder');const on=tab==='us'&&st&&!(w&&!w.hidden)&&st.getBoundingClientRect().bottom>innerHeight*.6;cr.classList.toggle('on',!!on);}
+ setTimeout(crail,900);addEventListener('scroll',crail,{passive:true});setInterval(crail,700);
  window.daseinTab=k=>go(k,k,false);
 })();
 '''

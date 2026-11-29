@@ -63,3 +63,5 @@ body.tabs #downloads .body>p.lab.first,body.tabs #downloads .body>p.lab.first+p.
 #legal .finm img.finbug{display:block;height:110px!important;width:auto!important;max-width:none!important;margin:0 auto 8px!important}
 .finbugw{display:flex;justify-content:center}
 body.tabs #toTop{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+
+/* Karte ohne Netz (Audit F15) */.mapw.nomap{height:auto!important;min-height:0!important;padding:14px 16px;background-image:var(--dh),var(--dh),var(--dv),var(--dv);background-position:left top,left bottom,left top,right top;background-size:100% 1px,100% 1px,1px 100%,1px 100%;background-repeat:no-repeat;font-size:14px;line-height:1.45}.mapw.nomap p{margin:0 0 6px}.mapw.nomap .dd{color:#d1000f;font-weight:400}.mapw.nomap .dd b{font-weight:700}.mapw.nomap .nmh{color:#666;font-size:12px}.mapw.nomap .nma{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#1a5fd0}

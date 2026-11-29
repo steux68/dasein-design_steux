@@ -6,11 +6,7 @@ header .logo{transform:translateY(-5px)}header .logo>span{position:relative}head
 body.tabs .hb,body.tabs .pbar,body.tabs .sbar,body.tabs .bar,body.tabs.stack::after{display:none!important}
 body.tabs main{padding-top:var(--head)!important;padding-bottom:84px!important}
 body.tabs main>section.pg{scroll-snap-align:none;margin-top:0!important}
-body.tabs[data-tab=us] main>section.pg:not(#start):not(#us),
-body.tabs[data-tab=services] main>section.pg:not(#services),
-body.tabs[data-tab=projects] main>section.pg:not(#projects),
-body.tabs[data-tab=downloads] main>section.pg:not(#downloads),
-body.tabs[data-tab=contact] main>section.pg:not(#contact):not(#legal){display:none!important}
+/* seit 29.11. abends: alle Seiten untereinander, man scrollt durch (Steuart); die Leiste springt nur */
 /* Titelseite allein bis zur Leiste */
 body.tabs #start{min-height:calc(var(--vh,100dvh) - var(--head) - 70px)!important;height:auto!important}
 .tabA{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:calc(min(100%,484px) - 14px);height:64px;z-index:44;box-sizing:content-box;
@@ -65,3 +61,6 @@ body.tabs #downloads .body>p.lab.first,body.tabs #downloads .body>p.lab.first+p.
 body.tabs #toTop{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 
 /* Karte ohne Netz (Audit F15) */.mapw.nomap{height:auto!important;min-height:0!important;padding:14px 16px;background-image:var(--dh),var(--dh),var(--dv),var(--dv);background-position:left top,left bottom,left top,right top;background-size:100% 1px,100% 1px,1px 100%,1px 100%;background-repeat:no-repeat;font-size:14px;line-height:1.45}.mapw.nomap p{margin:0 0 6px}.mapw.nomap .dd{color:#d1000f;font-weight:400}.mapw.nomap .dd b{font-weight:700}.mapw.nomap .nmh{color:#666;font-size:12px}.mapw.nomap .nma{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#1a5fd0}
+
+/* die letzte Seite reicht bis unten, damit „Kontakt“ oben anstehen kann */
+body.tabs #legal{min-height:calc(var(--vh,100vh) - var(--head,63px) - 84px)}

@@ -27,7 +27,7 @@
   let S=1, map=null;
   function fit(){
     const s=Math.min(innerWidth/1440,innerHeight/1024); S=s;
-    document.documentElement.style.setProperty('--s',s); document.documentElement.style.setProperty('--iz',1/Math.max(s,.6)); document.documentElement.style.setProperty('--cpf',s<.6?.6:1);   /* echte Schriftgröße; auf sehr kleinen Bildschirmen (Handy mit ?desktop=1) wird sie mit dem Plakat kleiner */
+    document.documentElement.style.setProperty('--s',s); document.documentElement.style.setProperty('--iz',1/Math.max(s,.7)); document.documentElement.style.setProperty('--cpf',s<.6?.6:1);   /* echte Schriftgröße; auf sehr kleinen Bildschirmen (Handy mit ?desktop=1) wird sie mit dem Plakat kleiner */
     /* light grey dashed guide lines and tick marks, drawn on a canvas over everything in whole screen pixels,
        so every line is exactly one pixel thin and every dash is the same length */
     const dpr=devicePixelRatio||1, cv=document.getElementById('gl');

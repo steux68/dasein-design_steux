@@ -1,10 +1,11 @@
 # Offline-Liste für sw.js (Audit F2, 29.11.2026, nach dem Muster von PASSAGE src/offline_liste.py).
+# Website: nur die Seite selbst (index.html), ihre Bilder werden beim ersten Ansehen gespeichert.
 # Sucht alle eigenen Dateien, die phone/index.html braucht (Bilder, Schrift, Code), und schreibt sie zwischen
 # /*LISTE*/ … /*ENDE*/ in sw.js. Neue Version im Cache-Namen, damit Handys den neuen Stand holen.
 # Aufruf aus dem Repo-Ordner: python3 tools/offline_liste.py
 import re, os, time
 page=open('phone/index.html',encoding='utf-8').read()
-SHELL=['phone/','phone/index.html','phone/common.js','lang.js','fonts.css','manifest.webmanifest',
+SHELL=['./','index.html','phone/','phone/index.html','phone/common.js','lang.js','fonts.css','manifest.webmanifest',
        'icon-192.png','icon-512.png','apple-touch-icon.png']
 SHELL=[u for u in SHELL if u.endswith('/') or os.path.isfile(u)]
 rest=set()

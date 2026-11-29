@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="dasein-design"><script id="sw-reg">if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});</script>
 
-<title>dasein-design · architecture + design · Wien</title>
-<meta property="og:type" content="website"><meta property="og:url" content="https://steux68.github.io/dasein-design_steux/"><meta property="og:title" content="dasein-design · architecture + design · Wien"><meta property="og:description" content="dasein-design is an architecture and design practice in Vienna (Wien), run by Cuong Tran-Viet and Steuart Harrison: projects, services, guides for clients and contact."><meta property="og:image" content="https://steux68.github.io/dasein-design_steux/img/share-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<title>dasein-design · Architektur &amp; Design · Wien</title>
+<meta property="og:type" content="website"><meta property="og:url" content="https://steux68.github.io/dasein-design_steux/"><meta property="og:title" content="dasein-design · Architektur &amp; Design · Wien"><meta property="og:description" content="dasein-design is an architecture and design practice in Vienna (Wien), run by Cuong Tran-Viet and Steuart Harrison: projects, services, guides for clients and contact."><meta property="og:image" content="https://steux68.github.io/dasein-design_steux/img/share-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="dasein-design is an architecture and design practice in Vienna (Wien), run by Cuong Tran-Viet and Steuart Harrison: projects, services, guides for clients and contact.">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="figma.css">
@@ -307,7 +307,7 @@ dialog.lb[open] .lbp{animation:lbin .3s ease-out both}
 
 /* ---- from the phone version (fromphone.py) ---- */
 .dd{color:#e30613}
-a[href^="tel:"]{color:#1e8e3e;text-decoration:none} a[href^="mailto:"]{color:#1a5fd0}
+a[href^="tel:"]{color:#167a32;text-decoration:none} a[href^="mailto:"]{color:#1a5fd0}
 .plab b{color:#e30613}
 /* beetle: new leader lines (the Figma ones are hidden) */
 [data-node-id="1:225"],[data-node-id="1:228"],[data-node-id="26:180"],[data-node-id="30:639"],[data-node-id="26:181"],[data-node-id="30:640"],[data-node-id="26:186"],[data-node-id="26:187"]{display:none!important}
@@ -384,7 +384,7 @@ a[href^="mailto:"],a[href^="mailto:"] span{text-decoration:none!important}
 .impc .lp{color:#555;font-size:11.5px;margin:0 0 4px;column-span:all}
 .impc h4{margin:12px 0 2px;font-size:12px;font-weight:700;color:#222;break-after:avoid} .impc p{margin:0;break-inside:avoid}
 .impc .ib{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;overflow:hidden}
-.impc a{color:#1a5fd0;text-decoration:none} .impc a[href^="tel:"]{color:#1e8e3e} .impc .todo{color:#e30613}
+.impc a{color:#1a5fd0;text-decoration:none} .impc a[href^="tel:"]{color:#167a32} .impc .todo{color:#e30613}
 .ci{display:inline-block;font-style:normal;width:.95em;height:.95em;line-height:.85em;text-align:center;border:.07em solid currentColor;border-radius:50%;font-size:.8em;vertical-align:.05em}
 .impl{pointer-events:auto;color:#222;text-decoration:none;font-weight:400;transition:color .2s}
 .impl:hover,.impl:focus-visible,.impl.cur{color:#e30613;font-weight:700;outline:none}
@@ -452,7 +452,7 @@ img[src^="img/m-lg-"]{box-sizing:border-box;padding:6px 12px;background:#fff}   
 .impb .lab2{margin:0 0 4px;font-weight:700;font-size:11px;letter-spacing:.14em;color:#e30613}
 .impb .lp{color:#555;font-size:11px;margin:0}
 .impb h4{margin:0 0 2px;font-size:11.5px;font-weight:700;color:#222} .impb p{margin:0} .impb .lp+h4{margin-top:8px}
-.impb a,.impfull a{color:#1a5fd0;text-decoration:none} .impb a[href^="tel:"],.impfull a[href^="tel:"]{color:#1e8e3e}
+.impb a,.impfull a{color:#1a5fd0;text-decoration:none} .impb a[href^="tel:"],.impfull a[href^="tel:"]{color:#167a32}
 .impfull{z-index:7;display:none;column-count:5;column-gap:20px;font-size:11px;line-height:1.3} .impfull h4{font-size:11px;margin-top:8px} .impfull .lp{font-size:10.5px} .impo .impfull{display:block} .impo .impb{visibility:hidden}
 .imptint{position:absolute;left:235px;top:815px;width:1080px;height:178px;background:#f4f4f2;transition:top .45s ease,height .45s ease}   /* the short impressum on a pale grey band from the tick mark above "contact" to the foot, a whole tick clear of the map (23 Oct, 13:31) */
 .impo .imptint{top:630px;height:363px}   /* "full impressum" grows the band up to just under the map, with the whole text */
@@ -974,11 +974,16 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 if(m&&m.tagName!=="MAIN"&&!m.getAttribute("role"))m.setAttribute("role","main");
 if(!document.querySelector("h1")){var h=document.createElement("h1");h.textContent="dasein-design \u00b7 architecture + design \u00b7 Wien";h.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0";var t=m||document.body;t.insertBefore(h,t.firstChild);}
 document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||"").trim()&&!b.getAttribute("aria-label"))b.setAttribute("aria-label","show or hide the full text");});})();</script>
-<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261129160359"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
+<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261129160647"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
 .enT{position:fixed;z-index:9999;background:#333;color:#fff;font:600 13px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}.enT.on{opacity:1;transform:none}#ddlang button[data-l="en"]{color:#757571}
 </style><script id="en-hinweis-js">(function(){var t;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ddlang button[data-l="en"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
  if(!t){t=document.createElement('div');t.className='enT';t.setAttribute('role','status');t.textContent='English version coming soon';document.body.appendChild(t);}
  var r=b.getBoundingClientRect();t.style.top=(r.bottom+6)+'px';t.style.right=Math.max(8,innerWidth-r.right-4)+'px';t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},2600);},true);})();
+</script><script id="aria-de">/* Bildschirmleser-Texte auf Deutsch (Audit W13/F14; vorerst nur Deutsch, Steuart 29.11.) */
+(function(){var M={'about us':'über uns','projects':'projekte','downloads & links':'downloads & links','contact':'kontakt','switch between work and wonder':'zwischen Werk und Wunder wechseln','close':'schließen','close (Esc)':'schließen (Esc)','next page':'nächste Seite','previous page':'vorige Seite','search the site':'Website durchsuchen','search site':'Website durchsuchen','dasein-design home':'dasein-design, Start','Zoom in':'hineinzoomen','Zoom out':'herauszoomen','zoom in':'hineinzoomen','zoom out':'herauszoomen','Back to the start view':'zurück zur Startansicht','back to the start view':'zurück zur Startansicht','previous project':'voriges Projekt','next project':'nächstes Projekt','previous photo':'voriges Foto','next photo':'nächstes Foto','scroll photos left':'Fotos nach links','scroll photos right':'Fotos nach rechts','back to the top':'nach oben','show or hide the full text':'ganzen Text zeigen oder verbergen','show or hide the full CV':'ganzen Lebenslauf zeigen oder verbergen'};
+ function de(v){if(M[v])return M[v];return v.replace(/^open project: /,'Projekt öffnen: ').replace(/ \(opens in a new tab\)$/,' (öffnet in neuem Tab)');}
+ function run(){document.querySelectorAll('[aria-label],[placeholder],[title]').forEach(function(e){['aria-label','placeholder','title'].forEach(function(a){var v=e.getAttribute(a);if(v){var n=de(v);if(n!==v)e.setAttribute(a,n);}});});}
+ run();setTimeout(run,1500);setInterval(run,3000);})();
 </script>
 </body>
 </html>

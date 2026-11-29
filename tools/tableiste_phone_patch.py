@@ -9,6 +9,7 @@ s=re.sub(re.escape(A)+'.*?'+re.escape(B),'',s,flags=re.S)
 
 CSS=r'''
 /* Tab-Leiste unten, eine Seite pro Tab (wie PASSAGE 1170_tableiste.css) */
+header .logo{transform:translateY(-5px)}header .logo>span{position:relative}header .logo .tag{position:absolute;left:2px;top:calc(100% - 1px);font:600 11px/1 Carlito,Calibri,sans-serif;letter-spacing:.06em;color:#555;white-space:nowrap;font-style:normal;pointer-events:none}
 body.tabs .hb,body.tabs .pbar,body.tabs .sbar,body.tabs .bar,body.tabs.stack::after{display:none!important}
 body.tabs main{padding-top:var(--head)!important;padding-bottom:84px!important}
 body.tabs main>section.pg{scroll-snap-align:none;margin-top:0!important}
@@ -150,6 +151,9 @@ JS=r'''
  const fin=document.querySelector('#legal .finm');if(fin&&!fin.querySelector('.finbugw')){const w=document.createElement('div');w.className='finbugw';w.innerHTML='<img class="finbug" src="../img/m-bug-up.webp" alt="" loading="lazy">';fin.prepend(w);}
  const uc=document.querySelector('#legal .ucrtop'),fn=document.querySelector('#legal .fin');if(uc&&fn&&uc.nextElementSibling!==fn)fn.before(uc);
  const cp=document.querySelector('#legal .fin .copy');if(cp)cp.textContent='© 2026 dasein-design';
+ /* Zeile unter dem Logo (Steuart: nur „Architektur & Design“) */
+ const lg=document.querySelector('header .logo>span');if(lg&&!lg.querySelector('.tag')){const tg=document.createElement('em');tg.className='tag';lg.appendChild(tg);
+  const tw=()=>{tg.textContent=de()?'Architektur & Design':'Architecture & Design';};tw();new MutationObserver(tw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
  window.daseinTab=k=>go(k,k,false);
 })();
 '''

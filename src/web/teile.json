@@ -140,6 +140,11 @@
   "datei": "0210_en-hinweis.js"
  },
  {
+  "art": "script",
+  "tag": "<script id=\"aria-de\">",
+  "datei": "0220_aria-de.js"
+ },
+ {
   "art": "html",
   "text": "\n</body>\n</html>\n"
  }

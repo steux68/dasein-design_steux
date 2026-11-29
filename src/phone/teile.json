@@ -234,6 +234,11 @@
   "tag": "<script id=\"common-wire\">"
  },
  {
+  "art": "script",
+  "tag": "<script id=\"aria-de\">",
+  "datei": "0720_aria-de.js"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

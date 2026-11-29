@@ -104,12 +104,12 @@
   background:color-mix(in srgb,var(--c) 72%,#fff);text-decoration:none;color:#222;box-shadow:none!important;transition:background .15s}
 .hot.tab[href="#services"]{--x:225px;--c:#f4c6cc;--d:#e8919c}.hot.tab[href="#projects"]{--x:445px;--c:#cfe6a0;--d:#a9d15c}
 .hot.tab[href="#downloads"]{--x:665px;--c:#b9d0f2;--d:#86aee8}.hot.tab[href="#contact"]{--x:885px;--c:#f2c9a6;--d:#e6a06a}
-.hot.tab .tl{font:400 calc(14 * var(--u))/1 Carlito,Calibri,sans-serif;white-space:nowrap}
-.hot.tab .tl small{font-size:calc(11 * var(--u));color:#555;margin-left:calc(3 * var(--u))}
+.hot.tab .tl{font:400 min(calc(14 * var(--u)),17px)/1 Carlito,Calibri,sans-serif;white-space:nowrap}
+.hot.tab .tl small{font-size:min(calc(11 * var(--u)),13px);color:#555;margin-left:calc(3 * var(--u))}
 .hot.tab:hover{background:color-mix(in srgb,var(--d) 55%,#fff)}
 .hot.tab.cur{background:color-mix(in srgb,var(--d) 80%,#fff);box-shadow:inset 0 calc(3 * var(--u)) 0 #111!important}
 .hot.tab.cur .tl{font-weight:700}
-.dwsw{top:0!important;height:calc(30 * var(--u))!important;background:var(--g3);font-size:calc(14 * var(--u))!important;gap:calc(8 * var(--u))!important}
+.dwsw{top:0!important;height:calc(30 * var(--u))!important;background:var(--g3);font-size:min(calc(14 * var(--u)),17px)!important;gap:calc(8 * var(--u))!important}
 .dwsw .tg{width:calc(30 * var(--u));height:calc(15 * var(--u))}.dwsw .tg b{width:calc(9 * var(--u));height:calc(9 * var(--u));left:calc(2 * var(--u));top:calc(2 * var(--u))}
 .dwsw[aria-pressed=true] .tg b{transform:translateX(calc(15 * var(--u)))}
 

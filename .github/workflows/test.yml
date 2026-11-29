@@ -1,5 +1,5 @@
-# dasein-App · automatischer Test bei jedem Push auf main (wie PASSAGE, 29.11.2026)
-# 1. Passt phone/index.html zum Quellstand in src/phone/?  2. Rundgang durch alle Tabs & Pop-ups ohne Fehler?
+# dasein-design (App & Website) · automatischer Test bei jedem Push auf main (wie PASSAGE, 29.11.2026)
+# 1. Passen phone/index.html & index.html zum Quellstand in src/?  2. Rundgang durch alle Ansichten ohne Fehler?
 name: Test
 on:
   push:
@@ -16,9 +16,13 @@ jobs:
           python-version: '3.12'
       - name: phone/index.html passt zum Quellstand
         run: python3 src/bauen_phone.py --pruefen
+      - name: index.html (Website) passt zum Quellstand
+        run: python3 src/bauen_web.py --pruefen
       - name: Playwright installieren
         run: |
           pip install playwright
           python3 -m playwright install --with-deps chromium
-      - name: Rundgang durch alle Ansichten
+      - name: Rundgang App
         run: python3 tests/rundgang_phone.py
+      - name: Rundgang Website
+        run: python3 tests/rundgang_web.py

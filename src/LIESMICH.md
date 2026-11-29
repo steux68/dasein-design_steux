@@ -1,4 +1,4 @@
-# dasein-App · So ist der Code aufgebaut (seit 29.11.2026)
+# dasein-design · So ist der Code aufgebaut (seit 29.11.2026)
 
 ## Die App (phone/index.html)
 `phone/index.html` wird **gebaut**, nicht direkt bearbeitet (wie bei PASSAGE).
@@ -26,11 +26,22 @@
 Das Bauen bricht ab, wenn in einem CSS-Teil die Klammern `{ }` nicht aufgehen (halb gelöschte Regel).
 
 ## Die Website (index.html, Desktop)
-Wird noch direkt bzw. mit den Skripten in `tools/` bearbeitet. Aufräumen wie bei der App folgt.
+Genauso: `index.html` wird aus `src/web/` gebaut (Reihenfolge in `src/web/teile.json`), Version in `version.txt`.
+
+| Teil | Was drin ist |
+|---|---|
+| `0060_basis.css` | Aussehen der Website (Plakat-Raster aus Figma) |
+| `0080_seite.html` | der ganze Inhalt: Startseite, Über uns, Projekte, Downloads & Links, Kontakt, Impressum, Wunder |
+| `0090_app.js` | Skalierung, Seitenwechsel, Pop-ups, Suche, Karte |
+| `0100_wunder.js` | Wunder |
+| `0195_de-only.js`, `0200/0210_en-hinweis` | vorerst nur Deutsch, EN zeigt „English version coming soon“ |
+
+1. Teil in `src/web/` ändern.  2. `python3 src/bauen_web.py`.  3. `python3 tests/rundgang_web.py` (1280 × 800: alle Seiten, 11 Projekte, Lebensläufe, Impressum, Suche, Wunder, EN-Hinweis).  4. `index.html` mit committen.
 
 ## Weitere Werkzeuge
 | Datei | Wofür |
 |---|---|
 | `tools/offline_liste.py` | Offline-Liste in `sw.js` neu erzeugen. Nach neuen Bildern laufen lassen. |
+| `tools/imgdims.py` | Breite & Höhe in `<img>` eintragen |
 
-Die alten Patch-Skripte der App (`tools/*_phone_patch.py`, `phone.py` usw., bis 29.11.2026) sind gelöscht. Sie stecken in der Git-Geschichte.
+Die alten Patch-Skripte & Figma-Generatoren (`tools/*_patch.py`, `phone.py`, `build.py`, `convert.py` usw., bis 29.11.2026) sind gelöscht. Sie stecken in der Git-Geschichte.

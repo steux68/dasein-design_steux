@@ -1,0 +1,455 @@
+
+html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+html,body,button,input,select,textarea,dialog{font-family:Carlito,Calibri,sans-serif}   /* one font everywhere, buttons included */
+.strip{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.holder{position:relative;flex:none;width:calc(1440px * var(--s,.5));height:calc(1024px * var(--s,.5))}
+.stage{position:absolute;left:0;top:0;width:1440px;height:1024px;transform:scale(var(--s,.5));transform-origin:0 0;background:#fff;overflow:hidden}
+.scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.scroller::-webkit-scrollbar{display:none}
+.pg{position:relative;width:1440px;height:1024px;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.frame{position:absolute;inset:0;width:1440px;height:1024px}
+.mask{position:absolute;background:#fff;pointer-events:none}
+.chrome{position:absolute;inset:0;pointer-events:none;visibility:hidden}
+.chrome.on{visibility:visible}
+.hot{position:absolute;display:block;z-index:5}
+/* menu bar: no drop shadow under the labels; the tab under the mouse gets a red label and a red frame */
+[class*="text-shadow-"]{text-shadow:none!important}   /* no blurred Figma drop shadows anywhere */
+.hot.tab:hover,.hot.tab:focus-visible{box-shadow:inset 0 0 0 calc(1px / var(--s,1)) #e30613;outline:none}
+.hot.tab.cur:hover,.hot.tab.cur:focus-visible{box-shadow:none}
+/* the tab of the page you are on: bold label in red, no frame */
+.chrome[data-pg="services"] [class*="w-[190px]"][class*="left-[335px]"]{color:#e30613!important}
+.chrome[data-pg="projects"] [class*="w-[190px]"][class*="left-[555px]"]{color:#e30613!important}
+.chrome[data-pg="downloads"] [class*="w-[190px]"][class*="left-[775px]"]{color:#e30613!important}
+.chrome[data-pg="bits"] [class*="w-[190px]"][class*="left-[995px]"]{color:#e30613!important}
+.chrome[data-pg="contact"] [class*="w-[190px]"][class*="left-[1215px]"]{color:#e30613!important}
+
+
+.hot.pin{width:30px;height:30px;box-sizing:border-box;border-radius:50%;border:calc(1px / var(--s,1)) solid #000;background:#bfbfbf;
+  display:flex;align-items:center;justify-content:center;font:400 18px/1 Carlito,Calibri,sans-serif;color:#222;text-decoration:none;z-index:6;transition:background .15s}
+.pin .pl{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;font:400 15px/1 Carlito,Calibri,sans-serif;color:#222;padding:4px 0}
+.pin .pl.r{left:calc(100% + 9px)} .pin .pl.l{right:calc(100% + 9px)}
+.hot.pin:hover .pl,.hot.pin:focus-visible .pl{color:#e30613}
+/* numbered circles: the ring is a vector circle (even in every browser, unlike a border on the scaled page);
+   when the pointer comes near, the circle sends out thin red rings */
+.hot.pin{border:0!important}
+.pin .pring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.pin .pring circle{fill:none;stroke:#000;stroke-width:1;vector-effect:non-scaling-stroke}
+.hot.pin:hover .pring circle,.hot.pin:focus-visible .pring circle,.hot.pin:active .pring circle{stroke:#e30613}
+.hot.pin::before,.hot.pin::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0;
+  border:calc(1px / (var(--s,1) * var(--dpr,1))) solid #e30613}
+.hot.pin.near::before,.hot.pin.near::after{animation:pinring 1.5s ease-out infinite}
+.hot.pin.near::after{animation-delay:.75s}
+.hot.pin.near{animation:pinpulse 1.5s ease-in-out infinite}
+@keyframes pinring{from{transform:scale(1);opacity:.8}to{transform:scale(2.1);opacity:0}}
+@keyframes pinpulse{50%{transform:scale(1.07)}}
+/* menu tabs: on hover, or with the pointer close below, the tab (grey box and label) bobs gently down a little;
+   the top edge stays where it is; not the current page's tab */
+.stage[data-bob="0"] .chrome.on [class*="left-[235px]"][class*="h-[25px]"][class*="bg-"],.stage[data-bob="0"] .chrome.on [class*="w-[190px]"][class*="left-[335px]"],.stage[data-bob="0"] .hot.tab[href]:nth-of-type(1),
+.stage[data-bob="1"] .chrome.on [class*="left-[455px]"][class*="h-[25px]"][class*="bg-"],.stage[data-bob="1"] .chrome.on [class*="w-[190px]"][class*="left-[555px]"],.stage[data-bob="1"] .hot.tab[href]:nth-of-type(2),
+.stage[data-bob="2"] .chrome.on [class*="left-[675px]"][class*="h-[25px]"][class*="bg-"],.stage[data-bob="2"] .chrome.on [class*="w-[190px]"][class*="left-[775px]"],.stage[data-bob="2"] .hot.tab[href]:nth-of-type(3),
+.stage[data-bob="3"] .chrome.on [class*="left-[895px]"][class*="h-[25px]"][class*="bg-"],.stage[data-bob="3"] .chrome.on [class*="w-[190px]"][class*="left-[995px]"],.stage[data-bob="3"] .hot.tab[href]:nth-of-type(4),
+.stage[data-bob="4"] .chrome.on [class*="left-[1115px]"][class*="h-[25px]"][class*="bg-"],.stage[data-bob="4"] .chrome.on [class*="w-[190px]"][class*="left-[1215px]"],.stage[data-bob="4"] .hot.tab[href]:nth-of-type(5){animation:tabbob 1.1s ease-in-out infinite}
+@keyframes tabbob{0%,100%{transform:translateY(0)}45%{transform:translateY(3px)}65%{transform:translateY(1.5px)}}
+/* hover is a passing state: the tab box (and a numbered circle) turns lime green; the current page keeps its yellow-lime; the label stays as it is */
+.stage[data-bob="0"] .chrome.on [class*="left-[235px]"][class*="h-[25px]"][class*="bg-"],
+.stage[data-bob="1"] .chrome.on [class*="left-[455px]"][class*="h-[25px]"][class*="bg-"],
+.stage[data-bob="2"] .chrome.on [class*="left-[675px]"][class*="h-[25px]"][class*="bg-"],
+.stage[data-bob="3"] .chrome.on [class*="left-[895px]"][class*="h-[25px]"][class*="bg-"],
+.stage[data-bob="4"] .chrome.on [class*="left-[1115px]"][class*="h-[25px]"][class*="bg-"]{background:#a5e35a!important;transition:background .15s}
+@media (prefers-reduced-motion:reduce){.stage[data-bob] *{animation-name:none!important}}
+.pinnear .ihint .ilab{display:none}
+@media (prefers-reduced-motion:reduce){.hot.pin.near,.hot.pin.near::before,.hot.pin.near::after{animation:none}}
+.hot.pin:hover,.hot.pin:focus-visible,.hot.pin:active{background:#a5e35a;font-weight:700;z-index:7;border:calc(1px / var(--s,1)) solid #e30613;outline:none}
+.hot:focus-visible{outline:2px solid red;outline-offset:2px}
+/* social links: current brand marks in their own colours (Figma's old icons are hidden) */
+.chrome [data-name="Facebook"],.chrome [data-name="Instagram"],.chrome [data-name="Twitter Squared"]{display:none}
+.social{display:flex;align-items:center;justify-content:center;border-radius:4px}
+.social:hover{box-shadow:inset 0 0 0 calc(1px / var(--s,1)) #e30613}
+/* vertical section titles: the light "&" and the number in red; a quiet slide-in when you arrive on a page */
+/* vertical titles run from the foot of the side bar up to the top of the grey text block (y 430); the [number] is as big as the words and ends level with it */
+.chrome [class*="h-[560px]"][class*="w-[84px]"][class*="top-[1000px]"]{height:570px!important}
+.chrome [class*="h-[560px]"][class*="w-[84px]"][class*="top-[1003px]"]{height:573px!important}
+.chrome [class*="h-[560px]"][class*="w-[84px]"][class*="top-[1000px]"] [class*="w-[560px]"]{width:570px!important}
+.chrome [class*="h-[560px]"][class*="w-[84px]"][class*="top-[1003px]"] [class*="w-[560px]"]{width:573px!important}
+.chrome [class*="w-[560px]"] > p{display:flex;align-items:baseline;white-space:pre;margin:0}
+.chrome [class*="w-[560px]"] > p > span[class*="text-[20px]"]{font-size:40px!important;margin-left:auto}
+/* start page: the projects tab grey like the others (Figma had it lime) */
+.chrome[data-pg="intro"] [class*="left-[455px]"][class*="h-[25px]"][class*="bg-"]{background:rgba(0,0,0,.05)!important}
+.chrome[data-pg="intro"] [class*="w-[190px]"][class*="left-[555px]"] .fcal-b{font-weight:400!important;font-size:15px!important}
+
+/* bits & bats: the tall AKH 1 photo sits underneath its caption bar */
+#bits img[src="img/p-akh-crate.webp"]{z-index:-1}
+#bits .frame{isolation:isolate}
+.chrome [class*="w-[560px]"] .fcal-l,.chrome [class*="w-[560px]"] span[class*="text-[20px]"]{color:#e30613}
+.chrome.arrive [class*="h-[560px]"][class*="w-[84px]"]{animation:arrive .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes arrive{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.chrome.arrive [class*="h-[560px]"][class*="w-[84px]"]{animation:none}}
+.hot.lk{width:200px;height:100px}
+.hot.lk::before{content:"";position:absolute;left:0;top:0;width:200px;height:50px}
+.hot.lk:hover::before,.hot.lk:focus-visible::before{box-shadow:inset 0 0 0 calc(1px / var(--s,1)) #e30613}
+/* services: section headings in red, to match their red symbols */
+[data-node-id="1:554"] > p:first-child,[data-node-id="1:628"] > p:first-child,[data-node-id="1:633"] > p:first-child,[data-node-id="1:634"] > p:first-child{color:#e30613}
+/* arrow to the next page, with its label; on the last page it points up and leads back to the start */
+.nextp{display:flex;align-items:center;gap:8px;text-decoration:none;color:#555;font:400 11px/1 Carlito,Calibri,sans-serif;letter-spacing:.06em;padding-left:20px}
+.nextp:hover{color:#e30613}
+.nextp .cn,.nextp.up .cs{display:none} .nextp.up .cn{display:block}   /* S: on to the next page; N on the last page: back to the top */
+/* first visit to the intro: the arrow nudges downwards and the label invites you in, until you first move on */
+.nextp.hint svg{animation:nudge 1.3s ease-in-out infinite}
+.nextp.hint span{color:#e30613;animation:glow 1.3s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.nextp.hint svg,.nextp.hint span{animation:none}}
+.gl{position:absolute;left:0;top:0;pointer-events:none;z-index:30}
+/* frames around images: light dotted, one screen pixel; only the main grid lines are dashed */
+.frame .border-dashed.border-black{border-width:0!important}
+.frame .border-dashed.border-black::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  --c:#b8b8b8;--d:var(--w);--p:calc(var(--w) * 3);--w:calc(1px / (var(--s,1) * var(--dpr,1)));
+  background:
+   repeating-linear-gradient(to right,var(--c) 0 var(--d),transparent var(--d) var(--p)) left top/100% var(--w) no-repeat,
+   repeating-linear-gradient(to right,var(--c) 0 var(--d),transparent var(--d) var(--p)) left bottom/100% var(--w) no-repeat,
+   repeating-linear-gradient(to bottom,var(--c) 0 var(--d),transparent var(--d) var(--p)) left top/var(--w) 100% no-repeat,
+   repeating-linear-gradient(to bottom,var(--c) 0 var(--d),transparent var(--d) var(--p)) right top/var(--w) 100% no-repeat}
+.gl i{position:absolute;display:block}
+/* live map on the contact page: OpenStreetMap, zoomable, with the dasein-design marker */
+.mapclip{position:absolute;overflow:hidden;z-index:20;pointer-events:none}
+.mapwrap{position:absolute;pointer-events:auto;background:#e8e4dc}
+#livemap{position:absolute;inset:0;background:#e8e4dc}
+.mz{position:absolute;z-index:500;display:flex;flex-direction:column;gap:1px}
+.mz button{padding:0;margin:0;border:1px dotted #b8b8b8;background:#fff;cursor:pointer;display:block}
+.mz button img{display:block;width:100%;height:100%}
+.mz button:hover{border:1px solid #e30613}
+.pinH{position:relative}
+.pinsvg{display:block;width:100%;height:100%;overflow:visible}
+.pinsvg .pb{fill:#3a3c37}
+.pinsvg .pw{fill:#fff}
+.pinsvg .pr{fill:none;stroke:#3a3c37;stroke-width:1;vector-effect:non-scaling-stroke}
+.pinsvg .pa{fill:#4d4f4a;stroke:#1a1a1a;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.pinsvg text{fill:#3a3c37;font:700 6.4px Carlito,Calibri,sans-serif;text-anchor:middle;dominant-baseline:central}
+/* address label: top right of the pin; it moves to the other side or below as the pin nears the map's edges */
+.plab{position:absolute;left:calc(100% + .35em);bottom:62%;white-space:nowrap;background:rgba(255,255,255,.92);color:#222;
+  font-family:Carlito,Calibri,sans-serif;font-weight:400;line-height:1.25;padding:.3em .55em;text-align:left}
+.plab b{font-weight:700}
+.pinH.l .plab{left:auto;right:calc(100% + .35em)}
+.pinH.b .plab{bottom:auto;top:30%}
+.leaflet-container .leaflet-control-attribution{font:10px/1.3 Carlito,Calibri,sans-serif;background:rgba(255,255,255,.7)}
+
+/* project tiles: a red frame on hover, as on the links page; a click opens the pop-up */
+.hot.proj{padding:0;margin:0;border:0;background:none;cursor:none}
+.hot.proj:hover,.hot.proj:focus-visible{box-shadow:inset 0 0 0 calc(1px / var(--s,1)) #e30613;outline:none}
+/* over a project tile the pointer becomes a small pulsing circle sending out thin red rings */
+.pcur{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2147483000;display:none}
+.pcur.on{display:block}
+.pcur b,.pcur::before,.pcur::after{content:"";position:absolute;left:0;top:0;border-radius:50%;transform:translate(-50%,-50%)}
+.pcur b{width:9px;height:9px;background:#d4fb4d;box-shadow:inset 0 0 0 .5px #e30613;animation:pcdot 1.4s ease-in-out infinite}
+.pcur::before,.pcur::after{width:9px;height:9px;border:.6px solid #e30613;box-sizing:border-box;animation:pcring 1.4s ease-out infinite}
+.pcur::after{animation-delay:.7s}
+@keyframes pcdot{50%{transform:translate(-50%,-50%) scale(.75)}}
+@keyframes pcring{from{width:9px;height:9px;opacity:.8}to{width:45px;height:45px;opacity:0}}
+@media (prefers-reduced-motion:reduce){.pcur b,.pcur::before,.pcur::after{animation:none}.pcur::after{display:none}.pcur::before{width:18px;height:18px}}
+/* over the photo the pointer becomes a small yellow arrow, pulsing and sending out thin red rings like the circle */
+.pcar{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:10;display:none}
+.pcar.on{display:block}
+.pcar{--hp:calc(.86px / var(--dpr,1))}
+.pcar svg{position:absolute;left:-14px;top:-14px;display:none}
+.pcar.l .cw,.pcar.r .ce{display:block}
+.pcar .tr{animation:arring 1.4s ease-out infinite}
+.pcar .dt{transform-box:fill-box;transform-origin:center}
+/* project pop-up: only the main area is veiled and blurred; side bars, title and menu stay sharp */
+dialog.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden;color:#222}
+dialog.lb::backdrop{background:transparent}
+dialog.lb[open]{display:flex;align-items:center;justify-content:center}
+.lbh{position:relative;flex:none;width:calc(1440px * var(--s,.5));height:calc(1024px * var(--s,.5))}
+.lbs{position:absolute;left:0;top:0;width:1440px;height:1024px;transform:scale(var(--s,.5));transform-origin:0 0;font-family:Carlito,Calibri,sans-serif}
+.lbv{position:absolute;left:225px;top:32px;width:1100px;height:992px;background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+dialog.lb[open] .lbv{animation:lbveil .3s ease-out both}
+@keyframes lbveil{from{background:rgba(255,255,255,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+dialog.lb[open] .lbp{animation:lbin .3s ease-out both}
+@keyframes lbin{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){dialog.lb[open] .lbv,dialog.lb[open] .lbp{animation:none}}
+/* the site's dashed column lines, kept sharp over the veil */
+.lbg{position:absolute;inset:0;z-index:6;pointer-events:none}   /* the column lines above the pop-up too (23 Oct) */
+.lbg i{position:absolute;top:32px;height:992px;width:var(--w);pointer-events:none;
+  --w:calc(1px / (var(--s,1) * var(--dpr,1)));background:repeating-linear-gradient(to bottom,#b4b4b4 0 5px,transparent 5px 7.5px)}
+/* the pop-up itself, centred in the main area */
+.lbp{position:absolute;outline:none;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 12px 40px rgba(0,0,0,.10)}
+.lbd::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  --c:#b8b8b8;--d:var(--w);--p:calc(var(--w) * 3);--w:calc(1px / (var(--s,1) * var(--dpr,1)));
+  background:
+   repeating-linear-gradient(to right,var(--c) 0 var(--d),transparent var(--d) var(--p)) left top/100% var(--w) no-repeat,
+   repeating-linear-gradient(to right,var(--c) 0 var(--d),transparent var(--d) var(--p)) left bottom/100% var(--w) no-repeat,
+   repeating-linear-gradient(to bottom,var(--c) 0 var(--d),transparent var(--d) var(--p)) left top/var(--w) 100% no-repeat,
+   repeating-linear-gradient(to bottom,var(--c) 0 var(--d),transparent var(--d) var(--p)) right top/var(--w) 100% no-repeat}
+/* top line: counter on the left, close on the right */
+.lbk{position:absolute;left:26px;top:30px;height:25px;display:flex;align-items:center;gap:8px;font:400 13px/25px Carlito,Calibri,sans-serif;color:#555;letter-spacing:.06em}
+.lbkb{display:flex;align-items:center;border:0;background:none;padding:0;cursor:pointer}
+.lbkb:focus-visible{outline:none}
+.lbk b{color:#e30613;font-weight:400}
+.lbx{position:absolute;right:26px;top:31px;width:24px;height:24px;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lbx svg{width:16px;height:16px;stroke:#000;stroke-width:1;transition:stroke .2s}
+.lbx:hover svg,.lbx:focus-visible svg{stroke:#e30613;animation:lbxp 1.4s ease-in-out infinite}
+.lbx:focus-visible{outline:none}
+@keyframes lbxp{50%{transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.lbx:hover svg,.lbx:focus-visible svg{animation:none}}
+/* main photo */
+.lbi{position:absolute;left:30px;top:75px;width:520px;height:390px;display:flex;align-items:center;justify-content:center;background:rgba(240,240,240,.55)}
+.lbi img{width:100%;height:100%;object-fit:contain;display:block;transition:opacity .2s}
+.lbi img.ld{opacity:0}
+.lbn{position:absolute;top:0;width:50%;height:100%;padding:0;border:0;background:none;cursor:none;display:flex;align-items:center;z-index:3}
+.lbn.prev{left:0;justify-content:flex-start;padding-left:12px}.lbn.next{right:0;justify-content:flex-end;padding-right:12px}
+.lbn span{width:40px;height:40px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.lbn:focus-visible span{opacity:1}
+.lbn:focus-visible{outline:none}
+/* all arrows are compass arrows (north = top of the screen): a dark grey notched arrowhead in an open circle,
+   with N, E, S or W in the gap; every line as thin as the dashed guide lines (one screen pixel).
+   Pointed at, they send out thin dark rings, like the pulsing pointers */
+:root{--hp:calc(.92px / (var(--s,1) * var(--dpr,1)))}
+.ar{overflow:visible;flex:none}
+.ar .rg{fill:none;stroke:#3a3c37;stroke-width:var(--hp)}
+.ar .dt{fill:#4d4f4a;stroke:#1a1a1a;stroke-width:var(--hp);stroke-linejoin:round}
+.ar text{fill:#3a3c37;font:700 6.4px Carlito,Calibri,sans-serif;text-anchor:middle;dominant-baseline:central}
+.tr{fill:none;stroke:#3a3c37;stroke-width:var(--hp);opacity:0;transform-box:fill-box;transform-origin:center}
+.lbm button:hover .tr,.lbm button:focus-visible .tr,.lbkb:hover .tr,.lbkb:focus-visible .tr,.lbsa:not(:disabled):hover .tr,.nextp:hover .tr,.nextp:focus-visible .tr,.nextp.hint .tr{animation:arring 1.4s ease-out infinite}
+.tr2{animation-delay:.7s!important}
+@keyframes arring{from{transform:scale(1);opacity:.75}to{transform:scale(1.8);opacity:0;stroke-width:calc(var(--hp) / 1.8)}}
+@media (prefers-reduced-motion:reduce){.tr{animation:none!important}}
+/* beside the photo: title, text, then the project details */
+.lbc{position:absolute;left:580px;top:75px;width:310px;height:390px;overflow-y:auto;scrollbar-width:thin}
+.lbt{margin:0;font:700 20px/1.15 Carlito,Calibri,sans-serif;color:#e30613}
+.lbtx{margin:12px 0 0;font:400 14px/1.4 Carlito,Calibri,sans-serif;color:#222;display:flex;flex-direction:column;gap:8px}
+.lbtx p{margin:0}
+.lbdt{margin:18px 0 0;padding-top:12px;border-top:calc(1px / (var(--s,1) * var(--dpr,1))) dotted #b8b8b8;display:grid;grid-template-columns:62px 1fr;gap:4px 10px;font:400 13px/1.4 Carlito,Calibri,sans-serif}
+.lbdt dt{color:#8a8a86;letter-spacing:.04em}
+.lbdt dd{margin:0;color:#222}
+/* photo strip of this project, for quick navigation */
+.lbsl{position:absolute;left:30px;top:490px;font:400 11px/1 Carlito,Calibri,sans-serif;color:#8a8a86;letter-spacing:.06em}
+.lbsw{position:absolute;left:30px;top:508px;width:860px;height:120px;display:flex;align-items:center;gap:8px}
+.lbsa{flex:none;width:22px;height:120px;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lbsa:disabled{opacity:.25;cursor:default}
+.lbsa:focus-visible{outline:1px solid #e30613}
+.lbst{flex:1;height:120px;display:flex;align-items:flex-end;gap:10px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none}
+.lbst::-webkit-scrollbar{display:none}
+.lbst button{position:relative;flex:none;padding:0;border:0;background:none;cursor:pointer;line-height:0}
+.lbst img{display:block;width:auto;height:auto;max-width:150px;max-height:120px}
+.lbst img{opacity:.4;transition:opacity .25s}
+.lbst button:hover img,.lbst button:focus-visible img{opacity:.8}
+.lbst button.cur img{opacity:1}
+.lbst button::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  --c:#b8b8b8;--d:var(--w);--p:calc(var(--w) * 3);--w:calc(1px / (var(--s,1) * var(--dpr,1)));
+  background:
+   repeating-linear-gradient(to right,var(--c) 0 var(--d),transparent var(--d) var(--p)) left top/100% var(--w) no-repeat,
+   repeating-linear-gradient(to right,var(--c) 0 var(--d),transparent var(--d) var(--p)) left bottom/100% var(--w) no-repeat,
+   repeating-linear-gradient(to bottom,var(--c) 0 var(--d),transparent var(--d) var(--p)) left top/var(--w) 100% no-repeat,
+   repeating-linear-gradient(to bottom,var(--c) 0 var(--d),transparent var(--d) var(--p)) right top/var(--w) 100% no-repeat}
+.lbst button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#d4fb4d;transform:scaleX(0);transition:transform .25s}
+.lbst button.cur::after{transform:none}
+.lbst button:focus-visible{outline:none}
+/* bottom line: previous / next project */
+.lbm{position:absolute;left:30px;right:30px;bottom:30px;display:flex;justify-content:space-between}
+.lbm button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;font:400 11px/1 Carlito,Calibri,sans-serif;letter-spacing:.06em;color:#555}
+.lbm button:hover,.lbm button:focus-visible{color:#e30613;outline:none}
+
+/* start page: the beetle arrives as a collage and puts itself together */
+.bug{position:absolute;pointer-events:none;display:none;z-index:1;clip-path:inset(-28px 0 -24px 0)}   /* fly only inside the main area */
+.bugplay .bug{display:block}
+.bugplay [data-node-id="1:144"]{visibility:hidden}
+.bp{position:absolute;opacity:0;will-change:transform}
+.bp i{position:absolute;inset:0;background:url(img/intro-bug-cut.webp) no-repeat;background-size:1100px 940px}
+/* start page hint: a small pulsing dot follows the pointer over the main area, with a note that switches sides near the edges */
+.ihint .ilab{position:absolute;left:14px;bottom:8px;white-space:nowrap;background:rgba(255,255,255,.92);color:#222;
+  font:400 13px/1.4 Carlito,Calibri,sans-serif;padding:4px 8px}
+.ihint.l .ilab{left:auto;right:14px}
+.ihint.b .ilab{bottom:auto;top:10px}
+.ihoff,.ihoff *{cursor:none!important}
+
+/* site search: the Figma magnifier is replaced by a red one, a little sturdier than the hairline arrows (like the map pin) */
+.chrome [data-name="Search"]{display:none}
+.sbtn{padding:0;margin:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sbtn svg{width:21px;height:21px;fill:none;stroke:#e30613;stroke-width:2;stroke-linecap:round;overflow:visible}
+.sbtn:hover svg,.sbtn:focus-visible svg,.sbtn[aria-expanded="true"] svg{animation:lbxp 1.4s ease-in-out infinite}
+.sbtn:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){.sbtn svg{animation:none!important}}
+.spop{position:absolute;z-index:40;box-sizing:border-box;padding:10px 12px 12px;background:rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 28px rgba(0,0,0,.10);font-family:Carlito,Calibri,sans-serif}
+.spop input{display:block;width:100%;box-sizing:border-box;margin:0;padding:4px 0;border:0;border-bottom:var(--hp) dotted #b8b8b8;border-radius:0;
+  background:none;font:400 15px/1.2 Carlito,Calibri,sans-serif;color:#222;outline:none;-webkit-appearance:none;appearance:none}
+.spop input::placeholder{color:#e30613;opacity:1}
+.spop input::-webkit-search-cancel-button{-webkit-appearance:none}
+#sres{max-height:520px;overflow-y:auto;scrollbar-width:thin}
+.sr{display:block;width:100%;box-sizing:border-box;text-align:left;margin:0;padding:6px 0;border:0;border-bottom:var(--hp) dotted #d6d6d6;background:none;cursor:pointer;
+  font:400 12.5px/1.3 Carlito,Calibri,sans-serif;color:#222}
+.sr .sp{display:block;color:#e30613;font-size:10.5px;letter-spacing:.06em}
+.sr mark{background:#d4fb4d;color:inherit;padding:0 1px}
+.sr:hover .st,.sr:focus-visible .st{color:#e30613}
+.sr:focus-visible{outline:none}
+.snone{padding-top:7px;font-size:12px;color:#8a8a86}
+.sflash{background:rgba(212,251,77,.9)!important;box-shadow:0 0 0 3px rgba(212,251,77,.9)}
+/* map zoom: white circles with a thin red + / -, like the search magnifier */
+.mz{gap:4px!important}
+.mz #zhome{margin-top:9px}   /* a little apart from + and -: it brings the map back to the start view */
+.mz button{border:0!important;border-radius:50%;background:none!important;padding:0}
+.mz button svg{display:block;width:100%;height:100%;overflow:visible}
+.mz button circle{fill:rgba(255,255,255,.9);stroke:#e30613;stroke-width:1;vector-effect:non-scaling-stroke}
+.mz button path{fill:none;stroke:#e30613;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.mz button:hover circle,.mz button:focus-visible circle{fill:rgba(212,251,77,.92)}
+.mz button:focus-visible{outline:none}
+
+/* ---- from the phone version (fromphone.py) ---- */
+.dd{color:#e30613}
+a[href^="tel:"]{color:#1e8e3e;text-decoration:none} a[href^="mailto:"]{color:#1a5fd0}
+.plab b{color:#e30613}
+/* beetle: new leader lines (the Figma ones are hidden) */
+[data-node-id="1:225"],[data-node-id="1:228"],[data-node-id="26:180"],[data-node-id="30:639"],[data-node-id="26:181"],[data-node-id="30:640"],[data-node-id="26:186"],[data-node-id="26:187"]{display:none!important}
+.dlead{position:absolute;left:0;top:0;width:1440px;height:1024px;pointer-events:none;z-index:4;overflow:visible;mix-blend-mode:difference}
+.dlead path{fill:none;stroke:#fff;stroke-width:1.2;stroke-dasharray:1.2 2.2}
+.dlead.dots{mix-blend-mode:normal}
+.dlead circle{fill:#ffd400;stroke:#000;stroke-width:1.2}
+/* the circles light up yellow-lime in turn (01 ... 05), each sending out its two coloured rings, then turn grey again */
+.hot.pin{animation:pinon 9s ease-in-out infinite;animation-delay:calc(var(--k) * 1.5s)}
+@keyframes pinon{0%{background:#bfbfbf}2.5%{background:#cdff3e}14%{background:#cdff3e}16.7%{background:#bfbfbf}100%{background:#bfbfbf}}
+.pin .cr{position:absolute;inset:-1px;border-radius:50%;border:1.6px solid var(--c1);opacity:0;pointer-events:none;
+  animation:pinturn 9s ease-out infinite;animation-delay:calc(var(--k) * 1.5s + .3s)}
+.pin .cr.c2{border-color:var(--c2);animation-delay:calc(var(--k) * 1.5s + .6s)}
+@keyframes pinturn{0%{transform:scale(1);opacity:.9}12.5%{transform:scale(2.3);opacity:0}100%{transform:scale(2.3);opacity:0}}
+.hot.pin:hover,.hot.pin:focus-visible,.hot.pin.near{animation:none}
+.hot.pin.near{animation:pinpulse 1.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.hot.pin,.pin .cr{animation:none}}
+/* texts */
+.ptx{position:absolute;font:400 12px/1.3 Carlito,Calibri,sans-serif;color:#222;margin:0}
+.ptx p{margin:0 0 6px} .ptx .lab2{font-weight:700;font-size:11px;letter-spacing:.12em;color:#e30613;margin-bottom:4px}
+.ptx.bio{font-size:11px;line-height:1.3} .ptx.bio p{margin-bottom:4px}
+.ptx.end{font-family:Carlito,Calibri,sans-serif;font-weight:700;font-size:12px;line-height:normal;color:#222}   /* in the contact address type */
+.ptx.end .hd{font-style:normal;font-weight:700;margin:0 .35em}
+.ptx.end .hd:first-child{margin-left:0}
+/* pop-up: close like the compass signs; the counter between previous and next */
+.lbx{width:24px;height:24px}
+.lbx svg{width:22px;height:22px;stroke:none}
+.lbx .rg{fill:none;stroke:#3a3c37;stroke-width:var(--hp)} .lbx .xx{fill:none;stroke:#1a1a1a;stroke-width:1.15;stroke-linecap:round;transition:stroke .2s}
+.lbx:hover .rg,.lbx:focus-visible .rg{stroke:#e30613} .lbx:hover .xx,.lbx:focus-visible .xx{stroke:#e30613}
+/* project counter at the top, centred on the pop-up and level with the close cross, the previous / next project arrows either side (23 Oct) */
+.lbk{left:50%;right:auto;top:30px;transform:translateX(-50%);gap:10px;z-index:4}
+.lbk .ar{width:22px;height:22px}
+.lbk .lbkc{display:inline-block;min-width:13.5em;text-align:center;white-space:nowrap;font:400 13px/25px Carlito,Calibri,sans-serif;color:#555;letter-spacing:.06em;font-variant-numeric:tabular-nums}   /* room for three-figure numbers (100+) so the arrows never shift */
+.lbk .lbkc b{color:#e30613;font-weight:400}
+/* the two long CVs on the us & our services page end just over half way down, faded, with a "full CV" opener; open, they run to the foot as designed */
+[data-node-id="1:622"],[data-node-id="1:623"]{max-height:165px;overflow:hidden;overscroll-behavior:contain;transition:max-height .45s ease;
+  -webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.frame.cvo1 [data-node-id="1:623"],.frame.cvo2 [data-node-id="1:622"]{max-height:335px;overflow-y:auto;-webkit-mask-image:none;mask-image:none}
+.dcv{position:absolute;z-index:6;display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;font:400 13px/1 Carlito,Calibri,sans-serif;letter-spacing:.04em;color:#222}
+.dcv b{color:#e30613;font-weight:700;font-size:14px;margin-left:-2px} .dcv .cvt{font-weight:300}
+.dcv svg{width:20px;height:20px;overflow:visible}
+.dcv .c{fill:#fff;stroke:#e30613;stroke-width:1.5} .dcv path{stroke:#e30613;stroke-width:1.6;stroke-linecap:round}
+.dcv .r1,.dcv .r2{fill:none;stroke:#cdff3e;stroke-width:2.2;transform-box:fill-box;transform-origin:center;animation:cvp 1.8s ease-out infinite}
+.dcv .r2{animation-delay:.9s}
+@keyframes cvp{0%{transform:scale(1);opacity:.95}100%{transform:scale(1.9);opacity:0}}
+.dcv[aria-expanded=true] .v,.dcv[aria-expanded=true] .r1,.dcv[aria-expanded=true] .r2{display:none}
+.dcv .cl{display:none} .dcv[aria-expanded=true] .cl{display:inline} .dcv[aria-expanded=true] .op{display:none}
+.dcv:hover .cvt,.dcv:focus-visible .cvt{color:#e30613} .dcv:focus-visible{outline:none}
+/* open: the opener moves up beside the top of its CV and reads "close CV" */
+.frame.cvo1 .dcv1,.frame.cvo2 .dcv2{top:596px!important;left:var(--xo)!important}
+@media (prefers-reduced-motion:reduce){.dcv .r1,.dcv .r2{display:none} [data-node-id="1:622"],[data-node-id="1:623"]{transition:none}}
+/* the four service icons, drawn in the compass style, a touch smaller (90 %) */
+img[src^="img/ic-"]{transform:scale(.9)}
+/* one job per line (22 Oct, as on the phone): dashed = page structure, dotted = round pictures only.
+   No white dashed edge on the menu tabs, no underlines under e-mail addresses */
+.border-dashed.border-white{border-color:transparent!important}
+a[href^="mailto:"],a[href^="mailto:"] span{text-decoration:none!important}
+/* services: a dotted line across each partner's column at the tick y 440, in place of the red bars above the names */
+.pline{position:absolute;top:620px;width:420px;height:1px;z-index:3;background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px)}
+.sub2{color:#e30613;font-size:11px;letter-spacing:.12em;margin-bottom:3px!important}
+.rs{display:inline-block;width:2.5px;height:.9em;margin:0 6px;vertical-align:-.08em;background:#3a3c37}
+/* impressum: a small dot above the copyright in the right-hand bar; it opens a pop-up */
+/* impressum: written upwards above the copyright like it - a circled i (like the ©) that flashes now and then; red on hover */
+.hot.imp{display:flex;justify-content:center;text-decoration:none}
+.hot.imp span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font:400 11px Carlito,Calibri,sans-serif;letter-spacing:.03em;color:#8a8a86;transition:color .2s}
+.hot.imp b{font-weight:700;font-size:12px;color:#222;transition:color .2s}
+.hot.imp .ii{display:inline-block;width:13px;height:13px;line-height:11px;text-align:center;border:1.2px solid #000;border-radius:50%;font:700 9px/11px Carlito,Calibri,sans-serif;font-style:normal;color:#222;box-sizing:border-box;animation:iiflash 3.2s ease-in-out infinite}
+@keyframes iiflash{0%,70%,100%{border-color:#000;color:#222;background:transparent}80%{border-color:#e30613;color:#e30613;background:#cdff3e}}
+.hot.imp.cur span,.hot.imp.cur b,.hot.imp:hover span,.hot.imp:hover b,.hot.imp:focus-visible span,.hot.imp:focus-visible b{color:#e30613}
+.hot.imp:hover .ii{animation:none;border-color:#e30613;color:#e30613;background:#cdff3e} .hot.imp:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){.hot.imp .ii{animation:none}}
+.impc{position:absolute;column-count:2;column-gap:20px;font:400 12px/1.3 Carlito,Calibri,sans-serif;color:#222}
+.impc .lab2{margin:0 0 6px;font-weight:700;font-size:11px;letter-spacing:.14em;color:#e30613;column-span:all}
+.impc .lp{color:#555;font-size:11.5px;margin:0 0 4px;column-span:all}
+.impc h4{margin:12px 0 2px;font-size:12px;font-weight:700;color:#222;break-after:avoid} .impc p{margin:0;break-inside:avoid}
+.impc .ib{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;overflow:hidden}
+.impc a{color:#1a5fd0;text-decoration:none} .impc a[href^="tel:"]{color:#1e8e3e} .impc .todo{color:#e30613}
+.ci{display:inline-block;font-style:normal;width:.95em;height:.95em;line-height:.85em;text-align:center;border:.07em solid currentColor;border-radius:50%;font-size:.8em;vertical-align:.05em}
+.impl{pointer-events:auto;color:#222;text-decoration:none;font-weight:400;transition:color .2s}
+.impl:hover,.impl:focus-visible,.impl.cur{color:#e30613;font-weight:700;outline:none}
+/* three clicks on the beetle: the heart */
+.heartfx{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
+.heartfx svg{position:absolute;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;fill:#e30613;will-change:transform,opacity}
+.heartfx .sm{width:16px;height:16px;margin:-8px 0 0 -8px}
+/* link logos trimmed to their edges, with a small margin in their boxes */
+img[src^="img/m-lg-"]{box-sizing:border-box;padding:6px 12px;background:#fff}   /* white ground in every logo box: three logos (zt:, …) are cut out, and the grey showed through (24 Oct) */
+
+/* work ○ wonder on the desktop (23 Oct) */
+.dwsw{position:absolute;left:1115px;top:0;width:200px;height:25px;z-index:46;display:flex;align-items:center;justify-content:center;gap:8px;border:.5px dashed #fff;background:rgba(0,0,0,.05);
+  font-family:Carlito,Calibri,sans-serif;font-size:15px;color:#555;cursor:pointer;padding:0}
+.dwsw .wk{color:#222;font-weight:700} .dwsw[aria-pressed=true] .wk{color:#555;font-weight:400} .dwsw[aria-pressed=true] .wo{color:#e30613;font-weight:700}
+.dwsw .tg{position:relative;width:30px;height:15px;border-radius:8px;border:1px solid #3a3c37;background:#fff;transition:background .25s}
+.dwsw .tg b{position:absolute;left:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#cdff3e;box-shadow:0 0 0 1px #3a3c37;transition:transform .25s}
+.dwsw .tg b::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid #e30613;opacity:0;animation:dwp 3.2s ease-out infinite}
+@keyframes dwp{0%{transform:scale(1);opacity:.8}100%{transform:scale(4);opacity:0}}
+.dwsw[aria-pressed=true] .tg{background:#cdff3e} .dwsw[aria-pressed=true] .tg b{transform:translateX(15px);background:#e30613} .dwsw[aria-pressed=true] .tg b::after{animation:none}
+.dwsw:hover .wo{color:#e30613}
+.dwon{position:absolute;left:225px;top:30px;width:1100px;height:966px;z-index:45;background:#fff}   /* ends above the scroll arrow (y 998), which stays, as on every page */   /* above the map (20) and the guide lines */
+.dwon[hidden]{display:none}
+.dwtrail{position:absolute;left:0;top:0;width:1100px;height:216px;z-index:2;pointer-events:none}
+.dwbug{position:absolute;left:0;top:0;width:29px;height:65px;margin:-32px 0 0 -15px;z-index:2;pointer-events:none;will-change:transform;
+}   /* no outline: it walks on white */
+[data-node-id="1:600"],[data-node-id="1:555"]{width:150px!important}   /* Steuart's portrait square (three photos and one empty) in place of his card, as tall as Cuong's card (23 Oct) */
+.dwopen #ihint{display:none!important}   /* no start-page hint over wonder (23 Oct) */
+.dwopen #mapclip{visibility:hidden}   /* the live map sits above the page: hidden while wonder is open (the dashed columns stay) */
+.dwsc{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;padding:30px 10px 30px} .dwsc::-webkit-scrollbar{display:none}
+.dwgrid{position:relative;width:1080px}   /* each column of the projects grid split in two (95 + 10 + 95), rows of 85 + 10 */   /* the projects page's module: columns on the dashed lines, rows of 180 from y 60 */
+.dwg{position:absolute;padding:0;border:0;background:#f4f4f4;overflow:hidden;cursor:pointer}
+.dwg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s} .dwg:hover img{transform:scale(1.04)}
+.dwempty{position:absolute}
+.dwtitle{position:absolute;left:0;top:0;width:1440px;height:1024px;z-index:45;pointer-events:none}
+.dwtitle .dwtw{position:absolute;left:110px;top:380px;width:112px;height:644px;background:#fff}
+.dwtitle [class*="h-[560px]"][class*="w-[84px]"]{height:570px!important} .dwtitle [class*="w-[560px]"]{width:570px!important}
+.dwtitle [class*="w-[560px]"] > p{display:flex;align-items:baseline;white-space:pre;margin:0}
+.dwtitle [class*="w-[560px]"] > p > span[class*="text-[20px]"]{font-size:40px!important;margin-left:auto;color:#e30613}   /* [w] like the pages' [01]-[04] */
+.dwtitle[hidden]{display:none}
+.dwfloat{position:absolute;left:10px;top:220px;width:1080px;height:22px;z-index:2}   /* ten categories, two to each column, in a row under the tabs, level with the dd mark */
+.dwsc{top:246px!important;padding-top:6px!important}   /* the category row sits on the tick at y 250 (by the i of dasein), the photos start 10 px under it */
+.dwfb{position:absolute;top:0;width:95px;height:22px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;border:0;font:13px Carlito,Calibri,sans-serif;color:#222;white-space:nowrap;overflow:hidden;cursor:pointer}
+.dwfb b{font-weight:700} .dwfb small{font-size:9px;opacity:.7} .dwfb:hover{filter:brightness(1.08)}
+.dwfb:nth-child(1){background:#d4f06a} .dwfb:nth-child(2){background:#f2cf3a} .dwfb:nth-child(3){background:#4a8fe0;color:#fff} .dwfb:nth-child(4){background:#f2bccf}
+.dwfb:nth-child(5){background:#d03a3a;color:#fff} .dwfb:nth-child(6){background:#45ad5c;color:#fff} .dwfb:nth-child(7){background:#ee9233} .dwfb:nth-child(8){background:#9a7ee6;color:#fff} .dwfb:nth-child(9){background:#26a69c;color:#fff} .dwfb:nth-child(10){background:#2e3a72;color:#fff}
+.dwfb.on{box-shadow:inset 0 0 0 2px #111}
+.dwfb.on small{display:none} .dwfb.on::after{content:"× all";margin-left:4px;font-size:11px;font-weight:700;opacity:.85}   /* the chosen category offers the way back to all photos */
+.dwpop{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.62);backdrop-filter:blur(1.5px)}
+.dwpop[hidden]{display:none}
+.dwcard{width:560px;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.18);--w:calc(1px / (var(--s,1) * var(--dpr,1)));border:1px solid transparent;background:#fff;background-origin:border-box;background-repeat:no-repeat;background-image:repeating-linear-gradient(to right,#b8b8b8 0 var(--w),transparent var(--w) calc(var(--w)*3)),repeating-linear-gradient(to right,#b8b8b8 0 var(--w),transparent var(--w) calc(var(--w)*3)),repeating-linear-gradient(to bottom,#b8b8b8 0 var(--w),transparent var(--w) calc(var(--w)*3)),repeating-linear-gradient(to bottom,#b8b8b8 0 var(--w),transparent var(--w) calc(var(--w)*3));background-position:left top,left bottom,left top,right top;background-size:100% var(--w),100% var(--w),var(--w) 100%,var(--w) 100%;font-family:Carlito,Calibri,sans-serif}
+.dwtop{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 6px;font-size:13px;color:#555;letter-spacing:.06em} .dwtop b{color:#e30613;font-weight:400}
+.dwx{border:0;background:none;padding:2px;cursor:pointer} .dwx svg{width:24px;height:24px} .dwx .rg{fill:none;stroke:#3a3c37;stroke-width:.6} .dwx .xx{fill:none;stroke:#1a1a1a;stroke-width:1.15;stroke-linecap:round} .dwx:hover .rg,.dwx:focus-visible .rg{stroke:#e30613} .dwx .xx{transition:stroke .2s} .dwx:hover .xx,.dwx:focus-visible .xx{stroke:#e30613}
+.dwx:hover svg,.dwx:focus-visible svg{animation:lbxp 1.4s ease-in-out infinite} .dwx:focus-visible{outline:none}   /* the close pulses on hover, like the project pop-up's (23 Oct) */
+@media (prefers-reduced-motion:reduce){.dwx:hover svg,.dwx:focus-visible svg{animation:none}}
+.dwbody{padding:0 14px 8px} .dwbody img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;outline:0}
+.dwbody img{cursor:none}   /* the floating W / E arrow takes over (23 Oct) */
+.dwbody .d{margin:10px 0 2px;font-size:13px;letter-spacing:.06em;color:#8a8a86} .dwbody .l{margin:0 0 4px;font-size:18px;color:#222}
+.dwnav{display:flex;justify-content:space-between;padding:8px 12px 10px;border-top:1px solid transparent;border-image:repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) 1}
+.dwnav button{display:flex;align-items:center;gap:8px;border:0;background:none;font:14px Carlito,Calibri,sans-serif;cursor:pointer;padding:3px} .dwnav button:hover{color:#e30613}
+.pgtint{position:absolute;left:235px;top:35px;width:1080px;height:958px;background:#f4f4f2;pointer-events:none}
+
+/* contact + impressum (23 Oct) */
+#contact [data-node-id="1:539"],#contact [data-node-id="8:3"],#contact [data-node-id="104:17"],#contact [data-node-id="104:18"]{display:none}
+.impb{position:absolute;font:400 11.5px/1.3 Carlito,Calibri,sans-serif;color:#222}
+.impb .lab2{margin:0 0 4px;font-weight:700;font-size:11px;letter-spacing:.14em;color:#e30613}
+.impb .lp{color:#555;font-size:11px;margin:0}
+.impb h4{margin:0 0 2px;font-size:11.5px;font-weight:700;color:#222} .impb p{margin:0} .impb .lp+h4{margin-top:8px}
+.impb a,.impfull a{color:#1a5fd0;text-decoration:none} .impb a[href^="tel:"],.impfull a[href^="tel:"]{color:#1e8e3e}
+.impfull{z-index:7;display:none;column-count:5;column-gap:20px;font-size:11px;line-height:1.3} .impfull h4{font-size:11px;margin-top:8px} .impfull .lp{font-size:10.5px} .impo .impfull{display:block} .impo .impb{visibility:hidden}
+.imptint{position:absolute;left:235px;top:815px;width:1080px;height:178px;background:#f4f4f2;transition:top .45s ease,height .45s ease}   /* the short impressum on a pale grey band from the tick mark above "contact" to the foot, a whole tick clear of the map (23 Oct, 13:31) */
+.impo .imptint{top:630px;height:363px}   /* "full impressum" grows the band up to just under the map, with the whole text */
+.impsc{position:absolute;z-index:7;display:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b8b8b8 transparent} .impo .impsc{display:block}
+.impsc .impfull{display:block;position:static;width:100%;height:auto}   /* 11 Nov: the open impressum scrolls inside its band; the long Datenschutz block may break across columns so the five columns balance */
+.impfull .ib.lg,.impfull .ib.lg p{break-inside:auto;-webkit-column-break-inside:auto} .impfull .ib.lg{overflow:visible}
+.impo .impfull{animation:impin .35s .15s ease-out both} @keyframes impin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.imptint{transition:none}.impo .impfull{animation:none}}
+.dimp{left:235px;top:960px;width:1080px;height:28px;padding:0 0 0 2px;
+  background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left top/100% 1px no-repeat,
+             repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left bottom/100% 1px no-repeat}
+.lboard i{position:absolute;height:110px;background:#fff;pointer-events:none}   /* links on a draughts board (24 Oct) */

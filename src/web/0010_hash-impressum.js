@@ -1,0 +1,1 @@
+if(location.hash==="#impressum"){ history.replaceState(null,"",location.pathname+location.search+"#contact"); window.ddImp=1; }

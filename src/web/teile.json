@@ -135,6 +135,21 @@
   "datei": "0200_en-hinweis.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"rand-css\">",
+  "datei": "0205_rand.css"
+ },
+ {
+  "art": "style",
+  "tag": "<style id=\"raster-css\">",
+  "datei": "0230_raster.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"raster-js\">",
+  "datei": "0240_raster.js"
+ },
+ {
   "art": "script",
   "tag": "<script id=\"en-hinweis-js\">",
   "datei": "0210_en-hinweis.js"

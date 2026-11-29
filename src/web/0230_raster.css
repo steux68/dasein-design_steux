@@ -1,0 +1,123 @@
+/* Website-Umbau „Lesbares Raster“ (29.11.2026, Muster von Steuart freigegeben).
+   Rahmen (linker & rechter Rand, Linien) bleibt das skalierte Plakat. Die Seiten über uns, projekte,
+   downloads & links und kontakt sind ein echtes Raster: Spalten genau zwischen den Linien (220 · s),
+   Schrift in echten px (11,5 / 13), die Seite scrollt normal statt Bildschirm für Bildschirm.
+   --s = Skalierung des Plakats, --iz = 1/s, --u = 1 echter px in Plakat-Einheiten. */
+:root{--u:calc(1px * var(--iz,1));--cw:calc(220px * var(--s,1));--g1:#f4f4f2;--g2:#e6e6e2;--g3:#f2f2f2}
+.scroller{scroll-snap-type:none}
+.pg{scroll-snap-align:none;scroll-snap-stop:normal}
+.pg.rs{display:block!important;width:1440px;height:auto;min-height:1024px;padding:0 0 0 225px;box-sizing:border-box;overflow:visible}
+/* der weiße Streifen oben reicht bis unter das Menü */
+.mask[style*="height:32px"]{height:calc(42 * var(--u))!important}
+
+/* ---------- Raster ---------- */
+.rz{isolation:isolate;zoom:var(--iz,1);width:calc(1100px * var(--s,1));position:relative;display:grid;grid-template-columns:repeat(5,var(--cw));align-content:start;
+  padding:calc(32px * var(--s,1) + 22px) 0 26px;min-height:calc(1024px * var(--s,1));box-sizing:border-box;
+  font:400 11.5px/1.32 Carlito,Calibri,sans-serif;color:#222}
+.rz .pan{display:contents}
+.rz-us::before,.rz-dl::before,.rz-ko::before{content:"";position:absolute;z-index:-1;background:var(--g1);
+  left:calc(10px * var(--s,1));right:calc(10px * var(--s,1));top:calc(32px * var(--s,1) + 10px);bottom:22px}
+.rz>.pan>div,.rz>.pan>.kks{min-width:0}
+.rz .c13{grid-column:1/span 3}.rz .c45{grid-column:4/span 2}.rz .c12{grid-column:1/span 2}.rz .c3{grid-column:3}.rz .c1{grid-column:1}
+.rz .c25{grid-column:2/span 4}.rz .c35{grid-column:3/span 3}
+.rz .c13,.rz .c45,.rz .c12,.rz .c3,.rz .c1,.rz .c35,.rz .cvx{padding:0 12px}
+.rz h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e30613;margin:6px 0 6px;font-weight:700}
+.rz h4{font-size:13px;color:#e30613;text-transform:uppercase;margin:0 0 3px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.rz h4 .ic{width:15px;height:15px}
+.rz p{margin:0 0 7px}
+.rz .dd{color:#e30613;font-weight:700}
+.rz a[href^="tel:"]{color:#167a32;text-decoration:none}.rz a[href^="mailto:"]{color:#1a5fd0;text-decoration:none}
+.rz a:hover{text-decoration:underline}
+
+/* ---------- über uns: Klappkarten ---------- */
+.kks{grid-column:1/span 4;display:grid;grid-template-columns:repeat(4,var(--cw));margin-top:56px}
+.kk{position:relative;margin:0 calc(10px * var(--s,1));padding:8px 9px;background:var(--g2);cursor:default;outline:none;z-index:1}
+.kk>p{margin:0}
+.kk .kv{position:absolute;left:0;right:0;top:0;padding:8px 9px 11px;background:#fff;transform-origin:top;transform:perspective(600px) rotateX(-88deg);opacity:0;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1.15),opacity .2s;box-shadow:0 8px 22px rgba(0,0,0,.12);line-height:1.35;pointer-events:none}
+.kk .kv p{margin:0}
+.kk:hover,.kk:focus-visible,.kk.on{z-index:9}
+.kk:hover .kv,.kk:focus-visible .kv,.kk.on .kv{transform:none;opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.kk .kv{transition:opacity .15s;transform:none}}
+
+/* ---------- über uns: Lebensläufe ---------- */
+.cvx{margin-top:54px;display:flex;flex-direction:column;grid-row:3}
+.cvx.cv1{grid-column:1/span 2}.cvx.cv2{grid-column:4/span 2}
+.cvx .who{font-size:12.5px;margin:0 0 6px}.cvx .who b{color:#e30613}.cvx .who strong{font-size:13px}
+.cvx .pt{display:grid;grid-template-columns:84px 1fr;gap:9px;margin-bottom:6px}
+.cvx .pt img{width:84px;height:84px;border:1px dotted #bbb;display:block;background:#fff}
+.cvx .pt p{margin:0}
+.cvx .q{font-size:11px;line-height:1.3}.cvx .qh{font-weight:700;margin:0 0 2px}
+.rz .r{display:grid;grid-template-columns:80px 1fr;gap:5px;margin:0}.rz .r span:first-child{color:#555}
+.cvmore{font-size:11px;line-height:1.35;margin-top:8px;max-height:260px;overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:#e30613 transparent}
+.cvmore p{margin:0 0 3px}
+.cvrow{display:flex;align-items:center;margin-top:auto;padding-top:10px}
+.pdfb,.pfb{display:flex;align-items:center;gap:6px;font-size:12px;margin-left:auto;white-space:nowrap}
+.pdfb img,.pfb img,.pdfl img{height:22px;width:auto}
+
+/* grüner Pfeil wie in der App */
+.mo{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;cursor:pointer;font:700 11px/1 Carlito,Calibri,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#222}
+.mo .ar{width:24px;height:24px;border-radius:50%;background:#cdff3e;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px rgba(205,255,62,.35);transition:transform .25s;flex:none}
+.mo .ar svg{width:14px;height:14px;fill:none;stroke:#111;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mo[aria-expanded="true"] .ar{transform:rotate(180deg)}
+.mo .cl,.mo[aria-expanded="true"] .op{display:none}.mo[aria-expanded="true"] .cl{display:inline}
+.mo:hover{color:#e30613}
+
+/* ---------- projekte ---------- */
+.rz-pr .tiles{grid-column:1/span 5;display:grid;grid-template-columns:repeat(5,var(--cw));grid-template-rows:repeat(5,calc(190px * var(--s,1))) auto;margin-top:6px}
+.proj{position:relative;display:block;margin:0 calc(10px * var(--s,1)) calc(10px * var(--s,1));padding:0;border:0;background:var(--g1);overflow:hidden;cursor:pointer;text-align:left}
+.proj img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.proj.fit img{object-fit:contain;background:#fff;padding:6px 6px 32px;box-sizing:border-box}
+.proj.rot img{max-width:none;max-height:none;left:50%;top:50%;width:calc(370px * var(--s,1));height:calc(200px * var(--s,1));transform:translate(-50%,-50%) rotate(-90deg)}
+.proj b{position:absolute;left:0;right:0;bottom:0;height:32px;display:flex;align-items:center;padding:0 8px;background:rgba(68,68,68,.78);color:#fff;font-size:11.5px;line-height:1.15}
+.proj:hover b,.proj:focus-visible b{background:#e30613}
+.pfb{grid-column:5;grid-row:6;justify-self:end;margin:0 14px}
+
+/* ---------- downloads & links ---------- */
+.pdfl{list-style:none;margin:0;padding:0}.pdfl li{display:flex;align-items:center;gap:8px;height:30px;white-space:nowrap}
+.lkt{grid-row:2;margin-top:var(--lt,164px)}
+.lks{grid-column:2/span 4;grid-row:2;display:grid;grid-template-columns:repeat(4,var(--cw));margin-top:var(--lt,164px);align-content:start}
+.lk{display:block;padding:8px 8px 10px;background:var(--g1);color:#222;text-decoration:none;line-height:1.3}
+.lk:nth-child(8n+2),.lk:nth-child(8n+4),.lk:nth-child(8n+5),.lk:nth-child(8n+7){background:#fff}
+.lk .lg{display:flex;align-items:center;justify-content:center;height:40px;background:#fff;border:1px dotted #bbb;margin-bottom:6px}
+.lk .lg img{max-width:90%;max-height:32px;object-fit:contain}
+.lk b{display:block;color:#e30613}.lk .ld{display:block}
+.lk:hover b{text-decoration:underline}
+
+/* ---------- kontakt ---------- */
+.adr{font-size:12px;line-height:1.4;margin-top:34px}.adr p{margin:0 0 10px}
+.mapbox{grid-column:2/span 4;margin:34px calc(10px * var(--s,1)) 0;position:relative;aspect-ratio:860/560;background:#eee}
+.mapbox>img{width:100%;height:100%;object-fit:cover;display:block}
+.mapbox .mapo{position:absolute;right:8px;bottom:6px;background:rgba(255,255,255,.9);padding:2px 6px;font-size:11px;color:#1a5fd0;text-decoration:none}
+.imps{grid-column:1/span 5;display:grid;grid-template-columns:repeat(5,var(--cw));margin-top:40px}
+.imps .c12{padding:0 12px}.imps .c35{padding:0 12px}
+.impmore{grid-column:1/span 5;padding:6px 12px 0;columns:2;column-gap:24px;font-size:11.5px;line-height:1.4}
+.impmore .lab2,.impmore .lp{display:none}
+.impmore h4{display:block;font-size:11px;letter-spacing:.12em;margin:10px 0 3px}
+.impmore .ib{break-inside:avoid}
+.imprw{grid-column:1/span 2;padding:8px 12px 0}
+
+/* ---------- Menü in den App-Farben (echte Größe) ---------- */
+.pg.rs{background:#fff!important}
+.chrome [class*="h-[25px]"][class*="bg-"],.chrome [class*="w-[190px]"][class*="top-[12.5px]"],.chrome [class*="w-[190px]"][class*="top-[12px]"]{visibility:hidden!important}
+.hot.tab{top:0!important;left:calc(var(--x) + 10px)!important;width:200px!important;height:calc(30 * var(--u))!important;display:flex!important;align-items:center;justify-content:center;
+  background:color-mix(in srgb,var(--c) 72%,#fff);text-decoration:none;color:#222;box-shadow:none!important;transition:background .15s}
+.hot.tab[href="#services"]{--x:225px;--c:#f4c6cc;--d:#e8919c}.hot.tab[href="#projects"]{--x:445px;--c:#cfe6a0;--d:#a9d15c}
+.hot.tab[href="#downloads"]{--x:665px;--c:#b9d0f2;--d:#86aee8}.hot.tab[href="#contact"]{--x:885px;--c:#f2c9a6;--d:#e6a06a}
+.hot.tab .tl{font:400 calc(14 * var(--u))/1 Carlito,Calibri,sans-serif;white-space:nowrap}
+.hot.tab .tl small{font-size:calc(11 * var(--u));color:#555;margin-left:calc(3 * var(--u))}
+.hot.tab:hover{background:color-mix(in srgb,var(--d) 55%,#fff)}
+.hot.tab.cur{background:color-mix(in srgb,var(--d) 80%,#fff);box-shadow:inset 0 calc(3 * var(--u)) 0 #111!important}
+.hot.tab.cur .tl{font-weight:700}
+.dwsw{top:0!important;height:calc(30 * var(--u))!important;background:var(--g3);font-size:calc(14 * var(--u))!important;gap:calc(8 * var(--u))!important}
+.dwsw .tg{width:calc(30 * var(--u));height:calc(15 * var(--u))}.dwsw .tg b{width:calc(9 * var(--u));height:calc(9 * var(--u));left:calc(2 * var(--u));top:calc(2 * var(--u))}
+.dwsw[aria-pressed=true] .tg b{transform:translateX(calc(15 * var(--u)))}
+
+/* rechter Rand: © dasein-design & [Impressum] im hellblauen Kästchen wie in der App */
+.chrome [data-node-id="104:9"] p{font-size:calc(12 * var(--u))!important;line-height:1.2}
+.chrome .cpr{color:#e30613;font-family:Carlito,Calibri,sans-serif;font-weight:400}.chrome .cpr b{font-weight:700}
+.chrome a.impl.ib{display:inline-block;margin-left:calc(8 * var(--u));padding:calc(3 * var(--u)) calc(6 * var(--u));background:#dfe9fa;color:#1a5fd0!important;font-weight:700;letter-spacing:.04em;border-radius:calc(3 * var(--u));text-decoration:none;pointer-events:auto}
+.chrome a.impl.ib:hover{background:#c9dbf7}
+
+/* in Wunder schaut keine Seite unten durch */
+.stage:has(#dwsw[aria-pressed="true"]) .scroller{visibility:hidden}

@@ -525,7 +525,7 @@ img[src^="img/m-lg-"]{box-sizing:border-box;padding:6px 12px;background:#fff}   
   let S=1, map=null;
   function fit(){
     const s=Math.min(innerWidth/1440,innerHeight/1024); S=s;
-    document.documentElement.style.setProperty('--s',s); document.documentElement.style.setProperty('--iz',1/Math.max(s,.6));   /* echte Schriftgröße; auf sehr kleinen Bildschirmen (Handy mit ?desktop=1) wird sie mit dem Plakat kleiner */
+    document.documentElement.style.setProperty('--s',s); document.documentElement.style.setProperty('--iz',1/Math.max(s,.6)); document.documentElement.style.setProperty('--cpf',s<.6?.6:1);   /* echte Schriftgröße; auf sehr kleinen Bildschirmen (Handy mit ?desktop=1) wird sie mit dem Plakat kleiner */
     /* light grey dashed guide lines and tick marks, drawn on a canvas over everything in whole screen pixels,
        so every line is exactly one pixel thin and every dash is the same length */
     const dpr=devicePixelRatio||1, cv=document.getElementById('gl');
@@ -974,7 +974,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 if(m&&m.tagName!=="MAIN"&&!m.getAttribute("role"))m.setAttribute("role","main");
 if(!document.querySelector("h1")){var h=document.createElement("h1");h.textContent="dasein-design \u00b7 architecture + design \u00b7 Wien";h.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0";var t=m||document.body;t.insertBefore(h,t.firstChild);}
 document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||"").trim()&&!b.getAttribute("aria-label"))b.setAttribute("aria-label","show or hide the full text");});})();</script>
-<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261129182411"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
+<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261129182715"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
 .enT{position:fixed;z-index:9999;background:#333;color:#fff;font:600 13px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}.enT.on{opacity:1;transform:none}#ddlang button[data-l="en"]{color:#757571}
 </style><style id="rand-css">/* Wortmarke senkrecht etwas weiter weg vom Logo (Steuart 29.11.) */
 [class*="rotate-90"] > div > p.text-\[50px\]{padding-right:12px}
@@ -1094,7 +1094,7 @@ document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||""
 .dwsw[aria-pressed=true] .tg b{transform:translateX(calc(15 * var(--u)))}
 
 /* rechter Rand: © dasein-design & [Impressum] im hellblauen Kästchen wie in der App */
-.chrome [data-node-id="104:9"] p{font-size:calc(12 * var(--u))!important;line-height:1.2}
+.chrome [data-node-id="104:9"] p{font-size:calc(12 * var(--u) * var(--cpf,1))!important;line-height:1.2;white-space:nowrap!important}.chrome a.impl.ib{white-space:nowrap}
 .chrome .cpr{color:#e30613;font-family:Carlito,Calibri,sans-serif;font-weight:400}.chrome .cpr b{font-weight:700}
 .chrome a.impl.ib{display:inline-block;margin-left:calc(8 * var(--u));padding:calc(3 * var(--u)) calc(6 * var(--u));background:#dfe9fa;color:#1a5fd0!important;font-weight:700;letter-spacing:.04em;border-radius:calc(3 * var(--u));text-decoration:none;pointer-events:auto}
 .chrome a.impl.ib:hover{background:#c9dbf7}

@@ -1,0 +1,133 @@
+# phone: Tab-Leiste unten & Rahmen wie PASSAGE ("Ein Rahmen, drei Welten", 29.11.2026, Variante A).
+# Vorlage: PASSAGE src/app/1170_tableiste.css, 1180_tableiste.js, 0850_ticks-js.js.
+# Tabs: Über uns (Titelseite + Über uns) · Leistungen · Projekte · Links (Downloads & Links) · Kontakt (+ Impressum).
+# Werk | Wunder bleibt oben rechts. Aufruf aus dem Repo-Ordner. Ersetzt sich selbst bei erneutem Aufruf.
+import sys, json, time, re
+p='phone/index.html'; s=open(p,encoding='utf-8').read()
+A,B='<!--tableiste-->','<!--/tableiste-->'
+s=re.sub(re.escape(A)+'.*?'+re.escape(B),'',s,flags=re.S)
+
+CSS=r'''
+/* Tab-Leiste unten, eine Seite pro Tab (wie PASSAGE 1170_tableiste.css) */
+body.tabs .hb,body.tabs .pbar,body.tabs .sbar,body.tabs .bar,body.tabs.stack::after{display:none!important}
+body.tabs main{padding-top:var(--head)!important;padding-bottom:84px!important}
+body.tabs main>section.pg{scroll-snap-align:none;margin-top:0!important}
+body.tabs[data-tab=us] main>section.pg:not(#start):not(#us),
+body.tabs[data-tab=services] main>section.pg:not(#services),
+body.tabs[data-tab=projects] main>section.pg:not(#projects),
+body.tabs[data-tab=downloads] main>section.pg:not(#downloads),
+body.tabs[data-tab=contact] main>section.pg:not(#contact):not(#legal){display:none!important}
+/* Titelseite allein bis zur Leiste */
+body.tabs #start{min-height:calc(var(--vh,100dvh) - var(--head) - 70px)!important;height:auto!important}
+.tabA{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:calc(min(100%,484px) - 14px);height:64px;z-index:44;box-sizing:content-box;
+ background:#fbfbf8;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:6px 7px env(safe-area-inset-bottom,0px)}
+.tabA[hidden]{display:none}
+.tabA button{all:unset;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin-bottom:6px;min-width:0;
+ font:500 12px/1 Carlito,Calibri,Lato,sans-serif;color:#3a3c37;cursor:pointer;-webkit-tap-highlight-color:transparent;
+ border:1px solid rgba(0,0,0,.08);background:var(--c);background:color-mix(in srgb,var(--c) 72%,#fff)}
+.tabA button span{max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap;padding:0}
+@media (max-width:330px){.tabA button span{letter-spacing:-.04em}}
+.tabA button:focus-visible{outline:2px solid #1a1a1a;outline-offset:-2px}
+.tabA svg{width:22px;height:22px;flex:none;fill:none;stroke:#2a2b27;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabA button[aria-current=page]{background:var(--d);background:color-mix(in srgb,var(--d) 80%,#fff);font-weight:700;color:#111}
+.tabA button[aria-current=page]::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:#1a1a1a}
+.tabA button[data-k=us]{--c:#f4c6cc;--d:#e8919c}.tabA button[data-k=services]{--c:#d6c6ef;--d:#b49be0}
+.tabA button[data-k=projects]{--c:#cfe6a0;--d:#a9d15c}.tabA button[data-k=downloads]{--c:#b9d0f2;--d:#86aee8}
+.tabA button[data-k=contact]{--c:#f2c9a6;--d:#e6a06a}
+/* Seitentitel wie PASSAGE */
+h2.secH{font:700 20px/1 Carlito,Calibri,Lato,sans-serif!important;letter-spacing:.04em;text-transform:uppercase;color:#444;
+ margin:0 0 6px!important;padding:0 0 7px;border-bottom:1.5px dotted #b8b8b8}
+body.tabs section.pg>.body>h2.secH:first-child,body.tabs section.pg>h2.secH:first-child{margin-top:var(--secT,10px)!important}
+/* Rahmen: Linien gehen oben durch die Titelleiste (die Leiste malt sie selbst, weil sie weiß ist); keine Mittellinie */
+body.tabs .rule.m{display:none!important}
+body.tabs header{background:repeating-linear-gradient(to bottom,var(--line) 0 4px,transparent 4px 7px) 7px 0/1px 100% no-repeat,
+ repeating-linear-gradient(to bottom,var(--line) 0 4px,transparent 4px 7px) calc(100% - 7px) 0/1px 100% no-repeat,#fff!important}
+/* Scroll-Anzeige: kleines rotes Rechteck auf der rechten Linie */
+.scrR{position:fixed;width:3px;background:var(--red,#e30613);z-index:46;pointer-events:none;opacity:0;transition:opacity .3s}
+.scrR.on{opacity:.9}
+/* Leistungen ist jetzt eine eigene Seite: Text ganz zeigen, doppelte Überschrift weg */
+body.tabs #services p.lab{display:none}
+body.tabs #services .cut{max-height:none!important}
+body.tabs #services .cut::after{display:none!important}
+body.tabs #services .more[data-g=g-svc]{display:none!important}
+body.tabs #toTop{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+'''
+
+JS=r'''
+(function(){
+ const $=id=>document.getElementById(id),main=document.querySelector('main');if(!main||!$('us'))return;
+ const de=()=>!/^en/i.test(document.documentElement.lang||'de');
+ /* Leistungen als eigene Seite (aus „Über uns“ herausgelöst) */
+ if(!$('services')){const lab=[...$('us').querySelectorAll('p.lab')].find(x=>/SERVICES|LEISTUNGEN/i.test(x.textContent)),box=lab&&lab.closest('.box');
+  const sv=document.createElement('section');sv.className='pg';sv.id='services';const bd=document.createElement('div');bd.className='body';sv.appendChild(bd);
+  if(box)bd.appendChild(box);$('us').after(sv);}
+ const ICON={
+  us:'<circle cx="8.5" cy="7" r="3"/><circle cx="15.5" cy="7" r="3"/><path d="M3 20v-3a5 5 0 0 1 10 0v3M11 20v-3a5 5 0 0 1 10 0v3"/>',
+  services:'<circle cx="12" cy="4.5" r="1.8"/><path d="M11 6.2 6 21M13 6.2 18 21M8 15h8"/>',
+  projects:'<path d="M3 11 12 3.5l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/>',
+  downloads:'<path d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7l1.6-1.6"/>',
+  contact:'<rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m3.5 6.5 8.5 7 8.5-7"/>'};
+ const TABS=[['us','Über uns','About us'],['services','Leistungen','Services'],['projects','Projekte','Projects'],['downloads','Links','Links'],['contact','Kontakt','Contact']];
+ const TIT={us:['Über uns','About us'],services:['Leistungen','Services'],projects:['Projekte','Projects'],downloads:['Downloads & Links','Downloads & links'],contact:['Kontakt','Contact'],legal:['Impressum','Impressum']};
+ const OF={start:'us',us:'us',services:'services',projects:'projects',downloads:'downloads',contact:'contact',legal:'contact'};
+ /* Seitentitel */
+ const heads=[];Object.keys(TIT).forEach(id=>{const sec=$(id);if(!sec)return;const host=sec.querySelector(':scope>.body')||sec;let h=host.querySelector(':scope>h2.secH');
+  if(!h){h=document.createElement('h2');h.className='secH';host.prepend(h);}h.dataset.t=id;heads.push(h);});
+ /* Leiste */
+ const nav=document.createElement('nav');nav.className='tabA';nav.setAttribute('aria-label','Bereiche');
+ TABS.forEach(([k])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+'</svg><span></span>';nav.appendChild(b);});
+ document.body.appendChild(nav);document.body.classList.add('tabs');document.documentElement.classList.add('nomid');
+ function words(){const i=de()?0:1;nav.querySelectorAll('button').forEach(b=>{b.querySelector('span').textContent=TABS.find(t=>t[0]===b.dataset.k)[1+i];});
+  heads.forEach(h=>{h.textContent=TIT[h.dataset.t][i];});nav.setAttribute('aria-label',de()?'Bereiche':'Sections');}
+ words();new MutationObserver(words).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ let tab='us',frei=true;/* frei: beim Öffnen ist noch kein Tab markiert */
+ function mark(){nav.querySelectorAll('button').forEach(b=>{if(!frei&&b.dataset.k===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
+ const head=()=>{const h=document.querySelector('header');return h?h.getBoundingClientRect().bottom:0;};
+ const toEl=(el,sm)=>{if(!el)return;scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-head()),behavior:sm?'smooth':'auto'});};
+ function wonderOff(){const w=$('wonder');if(w&&!w.hidden){const s=$('wsw');if(s)s.click();}}
+ function setTab(k){const ch=k!==document.body.dataset.tab;tab=k;document.body.dataset.tab=k;mark();if(window.AppBack)AppBack.sync();req();
+  /* eingeklappte Raster (.cut) messen sich bei resize neu; versteckte Seiten hatten Höhe 0 */
+  if(ch)dispatchEvent(new Event('resize'));}
+ /* Tab wählen; target = Abschnitt, zu dem gesprungen wird */
+ function go(k,target,sm){frei=false;wonderOff();const same=k===tab;setTab(k);
+  requestAnimationFrame(()=>{if(target&&target!=='start'&&!(k!=='us'&&target===k)&&!(k==='contact'&&target==='contact'))toEl($(target),same&&sm);
+   else if(k==='us'&&target!=='start')toEl($('us'),same&&sm);else scrollTo({top:0,behavior:same&&sm?'smooth':'auto'});});}
+ nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.k,b.dataset.k,true);});
+ /* alle Sprünge #us, #projects … (Kreise am Käfer, Logo) gehen über die Tabs */
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
+  if(!(id in OF))return;e.preventDefault();e.stopImmediatePropagation();
+  if(id==='start'){wonderOff();frei=true;setTab('us');scrollTo(0,0);return;}go(OF[id],id,false);},true);
+ /* Zurück-Taste: anderer Tab -> erster Tab, aber erst wenn kein Pop-up & kein Wunder offen ist (die schließt common-wire zuerst) */
+ const busy=()=>!!document.querySelector('dialog[open]')||($('wpop')&&!$('wpop').hidden)||($('wsw')&&$('wsw').getAttribute('aria-pressed')==='true');
+ if(window.AppBack)AppBack.add({open:()=>tab!=='us'&&!busy(),close:()=>{setTab('us');frei=true;mark();scrollTo(0,0);}});
+ /* Titelseite allein bis zur Leiste */
+ function vh(){document.documentElement.style.setProperty('--vh',innerHeight+'px');}
+ vh();addEventListener('resize',vh);
+ /* Striche wie PASSAGE 0850_ticks-js: oben unter der Titelleiste, unten direkt über der Leiste, in der Mitte genau dazwischen */
+ function ticks(){const t=document.querySelector('.tk.t'),b=document.querySelector('.tk.b'),m=document.querySelector('.tk.m');if(!t||!b||!m)return;
+  const set=(e,top)=>{e.style.setProperty('top',Math.round(top)+'px','important');e.style.setProperty('bottom','auto','important');e.style.setProperty('height','11px','important');};
+  const tt=head()-2,bt=nav.hidden?innerHeight-11:nav.getBoundingClientRect().top-11;set(t,tt);set(b,bt);set(m,(tt+bt)/2);
+  /* Seitentitel: Oberkante der Großbuchstaben auf Höhe des unteren oberen Strichs */
+  document.documentElement.style.setProperty('--secT',Math.max(0,Math.round(tt+10-head()-3))+'px');}
+ ticks();addEventListener('resize',ticks);setInterval(ticks,700);
+ /* Scroll-Anzeige auf der rechten Linie */
+ const ind=document.createElement('i');ind.className='scrR';ind.setAttribute('aria-hidden','true');document.body.appendChild(ind);
+ const RR=document.querySelector('.rule.r');let raf=0;
+ function upd(){raf=0;const w=$('wonder');if(w&&!w.hidden){ind.classList.remove('on');return;}
+  const top=head()+8,bot=nav.getBoundingClientRect().top-8,H=bot-top,t=document.documentElement.scrollHeight,h=innerHeight;
+  if(H<40||t<=h+4){ind.classList.remove('on');return;}
+  const th=Math.max(14,Math.min(40,H*h/t)),x=RR?RR.getBoundingClientRect().left-1:innerWidth-9;
+  ind.style.height=th+'px';ind.style.left=x+'px';ind.style.top=(top+(scrollY/(t-h))*(H-th))+'px';ind.classList.add('on');}
+ function req(){if(!raf)raf=requestAnimationFrame(upd);}
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);setInterval(req,1000);
+ /* Start per Adresse (#projects …) */
+ const H0=(location.hash||'').slice(1);if(H0 in OF&&H0!=='start'){go(OF[H0],H0,false);}else{document.body.dataset.tab='us';mark();}
+ window.daseinTab=k=>go(k,k,false);
+})();
+'''
+blk=A+'<style id="tableiste-css">'+CSS+'</style><script>'+JS+'</script>'+B
+i=s.rindex('</body>'); s=s[:i]+blk+s[i:]
+old=s[s.index('const V="')+9:][:14]; V=time.strftime('%Y%m%d%H%M%S')
+s=s.replace(f'"{old}"',f'"{V}"'); open(p,'w',encoding='utf-8').write(s)
+open('phone/version.json','w').write(json.dumps({"v":V})+'\n'); open('phone/version.txt','w').write(V)
+print('ok',V)

@@ -525,7 +525,7 @@ img[src^="img/m-lg-"]{box-sizing:border-box;padding:6px 12px;background:#fff}   
   let S=1, map=null;
   function fit(){
     const s=Math.min(innerWidth/1440,innerHeight/1024); S=s;
-    document.documentElement.style.setProperty('--s',s); document.documentElement.style.setProperty('--iz',1/s);
+    document.documentElement.style.setProperty('--s',s); document.documentElement.style.setProperty('--iz',1/Math.max(s,.6));   /* echte Schriftgröße; auf sehr kleinen Bildschirmen (Handy mit ?desktop=1) wird sie mit dem Plakat kleiner */
     /* light grey dashed guide lines and tick marks, drawn on a canvas over everything in whole screen pixels,
        so every line is exactly one pixel thin and every dash is the same length */
     const dpr=devicePixelRatio||1, cv=document.getElementById('gl');
@@ -974,7 +974,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 if(m&&m.tagName!=="MAIN"&&!m.getAttribute("role"))m.setAttribute("role","main");
 if(!document.querySelector("h1")){var h=document.createElement("h1");h.textContent="dasein-design \u00b7 architecture + design \u00b7 Wien";h.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0";var t=m||document.body;t.insertBefore(h,t.firstChild);}
 document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||"").trim()&&!b.getAttribute("aria-label"))b.setAttribute("aria-label","show or hide the full text");});})();</script>
-<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261129181553"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
+<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261129182411"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
 .enT{position:fixed;z-index:9999;background:#333;color:#fff;font:600 13px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}.enT.on{opacity:1;transform:none}#ddlang button[data-l="en"]{color:#757571}
 </style><style id="rand-css">/* Wortmarke senkrecht etwas weiter weg vom Logo (Steuart 29.11.) */
 [class*="rotate-90"] > div > p.text-\[50px\]{padding-right:12px}
@@ -983,7 +983,7 @@ document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||""
    downloads & links und kontakt sind ein echtes Raster: Spalten genau zwischen den Linien (220 · s),
    Schrift in echten px (11,5 / 13), die Seite scrollt normal statt Bildschirm für Bildschirm.
    --s = Skalierung des Plakats, --iz = 1/s, --u = 1 echter px in Plakat-Einheiten. */
-:root{--u:calc(1px * var(--iz,1));--cw:calc(220px * var(--s,1));--g1:#f4f4f2;--g2:#e6e6e2;--g3:#f2f2f2}
+:root{--u:calc(1px * var(--iz,1));--cw:calc(220px / var(--iz,1));--g1:#f4f4f2;--g2:#e6e6e2;--g3:#f2f2f2}
 .scroller{scroll-snap-type:none}
 .pg{scroll-snap-align:none;scroll-snap-stop:normal}
 .pg.rs{display:block!important;width:1440px;height:auto;min-height:1024px;padding:0 0 0 225px;box-sizing:border-box;overflow:visible}
@@ -991,12 +991,12 @@ document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||""
 .mask[style*="height:32px"]{height:calc(42 * var(--u))!important}
 
 /* ---------- Raster ---------- */
-.rz{isolation:isolate;zoom:var(--iz,1);width:calc(1100px * var(--s,1));position:relative;display:grid;grid-template-columns:repeat(5,var(--cw));align-content:start;
-  padding:calc(32px * var(--s,1) + 22px) 0 26px;min-height:calc(1024px * var(--s,1));box-sizing:border-box;
+.rz{isolation:isolate;zoom:var(--iz,1);width:calc(1100px / var(--iz,1));position:relative;display:grid;grid-template-columns:repeat(5,var(--cw));align-content:start;
+  padding:calc(32px / var(--iz,1) + 22px) 0 26px;min-height:calc(1024px / var(--iz,1));box-sizing:border-box;
   font:400 11.5px/1.32 Carlito,Calibri,sans-serif;color:#222}
 .rz .pan{display:contents}
 .rz-us::before,.rz-dl::before,.rz-ko::before{content:"";position:absolute;z-index:-1;background:var(--g1);
-  left:calc(10px * var(--s,1));right:calc(10px * var(--s,1));top:calc(32px * var(--s,1) + 10px);bottom:22px}
+  left:calc(10px / var(--iz,1));right:calc(10px / var(--iz,1));top:calc(32px / var(--iz,1) + 10px);bottom:22px}
 .rz>.pan>div,.rz>.pan>.kks{min-width:0}
 .rz .c13{grid-column:1/span 3}.rz .c45{grid-column:4/span 2}.rz .c12{grid-column:1/span 2}.rz .c3{grid-column:3}.rz .c1{grid-column:1}
 .rz .c25{grid-column:2/span 4}.rz .c35{grid-column:3/span 3}
@@ -1011,7 +1011,7 @@ document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||""
 
 /* ---------- über uns: Klappkarten ---------- */
 .kks{grid-column:1/span 4;display:grid;grid-template-columns:repeat(4,var(--cw));margin-top:56px}
-.kk{position:relative;margin:0 calc(10px * var(--s,1));padding:8px 9px;background:var(--g2);cursor:default;outline:none;z-index:1}
+.kk{position:relative;margin:0 calc(10px / var(--iz,1));padding:8px 9px;background:var(--g2);cursor:default;outline:none;z-index:1}
 .kk>p{margin:0}
 .kk .kv{position:absolute;left:0;right:0;top:0;padding:8px 9px 11px;background:#fff;transform-origin:top;transform:perspective(600px) rotateX(-88deg);opacity:0;
   transition:transform .45s cubic-bezier(.2,.8,.2,1.15),opacity .2s;box-shadow:0 8px 22px rgba(0,0,0,.12);line-height:1.35;pointer-events:none}
@@ -1044,11 +1044,11 @@ document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||""
 .mo:hover{color:#e30613}
 
 /* ---------- projekte ---------- */
-.rz-pr .tiles{grid-column:1/span 5;display:grid;grid-template-columns:repeat(5,var(--cw));grid-template-rows:repeat(5,calc(190px * var(--s,1))) auto;margin-top:6px}
-.proj{position:relative;display:block;margin:0 calc(10px * var(--s,1)) calc(10px * var(--s,1));padding:0;border:0;background:var(--g1);overflow:hidden;cursor:pointer;text-align:left}
+.rz-pr .tiles{grid-column:1/span 5;display:grid;grid-template-columns:repeat(5,var(--cw));grid-template-rows:repeat(5,calc(190px / var(--iz,1))) auto;margin-top:6px}
+.proj{position:relative;display:block;margin:0 calc(10px / var(--iz,1)) calc(10px / var(--iz,1));padding:0;border:0;background:var(--g1);overflow:hidden;cursor:pointer;text-align:left}
 .proj img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
 .proj.fit img{object-fit:contain;background:#fff;padding:6px 6px 32px;box-sizing:border-box}
-.proj.rot img{max-width:none;max-height:none;left:50%;top:50%;width:calc(370px * var(--s,1));height:calc(200px * var(--s,1));transform:translate(-50%,-50%) rotate(-90deg)}
+.proj.rot img{max-width:none;max-height:none;left:50%;top:50%;width:calc(370px / var(--iz,1));height:calc(200px / var(--iz,1));transform:translate(-50%,-50%) rotate(-90deg)}
 .proj b{position:absolute;left:0;right:0;bottom:0;height:32px;display:flex;align-items:center;padding:0 8px;background:rgba(68,68,68,.78);color:#fff;font-size:11.5px;line-height:1.15}
 .proj:hover b,.proj:focus-visible b{background:#e30613}
 .pfb{grid-column:5;grid-row:6;justify-self:end;margin:0 14px}
@@ -1066,7 +1066,7 @@ document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||""
 
 /* ---------- kontakt ---------- */
 .adr{font-size:12px;line-height:1.4;margin-top:34px}.adr p{margin:0 0 10px}
-.mapbox{grid-column:2/span 4;margin:34px calc(10px * var(--s,1)) 0;position:relative;aspect-ratio:860/560;background:#eee}
+.mapbox{grid-column:2/span 4;margin:34px calc(10px / var(--iz,1)) 0;position:relative;aspect-ratio:860/560;background:#eee}
 .mapbox>img{width:100%;height:100%;object-fit:cover;display:block}
 .mapbox .mapo{position:absolute;right:8px;bottom:6px;background:rgba(255,255,255,.9);padding:2px 6px;font-size:11px;color:#1a5fd0;text-decoration:none}
 .imps{grid-column:1/span 5;display:grid;grid-template-columns:repeat(5,var(--cw));margin-top:40px}

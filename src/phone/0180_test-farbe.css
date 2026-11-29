@@ -1,0 +1,12 @@
+
+/* test-farbe: Leisten dauerhaft pastell, aktive Leiste kraeftiger statt Lindgruen */
+html body .hb{animation:none!important}
+html body .hb[data-i="0"]{--pc:#cfe2f9;--pcs:#9fc3ee;background-color:#cfe2f9!important}
+html body .hb[data-i="1"]{--pc:#fbeb9e;--pcs:#f0d54f;background-color:#fbeb9e!important}
+html body .hb[data-i="2"]{--pc:#8db5e8;--pcs:#5f94d8;background-color:#8db5e8!important}
+html body .hb[data-i="3"]{--pc:#f2c14e;--pcs:#e0a622;background-color:#f2c14e!important}
+html body .hb[data-i="4"]{--pc:#ffffff;--pcs:#d4d4d0;background-color:#ffffff!important}
+html body .hb[data-i="5"]{--pc:#a6a6a1;--pcs:#8d8d88;background-color:#a6a6a1!important}
+html body .hb.on[data-i],html body .hb.hit[data-i]{background-color:var(--pcs)!important}
+html body .hb.on[data-i]{box-shadow:inset 4px 0 0 #222!important}
+html body .hb.on[data-i] b{padding-left:8px}

@@ -1,0 +1,6 @@
+
+/* safe-ui: unsichtbare Verbesserungen (Tippflaechen, Textgroesse, Kontrast) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{--red:#d1000f}
+.cvb::before{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-7px}
+.wsw::after{content:"";position:absolute;left:-4px;right:-4px;top:-10px;bottom:-10px}

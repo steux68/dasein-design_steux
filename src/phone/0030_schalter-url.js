@@ -1,0 +1,1 @@
+if(/[?&]chk=0/.test(location.search)) document.documentElement.classList.add("nochk"); if(/[?&]mid=0/.test(location.search)) document.documentElement.classList.add("nomid");

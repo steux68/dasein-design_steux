@@ -1,0 +1,539 @@
+
+:root{--dh:repeating-linear-gradient(to right,var(--dot) 0 1px,transparent 1px 3px);--dv:repeating-linear-gradient(to bottom,var(--dot) 0 1px,transparent 1px 3px);--gh:repeating-linear-gradient(to right,var(--line) 0 4px,transparent 4px 7px);--gv:repeating-linear-gradient(to bottom,var(--line) 0 4px,transparent 4px 7px);--bar:30px;--red:#e30613;--lime:rgba(205,255,62,.86);--green:#a5e35a;--grey:#ebebeb;--line:#b8b8b8;--dot:#b8b8b8;--hp:1px;--head:118px;--side:0px;--ttl:44px}
+nav .tab:last-child:nth-child(odd){grid-column:span 2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + var(--bar))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:#222;font:400 15px/1.4 Carlito,Calibri,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+/* header: logo, then the five tabs in two rows (3 + 2) */
+header{position:fixed;left:0;right:0;top:0;z-index:20;background:#fff;padding:calc(env(safe-area-inset-top,0px) + 8px) max(10px,env(safe-area-inset-right,0px)) 8px max(10px,env(safe-area-inset-left,0px));
+  border-bottom:1px solid transparent;border-image:var(--gh) 1}
+/* 18 Nov: only the FIRST row drops its top line (JS sets .stt for that row only), so the rows below keep their dotted line between the cards */
+/* 15 Nov (Steuart): bars stacked at the top keep the header's dashed bottom line and the frame ticks; the bars' own dotted top line goes instead, so there is one line, not two */
+.stack main > .hb.stt{background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left bottom/100% 1px no-repeat,#fff}
+.tk{--t:repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px)}
+.row1{display:flex;align-items:center}
+.logo{flex:none;white-space:nowrap;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--red);height:34px}
+.logo img{width:30px;height:30px}
+.logo span{font-size:27px;line-height:1;letter-spacing:-.01em}
+.logo b{font-weight:700}
+/* 24 Oct (Steuart): with the middle guide line the logo shrinks so its right end stops 4 px short of that line, on every phone width
+   (whole logo scaled as one: at scale 1 it is 187 px wide from x 10; target width = half the screen - 14.5 px) */
+.stack .logo{gap:calc(2.139vw - .62px)} .stack .logo img{width:calc(8.02vw - 2.33px);height:calc(8.02vw - 2.33px)}
+.stack .logo span{font-size:calc(7.219vw - 2.09px)}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px}
+.tab{display:flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:0 4px;background:var(--grey);text-decoration:none;
+  font-size:14px;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.tab small{font-size:10px}
+.tab:active{background:var(--green)}
+.tab.cur{background:var(--lime);font-weight:700}
+.tab.cur small{font-weight:400}
+main{padding-top:calc(var(--head) + var(--bar));padding-bottom:var(--bar);padding-right:8px}
+body{position:relative}
+/* every page */
+.pg{position:relative}   /* pages are as tall as their content, so the white above each page bar is always the same */
+/* thin white bars at the top and bottom of the screen with the N and S arrows: previous / next page */
+.bar{position:fixed;left:var(--side);right:8px;z-index:15;height:var(--bar);display:flex;align-items:center;justify-content:center;background:#fff}
+.bar.btop{top:var(--head);border-bottom:1px solid transparent;border-image:var(--gh) 1}
+.bar.bbot{bottom:0;height:calc(var(--bar) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border-top:1px solid transparent;border-image:var(--gh) 1;align-items:flex-start}
+.bar.bbot > button{height:var(--bar)}
+.bar.bbot::after{content:"";position:absolute;left:0;right:0;top:calc(var(--bar) - 1px);border-top:1px solid transparent;border-image:var(--gh) 1;pointer-events:none}   /* a second line under the arrow, as at the top (23 Oct) */
+.bar button{border:0;background:none;padding:3px 24px;display:flex;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+.bar button:disabled{opacity:.2}
+#goS .up{display:none!important;align-items:center;gap:8px} #goS.top .dn{display:none} #goS.top .up{display:flex!important}
+.bar button span{display:flex} #goS .su,#goN .ns{display:none}
+/* stack trial: the pages rise from the bottom as you swipe up, so the bottom arrow points up (N) and the top one down (S) */
+.stack #goS .dn,.stack #goN .nn{display:none} .stack #goS .su,.stack #goN .ns{display:flex} .stack #goS.top .su{display:none}
+.bar button{align-items:center;gap:8px} .bar .sc{font-style:normal;font-size:12px;letter-spacing:.06em;color:#555} #goS.top .sc{display:none}
+.socs{display:none;margin-left:auto;gap:10px;align-items:center} .soc{display:flex} .soc svg{display:block}
+/* work ○ wonder trial (?w=1) */
+.wsw{display:none}
+.wtr .socs{display:none!important}
+.wtr .wsw{display:flex;align-items:center;gap:4px;margin-left:auto;border:0;background:none;padding:4px 0;font:inherit;font-size:12px;letter-spacing:.06em;color:#555;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wsw .tg{position:relative;width:28px;height:15px;border-radius:8px;border:1px solid #3a3c37;background:#fff;transition:background .25s}
+.wsw .tg b{position:absolute;left:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#cdff3e;box-shadow:0 0 0 1px #3a3c37;transition:transform .25s}
+.wsw .tg b::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--red);opacity:0;animation:pdr 3.2s ease-out infinite}   /* the knob itself pulses, slowly */
+.wsw[aria-pressed=true] .tg b::after{animation:none}
+.wsw[aria-pressed=true] .tg{background:#cdff3e} .wsw[aria-pressed=true] .tg b{transform:translateX(13px);background:var(--red)}
+.wsw .wk{color:#222;font-weight:700} .wsw[aria-pressed=true] .wk{color:#555;font-weight:400} .wsw[aria-pressed=true] .wo{color:var(--red);font-weight:700}
+.wsw .wth{position:relative;width:24px;height:24px;margin-left:2px;flex:none} .wsw .wth img{width:100%;height:100%;object-fit:cover;border-radius:3px;outline:1px dotted #b8b8b8;outline-offset:1px}
+.wsw .wdot{position:absolute;right:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#cdff3e;box-shadow:0 0 0 1px #3a3c37}
+.wsw .wdot::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--red);animation:pdr 1.8s ease-out infinite}
+.wsw[aria-pressed=true] .wth{display:none}
+.wonder{position:fixed;left:0;right:0;top:var(--head);bottom:0;z-index:30;overflow-y:auto;background:#fff;padding:0 18px 40px;-webkit-overflow-scrolling:touch}
+.wonder[hidden]{display:none}
+.whd{padding:22px 0 8px} .whd h2{margin:0;font-size:30px;font-weight:700;color:var(--red);letter-spacing:0} .whd p{margin:2px 0 0;font-size:14px;color:#555}
+.whd .wtrial{margin-top:6px;font-size:12px;letter-spacing:.06em;color:#6e6e6a}
+.wchips{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;gap:8px;padding:10px 0;background:#fff;border-bottom:1px solid transparent;border-image:var(--gh) 1}
+.wrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch} .wrow::-webkit-scrollbar{display:none}
+.wch{flex:none;border:1px dotted #b8b8b8;background:#fff;border-radius:14px;padding:4px 11px;font:inherit;font-size:12px;color:#555;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wch.on{background:#cdff3e;border-style:solid;border-color:#3a3c37;color:#222;font-weight:700}
+.wp{margin:26px 0 0} .wp[hidden]{display:none}
+.wt{margin:0 0 6px;font-size:12px;letter-spacing:.06em;color:#6e6e6a}
+.wp img{display:block;width:100%;height:auto;max-height:78svh;object-fit:cover;outline:1px dotted #b8b8b8;outline-offset:-1px}
+.wc{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:7px 0 0;font-size:14px} .wc b{color:#222}
+.wcat{flex:none;font-size:12px;letter-spacing:.06em;color:var(--red)}
+.wtxt{padding:16px 14px 12px;background:#f4f4f2} .wtxt.note{background:#fffbd6}
+.wtxt h3{margin:2px 0 8px;font-size:16px;line-height:1.4;color:var(--red)} .wtxt p{margin:0;font-size:14px;line-height:1.4;color:#222}
+.wtxt .wsrc{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--red)} .wtxt.note .wsrc{margin-top:8px;text-transform:none;letter-spacing:0;font-weight:400;color:#555}
+.wqm{display:block;font-style:normal;font-size:48px;line-height:.5;height:22px;color:var(--red)} .wq{font-size:16px!important;font-style:italic}
+.wlink{display:inline-block;margin-top:10px;font-size:14px;color:#1a5fd0;text-decoration:none}
+.wtxt .wc{margin-top:10px} .wtxt .todo{color:var(--red)}
+.wend{margin:34px 0 0;text-align:center;font-size:12px;letter-spacing:.06em;color:#6e6e6a}
+/* wonder v3 (23 Oct, 00:40): six category bars like the main page's half bars, then one endless grid, four to a row */
+.wonder{padding:0 18px 40px}
+.wband{position:relative;height:78px;margin:6px 0 0;overflow:hidden} .wband canvas{position:absolute;inset:0;width:100%;height:100%}
+.wband img{position:absolute;left:0;top:0;width:15px;height:32px;margin:-16px 0 0 -7px;will-change:transform;pointer-events:none}
+.wcats{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 0;background:#fff}
+.wonder .wcats .wfb{position:static;transform:none!important;box-shadow:none;height:32px;padding:0 2px;justify-content:center;font-size:14px;overflow:hidden}
+.wonder .wcats .wfb b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wonder .wcats .wfb.on{box-shadow:inset 0 0 0 2px #111} .wonder .wcats .wfb.on::after{content:"×";margin-left:3px;font-size:14px;font-weight:700}
+.wfb{position:absolute;left:0;top:0;display:flex;align-items:center;gap:4px;height:23px;padding:0 10px;border:0;font:inherit;font-size:12px;color:#222;white-space:nowrap;cursor:pointer;pointer-events:auto;
+  background:var(--dh) left top/100% 1px no-repeat,var(--dh) left bottom/100% 1px no-repeat,rgba(242,242,242,.93);box-shadow:0 1px 6px rgba(0,0,0,.18);will-change:transform;-webkit-tap-highlight-color:transparent}
+.wfb b{font-weight:700} .wfb small{font-size:12px;color:inherit;opacity:.7}
+/* eight categories, eight colours (23 Oct) - no grey; the chosen one gets a dark ring */
+.wfb{background-image:none!important;border-radius:2px}
+.wfb:nth-child(1){background-color:#d4f06a} .wfb:nth-child(2){background-color:#f2cf3a} .wfb:nth-child(3){background-color:#4a8fe0;color:#fff} .wfb:nth-child(4){background-color:#f2bccf}
+.wfb:nth-child(5){background-color:#d03a3a;color:#fff} .wfb:nth-child(6){background-color:#45ad5c;color:#fff} .wfb:nth-child(7){background-color:#ee9233} .wfb:nth-child(8){background-color:#9a7ee6;color:#fff} .wfb:nth-child(9){background-color:#26a69c;color:#fff} .wfb:nth-child(10){background-color:#2e3a72;color:#fff}
+.wfb.on{box-shadow:0 0 0 2px #111,0 1px 6px rgba(0,0,0,.25)} .wfb.on small{display:none} .wfb.on::after{content:"× all";margin-left:4px;font-size:12px;font-weight:700;opacity:.85} .wfb:active{filter:brightness(1.1)}   /* the six categories float above the grid, as the half title bars do on the main page */
+.wonder .wgrid{display:block;position:relative;margin-top:6px;grid-template-columns:repeat(5,1fr);grid-auto-rows:calc((100vw - 36px - 12px) / 5);grid-auto-flow:dense;gap:4px;margin-top:10px}
+.wempty{display:block;background:#fff}
+.wonder .wgrid > *{position:relative;box-sizing:border-box;border:0;margin:0;width:auto;height:auto}
+.wonder .wgrid .wg{aspect-ratio:auto;background:#f4f4f2;padding:0;overflow:hidden} .wonder .wgrid .wg img{width:100%;height:100%;object-fit:cover!important}   /* cropped to the cell, like the project tiles */
+.wcw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;background:#f2f2f2;font:inherit;color:#222;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.wcw b{font-weight:700;line-height:1;white-space:nowrap} .wcw small{font-size:10px;color:#555} .wcw.on{background:#cdff3e} .wcw.on b{color:var(--red)} .wcw:active{background:#cdff3e}   /* a tight carpet: no gaps, only the white left over round each photo */
+.wonder .wg.t{display:none!important}   /* no text tiles in the carpet - photos only */
+.wonder .wg{display:block;aspect-ratio:1/1}
+/* photos in their own format (23 Oct, 00:50): a portrait fills the cell's height, a landscape its width; only the left-over is white, no frame, no crop */
+.wonder .wg:not(.t){background:none} .wonder .wg:not(.t)::after{content:none}
+.wonder .wg:not(.t) img{object-fit:contain} .wonder .wg.t{display:flex;align-items:center;justify-content:center;padding:4px}
+.wonder .wg.t i{font-style:normal;font-size:34px;line-height:.6;color:var(--red);padding-top:12px}
+.wonder .wg.t small{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);font-weight:700;text-align:center;line-height:1.2}
+.wonder .wend{margin-top:26px}
+.wonder .wg[hidden]{display:none!important} .wonder .wg.t.wnews{background:#f4f4f2} .wonder .wg.t.wnote{background:#fffbd6}
+/* the pop-up (23 Oct, 00:45): a card almost the width of the screen, set in a little, over a see-through veil - the grid shows round it; a tap beside it goes back */
+.wonder .wpop{position:fixed;left:0;right:0;top:var(--head);bottom:0;z-index:35;display:flex;align-items:center;justify-content:center;padding:0 12px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}
+.wonder .wpop[hidden]{display:none}
+.wcard{width:100%;max-width:560px;max-height:calc(100% - 24px);display:flex;flex-direction:column;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.18);
+  background-image:var(--dh),var(--dh),var(--dv),var(--dv);background-position:left top,left bottom,left top,right top;background-size:100% 1px,100% 1px,1px 100%,1px 100%;background-repeat:no-repeat}
+.wcard .top{position:static;background:none;padding:8px 10px 4px}
+.wonder .wpbody{flex:1 1 auto;overflow-y:auto;padding:0 12px 6px}
+.wonder .wpop .wpnav{display:none}   /* 23 Oct: the arrows on the photo and the swipe are enough - no previous / next row */
+/* 25 Nov: Wonder-Karte mit denselben Massen wie die Pop-ups der anderen Apps */
+.wcard .top{padding:4px 4px 3px}
+.wcard .top .x{padding:4px;margin:-4px;width:auto;height:auto}
+.wcard .top .x svg{width:22px;height:22px}
+.wonder .wpbody{padding-left:4px;padding-right:4px}
+.wpbody .wpi{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#f4f4f2;margin:0;outline:1px dotted #b8b8b8;outline-offset:-1px}   /* the whole photo, whatever its format; grey fills the rest of the square, as in the project pop-up */
+.wpbody .wpq{margin-top:0}
+.wph{position:relative;touch-action:pan-y}   /* W / E arrows on the photo, as in the project pop-up (23 Oct) */
+.wph button{position:absolute;top:50%;margin-top:-21px;width:42px;height:42px;border:0;padding:0;border-radius:50%;background:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.wph .pw{left:6px} .wph .pe{right:6px}
+.wsq{aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:18px;background:#f4f4f2;box-sizing:border-box;outline:1px dotted #b8b8b8;outline-offset:-1px}
+.wsq.n{background:#fffbd6} .wsq small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--red)} .wsq .wpl{font-size:20px;line-height:1.35}
+.wpbody .wpd{margin:10px 0 2px;font-size:12px;letter-spacing:.06em;color:#6e6e6a}
+.wpbody .wpl{margin:0 0 4px;font-size:16px;line-height:1.4;color:#222} .wpbody .wpl.q{font-style:italic}
+.wpbody .wpq{display:block;font-style:normal;font-size:70px;line-height:.5;height:30px;margin-top:30px;color:var(--red)}
+.wpbody a{display:inline-block;margin-top:12px;font-size:14px;color:#1a5fd0;text-decoration:none}
+/* the map (23 Oct): every post a rectangle, grouped by category, the newer ones bigger - like a word treemap */
+.whd{padding:16px 0 8px}
+.wmap{position:relative;height:calc(100svh - var(--head) - 150px);min-height:380px;background:#f1f1ef;border:3px solid #111;box-sizing:border-box}
+.wmap .wb{position:absolute;box-sizing:border-box;border:2px solid #111;pointer-events:none}
+.wmap .wb i{position:absolute;left:3px;top:1px;font-style:normal;font-size:10px;letter-spacing:.06em;color:var(--red);background:#f1f1ef;padding:0 2px;line-height:1.3}
+.wmap .wl{position:absolute;box-sizing:border-box;border:.5px solid #333;margin:0;background:#f1f1ef;-webkit-appearance:none;appearance:none;font-family:inherit;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:1px;
+  font-weight:700;color:#222;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;letter-spacing:-.01em}
+.wmap .wl::before,.wmap .wl::after{content:none!important}
+.wmap .wl.new{background:#cdff3e} .wmap .wl:active{background:#cdff3e} .wmap .wl.txt{color:var(--red);font-weight:400;font-style:italic}
+.wmore{margin:8px 0 0;text-align:center;font-size:12px;letter-spacing:.06em;color:#6e6e6a}
+.wview{display:flex;justify-content:flex-end;gap:0;margin-top:2px} .wview button{border:0;background:none;font:inherit;font-size:12px;letter-spacing:.06em;color:#6e6e6a;padding:2px 6px;cursor:pointer}
+.wview button.on{color:#222;font-weight:700} .wview button+button{border-left:1px solid #ccc}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.wg{position:relative;aspect-ratio:1/1;padding:0;border:0;background:#f4f4f2;overflow:hidden;cursor:pointer;font:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
+.wg::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--dh) left top/100% 1px no-repeat,var(--dh) left bottom/100% 1px no-repeat,var(--dv) left top/1px 100% no-repeat,var(--dv) right top/1px 100% no-repeat}
+.wg img{width:100%;height:100%;object-fit:cover;display:block}
+.wg .gc{position:absolute;left:0;right:0;bottom:0;padding:2px 5px 3px;background:rgba(68,68,68,.7);color:#fff;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg.t{background:#f4f4f2;padding:8px 7px 20px;display:flex;flex-direction:column;gap:4px} .wg.t.note{background:#fffbd6}
+.wg.t b{font-size:12px;line-height:1.2;color:var(--red);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden} .wg.t.note b{color:#222;font-weight:400;font-style:italic}
+.wg.t small{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);font-weight:700}
+.wg[hidden]{display:none}
+.wpop{position:fixed;left:0;right:0;top:var(--head);bottom:0;z-index:35;background:#fff;display:flex;flex-direction:column}
+.wpop .wpnav{flex:none;display:flex;justify-content:space-between;align-items:center;padding:8px 14px calc(env(safe-area-inset-bottom,0px) + 10px);border-top:1px solid transparent;border-image:var(--gh) 1}
+.wpop .wpnav button{display:flex;align-items:center;gap:8px;width:auto;height:auto;border:0;border-radius:0;background:none;font:inherit;font-size:14px;color:#222;padding:4px}
+.wpop[hidden]{display:none}
+.wpbar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid transparent;border-image:var(--gh) 1}
+.wback{border:1px solid #3a3c37;border-radius:14px;background:#cdff3e;padding:5px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#wpk{flex:1;font-size:12px;letter-spacing:.06em;color:#6e6e6a;text-align:center}
+
+.wpbody{flex:1;overflow-y:auto;padding:4px 18px 30px} .wpbody .wp{margin-top:14px} .wpbody .wp[hidden]{display:block}
+.socs{display:flex}   /* in the top layouts (and the stack trials) the three marks sit at the right of the logo */
+
+#goS .up i{font-style:normal;font-size:12px;letter-spacing:.06em;color:#3a3c37}
+/* the round arrow itself sits exactly in the middle (where the half bars meet); its words hang off to the right */
+.bar button{position:relative} .bar .sc,#goS .up i{position:absolute;left:calc(50% + 17px);top:50%;transform:translateY(-50%);white-space:nowrap} #goS .up{position:static}
+/* pulsing thin dark rings round an arrow, as on the desktop */
+.ar.pulse .tr,.bar .go .tr{display:block;fill:none;stroke:#3a3c37;stroke-width:.7;transform-box:fill-box;transform-origin:center;animation:ring 2.2s ease-out infinite}
+.ar.pulse .tr2,.bar .go .tr2{animation-delay:1.1s}
+@keyframes ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ar .tr{animation:none!important;display:none!important}}
+.body{min-width:0;padding:0 10px} .pg:last-child .body{padding-bottom:28px}
+/* the last page (contact) is at least one screen tall, so the S arrow and the tab can bring its bar right to the top (largest viewport, for phones whose toolbar hides) */
+.pg:last-child{min-height:calc(100lvh - var(--head) - 2 * var(--bar))}
+/* guide lines down both sides, as on the desktop: a light dashed vertical line */
+.rule{position:fixed;top:0;bottom:0;width:1px;z-index:45;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,var(--line) 0 4px,transparent 4px 7px)}
+.rule.l{left:calc(var(--side) - 1px)} .rule.r{right:7px}
+/* 25 Oct (Steuart): pairs of short dashed edge ticks (10 px: from the guide line exactly to the edge of the content / grey / pictures; 10 px apart), pointing inwards from both outer guide lines, fixed on screen:
+   top pair inside the top arrow bar, bottom pair inside the bottom arrow bar (both level with the scroll arrows), middle pair halfway between the two bars */
+.tk{position:fixed;left:var(--side);right:8px;height:11px;z-index:45;pointer-events:none;
+  --t:repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px);
+  background:var(--t) left top/10px 1px no-repeat,var(--t) left bottom/10px 1px no-repeat,var(--t) right top/10px 1px no-repeat,var(--t) right bottom/10px 1px no-repeat}
+.stack .tk{left:8px}
+.tk.t{top:calc(var(--head) + 10px)} .tk.b{bottom:calc(env(safe-area-inset-bottom,0px) + 9px)}
+.tk.m{top:calc(50% + var(--head) / 2 - env(safe-area-inset-bottom,0px) / 2 - 5px)}
+/* trial (24 Oct, Steuart): a third dashed line down the middle, exactly halfway between the two side lines; ?mid=0 hides it */
+.rule.m{left:calc((var(--side) + 100% - 9px) / 2)} .stack .rule.m{left:calc(50% - .5px)} html.nomid .rule.m{display:none}
+/* section bar: same size, type and thickness as a tab in the side strip, a muted version of the lit tab's yellow-lime */
+.pbar{display:flex;align-items:center;justify-content:center;height:30px;margin:0 10px 10px;background:#cdff3e;
+  font-size:12px;color:rgba(0,0,0,.78);white-space:nowrap}   /* page name in yellow-lime, as thick as the side tabs; the dotted line runs flush across its top edge */
+.pbar b{font-weight:700} .pbar small{font-size:10px;margin-left:4px}
+/* ?stack=1 (trial, 22 Oct): logo across the top, no side strip; the five page bars are thinner and stack up at the top of the screen as you pass
+   their pages and wait at the bottom for the pages still to come - always all five on screen, a tap goes there */
+.stack header nav{display:none}
+.stack main{padding-left:8px} .stack .rule.l{left:7px} .stack .bar{left:8px}
+.stack .sbar{display:none}
+.stack main > .pbar{position:sticky;z-index:14;margin:0 10px;font-size:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s;
+  justify-content:flex-start;padding:0 10px;height:23px;margin-bottom:-1px;color:#222;
+  background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left top/100% 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left bottom/100% 1px no-repeat,#fff}
+/* white bars with a thin dotted line between them (each overlaps the one before by 1 px, so the lines never double); only the page you are in is yellow-lime */
+.stack main > .pbar{margin-top:46px}   /* a little air between a page and the next page's bar (only while it flows; stacked bars sit tight) */
+/* inside the pages the waiting bars are a pale grey, so they read apart from the content; on the start page all white */
+.stack.inpg main > .pbar{background-color:#f2f2f2}
+.stack main > .pbar.on{background-color:#cdff3e!important}
+/* a tap shows first: the bar, tab or circle lights up, then the page moves (tapGo) */
+.stack main > .pbar.hit,.tab.hit{background-color:#cdff3e!important}
+.pin.hit b{animation:none!important;background:#cdff3e!important;box-shadow:inset 0 0 0 1px var(--red)} .pin.hit span{color:var(--red)}
+.stack .body{padding-top:10px}
+.stack .stage{height:calc(100svh - var(--head) - 2 * var(--bar) - 104px);min-height:330px}
+/* the start page fills the whole screen (largest viewport), so all five bars wait together at the bottom however the phone's toolbar is showing */
+.stack #start{min-height:calc(100lvh - var(--head) - 2 * var(--bar) - 147px)}
+/* 7 Nov (Steuart): a small white strip under the bottom bars, as in PASSAGE - helps not to hit the Android nav buttons by mistake */
+.stack{--foot:12px}
+.stack::after{content:"";position:fixed;left:8px;right:8px;bottom:0;height:calc(var(--foot) + env(safe-area-inset-bottom,0px));background:#fff;z-index:14;pointer-events:none}
+.stack.pairs #start{min-height:calc(100lvh - var(--head) - 2 * var(--bar) - 59px - var(--foot,0px))}   /* just tall enough that all bars wait together at the bottom */
+/* ?stack=2: half bars - each half moves on its own and locks in beside its partner */
+.stack main > .hb{position:sticky;z-index:14;display:flex;align-items:center;height:23px;padding:0 10px;font-size:12px;color:#222;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background-color .15s;
+  background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left top/100% 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left bottom/100% 1px no-repeat,#fff}
+/* trials (22 Oct): make each section read as one piece - ?sec=1 pale ground on every other section, ?sec=2 a dotted frame round each, ?sec=3 the section you are in turns pale lime */
+.sec1 main > section.pg:not(#start):nth-of-type(even){background:#f4f4f2}   /* about us, downloads, contact (start is the first section) */
+.sec1 main > section.pg:not(#start):nth-of-type(even) .cvb{background-color:#f4f4f2}   /* the full CV / bio / services bars take the same grey */
+.sec1 main > section.pg:not(#start),.sec2 main > section.pg:not(#start),.sec3 main > section.pg:not(#start){padding-top:12px;padding-bottom:16px}
+.sec1 main > section.pg:not(#start){margin-left:10px;margin-right:10px;padding-left:0;padding-right:0}   /* the grey ends where the title bars end */
+/* the same air in every section (22 Oct): 18 px from the title bar to the first thing; the section ends with its last thing, then 39 px to the next bar */
+.sec1 main > section.pg:not(#start){padding-top:18px!important;padding-bottom:0!important}   /* the grey ends on the last dotted line (the "more" bar); then 39 px of white to the next bar, the same after grey and white sections */
+.sec1 #contact .ctx{padding-bottom:16px}   /* contact ends with words, not a line: a little grey under them */
+.sec1 main > section.pg:not(#start) > .body{padding-top:0;padding-bottom:0}
+.sec1 main > section.pg:not(#start) > .body > :first-child,.sec1 main > section.pg:not(#start) > .body > :first-child > :first-child{margin-top:0!important;padding-top:0!important}
+.sec1 main > section.pg:not(#start) > .body > :last-child{margin-bottom:0!important}
+/* and everything with an edge - photos, boxes, dotted lines - runs out to that same edge; only the words keep 10 px in, in line with the title bar labels */
+.sec1 main > section.pg:not(#start) > .body{padding-left:0;padding-right:0}
+.sec1 main > section.pg:not(#start) > .body :is(p,h2,h3,h4,ul,ol,.lab,.firm,.lh){padding-left:10px;padding-right:10px}
+.sec1 main > section.pg:not(#start) > .body :is(.bgrid,.grid,.lks,.pdfs,.who,.cvp,article,.tile,.lk,.card,.sv3,.duo) :is(p,h2,h3,h4,ul,ol,.lab,.firm,.lh){padding-left:0;padding-right:0}
+.sec1:not(.stack) main > section.pg:not(#start){padding-top:0} .sec1:not(.stack) main > section.pg > .pbar{margin-left:0;margin-right:0}
+.sec2 main > section.pg:not(#start){margin-left:10px;margin-right:10px;padding-left:0;padding-right:0;background:var(--dh) left top/100% 1px no-repeat,var(--dh) left bottom/100% 1px no-repeat,var(--dv) left top/1px 100% no-repeat,var(--dv) right top/1px 100% no-repeat}
+.sec3 main > section.pg:not(#start){transition:background-color .35s} .sec3 main > section.pg.cur{background-color:#f6ffde}
+.stack main > .hb.hl{margin:22px 50% -1px 10px}
+.stack main > .hb.hr{margin:22px 10px -1px 50%;
+  background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left top/100% 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left bottom/100% 1px no-repeat,#fff}   /* 25 Oct: no dotted line down the left edge any more (it ran beside the middle guide line) - only above and below, like the left halves */
+.stack.tstk .bar.btop{border-bottom-color:transparent} .stack.bstk .bar.bbot{border-top-color:transparent}   /* the bars' own dotted edge is enough where they meet the arrow bars */
+.sback{position:fixed;left:18px;right:18px;z-index:13;background:#fff;pointer-events:none}
+.stack.inpg main > .hb{background-color:#f2f2f2}
+/* 1 Nov (Steuart, as in the PASSAGE app): on the start page the half bars pulse as whole bars, white to an extremely pale colour, each its own, one after another */
+@keyframes hbp{0%,100%{background-color:#fff}50%{background-color:var(--pc)}}
+.stack:not(.inpg) main > .hb{animation:hbp 3.4s ease-in-out infinite}
+.stack:not(.inpg) main > .hb[data-pc="0"]{--pc:#fbe0e3} .stack:not(.inpg) main > .hb[data-pc="1"]{--pc:#e6f4c8;animation-delay:-.7s}
+.stack:not(.inpg) main > .hb[data-pc="2"]{--pc:#dfe9fb;animation-delay:-1.4s} .stack:not(.inpg) main > .hb[data-pc="3"]{--pc:#fdf0c2;animation-delay:-2.1s}
+.stack:not(.inpg) main > .hb[data-pc="4"]{--pc:#ece2f8;animation-delay:-2.8s}
+@media (prefers-reduced-motion:reduce){.stack main > .hb{animation:none}}
+.stack main > .hb.on{background-color:#cdff3e!important} .stack main > .hb.hit{background-color:#cdff3e!important}
+.stack .stage{height:calc(100svh - var(--head) - 2 * var(--bar) - 126px)}
+.stack.pairs .stage{height:calc(100svh - var(--head) - 2 * var(--bar) - 48px)}
+.stack.pairs #legal{scroll-margin-top:62px}
+.stack main > #legal{margin-top:22px}   /* the same white before the impressum as before a section bar */
+.stack main > #start + .hb{margin-top:14px}   /* about us sits closer under the beetle (23 Oct) */   /* no bar of its own: lands just under the two rows of bars */
+.stack .pg:last-child{min-height:calc(100lvh - var(--head) - 2 * var(--bar) - 132px)}
+.stack.pairs .pg:last-child{min-height:calc(100lvh - var(--head) - 2 * var(--bar) - 44px - var(--foot,0px))}   /* the last page can always scroll up into place */
+.sbar{position:relative;z-index:1;height:1px;margin:10px 10px -1px}   /* one line between two pages, 10 px clear each side (the same as from the side lines to the content) */
+/* page boundary (21 Oct): the desktop's double edge ticks, pointing inwards from both guide lines, each running on as a dotted line right across;
+   the two lines are the old title bar's height apart */
+.sbar::before,.sbar::after{content:"";position:absolute;left:-10px;right:-11px;height:1px;
+  background:repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) left top/18px 1px no-repeat,
+    repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) right top/18px 1px no-repeat,
+    repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) 18px top/calc(100% - 36px) 1px no-repeat}
+.sbar::before{top:0} .sbar::after{content:none}
+
+/* start page: the upright beetle with the five circles beside it */
+#start{display:block;overflow:clip}
+html,body{overflow-x:clip}
+.stage{position:relative;height:calc(100svh - var(--head) - 2 * var(--bar) - 6px);min-height:430px;margin:0 auto}
+.beetle{cursor:pointer;-webkit-tap-highlight-color:transparent;position:absolute;left:50%;top:calc(24px + 5%);bottom:0;aspect-ratio:579/1276;transform:translateX(-50%);max-width:52vw}
+.beetle .whole{position:absolute;inset:0;background:url(../img/m-bug-up.webp) center/100% 100% no-repeat}
+.bp{position:absolute;display:none;background-image:url(../img/m-bug-up.webp);background-repeat:no-repeat;will-change:transform}
+.beetle.fly .bp{display:block} .beetle.fly .whole{visibility:hidden}   /* not .play - that is the game's box at the end and gave the beetle a jump */
+/* three taps on the beetle: a red heart pops out, zooms up to fill the screen and bursts into little hearts */
+.heartfx{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.heartfx svg{position:absolute;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;fill:var(--red);will-change:transform,opacity}
+.heartfx .sm{width:16px;height:16px;margin:-8px 0 0 -8px}
+.pin{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;width:25vw;max-width:110px;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
+.pin.l{left:6px} .pin.r{right:6px}
+.pin b{display:flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;background:#b8b8b8;font-weight:400;font-size:12px;
+  box-shadow:inset 0 0 0 1px #000;transition:background .15s}
+.pin b{position:relative}
+/* thin red rings ripple out of the circles one after another - 01, 02, 03, 04, then from the start - to show they can be tapped */
+.pin b::before,.pin b::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.6px solid var(--c1,var(--red));opacity:0;pointer-events:none;
+  animation:pinring 9s ease-out infinite;animation-delay:calc(var(--k) * 1.5s + .3s)}
+.pin b::after{border-color:var(--c2,var(--red));animation-delay:calc(var(--k) * 1.5s + .6s)}
+/* in turn each circle lights up yellow-lime (as if activated), sends out its rings, then turns grey again before the next one */
+.pin b{animation:pinon 9s ease-in-out infinite;animation-delay:calc(var(--k) * 1.5s)}
+@keyframes pinon{0%{background:#b8b8b8}2.5%{background:#cdff3e}14%{background:#cdff3e}16.7%{background:#b8b8b8}100%{background:#b8b8b8}}
+.pin:nth-of-type(1){--c1:#ffd400;--c2:#2f8cff} .pin:nth-of-type(2){--c1:#2fbf4a;--c2:#ffd400}
+.pin:nth-of-type(3){--c1:#2f8cff;--c2:#cdff3e} .pin:nth-of-type(4){--c1:#e30613;--c2:#2fbf4a} .pin:nth-of-type(5){--c1:#cdff3e;--c2:#e30613} .pin:nth-of-type(6){--c1:#3a3c37;--c2:#ffd400}
+@keyframes pinring{0%{transform:scale(1);opacity:.9}12.5%{transform:scale(2.3);opacity:0}100%{transform:scale(2.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pin b,.pin b::before,.pin b::after{animation:none}}
+.pin span{font-size:12px;line-height:1.15;background:rgba(255,255,255,.85);padding:1px 3px}
+/* thin dotted leader lines from the circles to the beetle, as on the desktop start page */
+.leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+/* the lines are white drawn in "difference": black over the white page, white where they cross the dark beetle, so they always show */
+#leads{mix-blend-mode:difference}
+.leads path{fill:none;stroke:#fff;stroke-width:1.2;stroke-dasharray:1.2 2.2}
+/* each line ends on the beetle in a big yellow dot with a black ring */
+.leads circle{fill:#ffd400;stroke:#000;stroke-width:1.2}
+.pin:active b{animation:none;background:var(--green);box-shadow:inset 0 0 0 1px var(--red)}
+.pin:active span{color:var(--red)}
+.hint{text-align:center;font-size:12px;color:#555;letter-spacing:.06em;margin:0;padding:4px 0 10px}
+/* projects: tiles in two columns */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{position:relative;display:block;font:inherit;color:inherit;aspect-ratio:1/1;padding:0;border:0;background:#f4f4f2;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to right,var(--dot) 0 1px,transparent 1px 3px) left top/100% 1px no-repeat,repeating-linear-gradient(to right,var(--dot) 0 1px,transparent 1px 3px) left bottom/100% 1px no-repeat,
+  repeating-linear-gradient(to bottom,var(--dot) 0 1px,transparent 1px 3px) left top/1px 100% no-repeat,repeating-linear-gradient(to bottom,var(--dot) 0 1px,transparent 1px 3px) right top/1px 100% no-repeat}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:4px 6px 5px;background:rgba(68,68,68,.7);color:#fff;text-align:left;line-height:1.15}
+.cap b{display:block;font-size:12px} .cap small{font-size:12px}
+.tile:active{outline:1px solid var(--red);outline-offset:-1px}
+.soon{margin:20px 4px;color:#555}
+/* about us & contact: every block in a dotted box, 8 px apart, like the project tiles */
+/* one job per line (22 Oct): dashed = page structure, dotted = round pictures only; text blocks are never boxed - their red subtitle and the space hold them together */
+.box{margin:26px 0 0}
+.body > .box:first-child{margin-top:4px}
+.box .firm{margin:0}
+#contact .body > .box:first-child{margin-top:0}
+.lab{margin:6px 0 6px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--red)}   /* small red subtitles, bold like the current tab */
+.firm{margin:0 0 6px;font-size:16px} .firm span{font-size:14px;color:#555}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 0}
+.who{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+/* ID card on top, filling the column (number, birth date and signature blurred) */
+.who .idw{display:block;align-self:stretch;position:relative}   /* the ID card fills the column, no frame of its own (Steuart, 21 Oct) */
+.who .idc{display:block;width:100%;height:auto;border-radius:6px}
+.who .idc.sq{width:63.4%;border-radius:0}   /* Steuart's portrait square, as tall as Cuong's card (23 Oct) */
+.cvr{margin:0;font-size:12px;color:#555}
+.who .role .rs,.cvr .rs{display:inline-block;width:2.5px;height:.95em;margin:0 6px;vertical-align:-.1em;background:#3a3c37}
+.who .role{margin:8px 0 0;font-size:12px;color:#555}
+.who h3,.cvn{margin:1px 0 0;font-weight:400;font-size:14px;line-height:1.15;color:var(--red)} .who h3 b,.cvn b{font-weight:700}
+.who .q,.cvn .q{margin:2px 0 0;font-size:12px;font-style:italic;font-weight:400;color:#555}
+.cvn .q{margin-left:3px}
+.who .fx{margin:6px 0 0;font-size:12px;line-height:1.3;color:#555} .who .fx b{font-weight:700;color:#222}
+.who .kt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:auto 0 0;padding-top:7px;font-size:min(12px,3.05vw);line-height:1.35;white-space:nowrap}
+.who .kt a{text-decoration:none}
+/* short text about the practice */
+.intro2{margin:8px 0 0;font-size:14px;line-height:1.4;color:#222}
+p.bt,.sp{margin:8px 0 0;font-size:14px;line-height:1.4;color:#222} .sp{margin-top:3px;font-size:14px}
+.sh{display:flex;align-items:center;gap:8px;margin:12px 0 2px;font-size:14px;font-weight:700;color:var(--red);letter-spacing:0} .sh img{width:18px;height:18px}
+.bio p{margin:8px 0 0;font-size:14px;line-height:1.4;color:#222}
+/* full bio and our services: two openers side by side, each unfolding underneath (one at a time) */
+.opn{display:flex;gap:18px;flex-wrap:wrap}
+/* openers (full bio, full services) sit on their subtitle's line, at the right */
+.lh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px} .lh .lab{margin:0} .lh .cvb{margin:0;padding:0}
+.fold > summary{display:none} .fold{margin:0}
+.svc h4{display:flex;align-items:center;gap:8px;margin:12px 0 2px;font-size:14px;font-weight:700;color:var(--red);letter-spacing:0}
+.svc h4 img{width:18px;height:18px}
+.sv3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 6px}
+#us .cvp + .box{margin-top:26px}
+.sv3 div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.sv3 img{width:25px;height:25px} .sv3 b{font-size:14px;color:var(--red);letter-spacing:0}
+.sv3 span{font-size:12px;line-height:1.3;color:#555}
+.svc p{margin:3px 0 0;font-size:14px;line-height:1.4;color:#222}
+/* the CVs open under both columns */
+.cvp > summary{display:none} .cvp{margin:0} .cvp .box{margin-top:26px} .cvp .cvb{margin-top:10px}
+/* full CV: the same white bar as the other openers, one per column, the gap between the columns showing they are two */
+.who .cvb,.cvp .cvb{display:flex;align-self:stretch;width:100%;height:30px;margin-top:8px;padding:0 2px;
+  background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left top/100% 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left bottom/100% 1px no-repeat,#fff}
+details,.cvb{margin:4px 0 0}
+/* "CV (+) full CV": a red cross in a circle that sends out pulsing yellow-lime rings; open, it becomes a minus and reads "close" */
+summary,.cvb{border:0;background:none;font-family:inherit;color:inherit;display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:14px;letter-spacing:.06em;padding:1px 0;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+summary b,.cvb b{color:var(--red);font-weight:700;font-size:14px;margin-left:-3px} .cvt{color:#222;font-weight:300;font-size:14px}
+.cvx{width:20px;height:20px;overflow:visible}
+.cvx .c{fill:#fff;stroke:var(--red);stroke-width:1.5} .cvx path{stroke:var(--red);stroke-width:1.6;stroke-linecap:round}
+.cvx .r1,.cvx .r2{fill:none;stroke:#cdff3e;stroke-width:2.2;transform-box:fill-box;transform-origin:center;animation:cvp 1.8s ease-out infinite}
+.cvx .r2{animation-delay:.9s}
+@keyframes cvp{0%{transform:scale(1);opacity:.95}100%{transform:scale(1.9);opacity:0}}
+details[open] > summary .cvx .v,[aria-expanded=true] .cvx .v{display:none} details[open] > summary .cvx .r1,details[open] > summary .cvx .r2,[aria-expanded=true] .cvx .r1,[aria-expanded=true] .cvx .r2{display:none}
+details[open] > summary .cvt,[aria-expanded=true] .cvt{font-size:0} details[open] > summary .cvt::after,[aria-expanded=true] .cvt::after{content:"close";font-size:14px}
+@media (prefers-reduced-motion:reduce){.cvx .r1,.cvx .r2{display:none}}
+details h4{margin:12px 0 2px;font-size:14px;color:var(--red);font-weight:700}
+details ul{margin:0;padding:0 0 0 14px;font-size:14px;line-height:1.4;color:#222} details li{margin:2px 0}
+.addr{margin:0;font-size:14px;line-height:1.4}   /* compact: two short lines */
+.ctx{margin:22px 0 0;text-align:center;font-size:min(13.5px,3.6vw);line-height:1.35;color:#222;white-space:nowrap}   /* closing line, in the address type (not italic) */   /* closing line, like a full stop: two centred lines, a dash before and after */
+.ctx .hd{font-style:normal;margin:0 .4em}
+/* the partners on the contact page too (as on the desktop), compact */
+.pcs{margin:12px 0 0;font-size:12px;line-height:1.4} .pcs p{margin:0 0 8px} .pcs b{font-weight:700} .pcs a{text-decoration:none}
+/* copyright, as at the foot of the desktop side bar */
+.legal h4{margin:12px 0 2px;font-size:12px;font-weight:700;color:#222} .legal p{margin:0;font-size:12px;line-height:1.3;color:#222} .legal .lp{color:#555;font-size:12px}
+.legal a{color:#1a5fd0;text-decoration:none} .legal a[href^="tel:"]{color:#167a32} .legal .todo{color:#e30613}
+.ptrail{position:absolute;inset:0;width:100%;height:100%}
+/* the end of the page: mark + copyright, and the pulsing dot that opens the game */
+.fin{position:relative;display:flex;justify-content:center;margin:26px 0 10px;min-height:86px}
+.todesk{display:block;margin-top:6px;font-size:12px;letter-spacing:.06em;color:#6e6e6a;text-decoration:none}
+.finm{display:flex;flex-direction:column;align-items:center;gap:2px} .finm img{width:26px;height:26px} .finm span{font-size:16px;color:var(--red)} .finm b{font-weight:700} .finm .copy{margin:4px 0 0}
+.pgo{position:absolute;right:6px;top:2px;display:flex;align-items:center;gap:0;border:0;background:none;padding:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pgo .pme{font-size:12px;letter-spacing:.06em;color:#555;white-space:nowrap}
+.pgo .pld{width:22px;height:1px;margin:0 2px 0 5px;background:var(--dh)}
+.pgo .pdot{position:relative;margin:0;width:40px;height:40px;cursor:pointer}
+dialog#game{inset:0;z-index:70;padding:0;overflow:hidden}
+.play{position:absolute;inset:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;background:#fff}
+.gx{position:absolute;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:4}
+.pkey{display:flex;align-items:center;gap:4px;margin-top:10px;font-size:14px;color:#222} 
+.pf{position:absolute;left:0;top:0;display:block;pointer-events:none}
+.pf.f1{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--red)}
+.pf.f2{width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;border:2.5px solid var(--red);box-sizing:border-box}
+.pf.f5{width:13px;height:13px;margin:-6.5px 0 0 -6.5px;background:#2f8cff;transform:rotate(45deg)}
+.pkey .pf.pf{position:relative;left:auto;top:auto;display:inline-block;flex:none;margin:0 1px 0 12px} .pkey .pf.pf:first-child{margin-left:0} .pkey .pf.f5{transform:rotate(45deg) scale(.85)}
+.pf.f10{width:20px;height:20px;margin:-10px 0 0 -10px;background:#ffd400;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);filter:drop-shadow(0 0 .5px #3a3c37)}
+.pplus{position:absolute;left:0;top:0;font-weight:700;font-size:16px;color:var(--red);pointer-events:none;z-index:3}
+.play .pdot{touch-action:none;width:56px;height:56px;margin:-28px 0 0 -28px}
+.pdot{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;display:flex;align-items:center;justify-content:center;cursor:grab}
+.pdot b{width:10px;height:10px;border-radius:50%;background:#cdff3e;box-shadow:0 0 0 1px #3a3c37;animation:pdp 1.4s ease-in-out infinite}
+.pdot::before,.pdot::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:1px solid var(--red);opacity:0;animation:pdr 1.8s ease-out infinite}
+.pdot::after{animation-delay:.9s}
+@keyframes pdp{50%{transform:scale(1.25)}} @keyframes pdr{0%{transform:scale(1);opacity:.8}100%{transform:scale(4.2);opacity:0}}
+.pbug{position:absolute;left:0;top:0;width:38px;height:84px;margin:-42px 0 0 -19px;pointer-events:none;will-change:transform}
+.stack{--stk:132px} .stack.pairs{--stk:44px}
+.pscore{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 48px);display:flex;justify-content:space-between;font-size:12px;letter-spacing:.06em;color:#555;pointer-events:none;z-index:2}
+.pscore b{color:var(--red);font-size:14px;margin-left:4px}
+.phint{position:absolute;left:0;right:0;top:30%;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;pointer-events:none;transition:opacity .5s;z-index:2}
+.phint b{font-size:21px;color:var(--red)} .phint span{font-size:14px;color:#222} .phint small{margin-top:6px;font-size:12px;letter-spacing:.06em;color:#6e6e6a}
+.play.go .phint{opacity:0}
+.pfood{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(227,6,19,.35);pointer-events:none}
+.pend{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:2}
+.pend img{width:26px;height:26px} .pend span{font-size:16px;color:var(--red)} .pend b{font-weight:700} .pend .copy{margin:4px 0 0}
+.pmsg{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:22px;font-weight:700;color:var(--red);pointer-events:none;z-index:3}
+.pdd{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none}   /* the round dd badge the beetle sends out when it catches the dot */
+.copy{margin:18px 0 0;text-align:center;font-size:12px;letter-spacing:.06em;color:#6e6e6a}   /* closing line, like a full stop */
+p.lab:not(.first){margin-top:26px}
+.box .lab.first{margin-top:0}
+.mapw{position:relative;z-index:0;isolation:isolate;margin:10px 0 0}
+.map{height:56svh;min-height:300px;background:#eee}
+.mz{position:absolute;right:9px;top:9px;z-index:500;display:flex;flex-direction:column;gap:4px}
+.mz button{width:36px;height:36px;border:0;border-radius:50%;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+.mz #zhome{margin-top:9px}
+.mz svg{display:block;width:100%;height:100%;overflow:visible}
+.mz circle{fill:rgba(255,255,255,.9);stroke:#e30613;stroke-width:.7}
+.mz path{fill:none;stroke:#e30613;stroke-width:.85;stroke-linecap:round;stroke-linejoin:round}
+.mz button:active circle{fill:var(--green)}
+.mapl{margin:6px 0 0;font-size:12px}
+/* "dasein-design" in text is always in the logo red */
+.dd{color:var(--red)}
+/* links that do something: phone numbers green (call), e-mail and web addresses blue */
+a[href^="tel:"]{color:#167a32} a[href^="mailto:"],.mapl a{color:#1a5fd0}
+.pinH{position:relative;width:34px;height:44px;font-size:12px}
+.pinsvg{display:block;width:100%;height:100%;overflow:visible}
+.pinsvg .pb{fill:#3a3c37} .pinsvg .pw{fill:#fff}
+.pinsvg .pr{fill:none;stroke:#3a3c37;stroke-width:1;vector-effect:non-scaling-stroke}
+.pinsvg .pa{fill:#4d4f4a;stroke:#1a1a1a;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.pinsvg text{fill:#3a3c37;font:700 6.4px Carlito,Calibri,sans-serif;text-anchor:middle;dominant-baseline:central}
+.plab{position:absolute;left:calc(100% + .35em);bottom:62%;white-space:nowrap;background:rgba(255,255,255,.92);color:#222;font:400 12px/1.3 Carlito,Calibri,sans-serif;padding:.3em .55em}
+.plab b{font-weight:700}
+.leaflet-container{font-family:Carlito,Calibri,sans-serif} .leaflet-control-attribution{font-size:12px!important} .soon a{color:var(--red)}
+/* project pop-up: full screen, swipe through the photos */
+/* pop-ups leave the side strip (and in the other versions the header) free, so the logo and the tabs stay in reach */
+dialog{position:fixed;inset:var(--head) 8px 0 var(--side);z-index:40;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;overflow-y:auto;color:#222}
+html.dlg{overflow:hidden}
+.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;background:rgba(255,255,255,.94)}
+.cnt{display:flex;align-items:center;gap:8px;font-size:14px;color:#555;letter-spacing:.06em}
+.cnt b{color:var(--red);font-weight:400}
+.cnt button,.x{border:0;background:none;padding:6px;margin:-6px;display:flex}
+.top.tc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center} .top.tc .x{justify-self:end}   /* project pop-up (23 Oct): "projects 06 / 11" in the middle at the top, the small W / E project arrows right beside it */
+.cnt.pk{gap:10px;font-size:14px} .cnt.pk button{margin:-6px 0;outline:none;-webkit-tap-highlight-color:transparent}
+.x{outline:none;-webkit-tap-highlight-color:transparent} .x svg{width:22px;height:22px} .x .rg{fill:none;stroke:#3a3c37;stroke-width:var(--hp)} .x .xx{fill:none;stroke:#1a1a1a;stroke-width:1.15;stroke-linecap:round}
+.ar{overflow:visible} .ar .rg{fill:none;stroke:#3a3c37;stroke-width:var(--hp)} .ar .dt{fill:#4d4f4a;stroke:#1a1a1a;stroke-width:var(--hp);stroke-linejoin:round}
+.ar text{fill:#3a3c37;font:700 6.4px Carlito,Calibri,sans-serif;text-anchor:middle;dominant-baseline:central} .ar .tr{display:none}
+.photos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#fff}
+.phw::after{display:none}   /* one clean photo: no frame, no grey bands */
+.phw::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--dh) left top/100% 1px no-repeat,var(--dh) left bottom/100% 1px no-repeat,var(--dv) left top/1px 100% no-repeat,var(--dv) right top/1px 100% no-repeat}
+.photos::-webkit-scrollbar{display:none}
+.photos img{flex:none;width:100%;height:44svh;object-fit:contain;scroll-snap-align:center}
+/* the pop-ups fill exactly one screen; nothing scrolls up and down */
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+dialog .top{flex:none}
+.phw{position:relative;flex:none;margin:0 10px}
+.phw button{position:absolute;top:50%;margin-top:-21px;width:42px;height:42px;border:0;padding:0;border-radius:50%;background:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent;transition:opacity .2s}
+.phw .pw{left:6px} .phw .pe{right:6px}
+.phw button:disabled{opacity:0;pointer-events:none}
+.pcount{font-size:12px;color:#6e6e6a;letter-spacing:.06em;padding:6px 12px 0}
+.dots{display:flex;gap:4px;justify-content:center;padding:6px 0 0}
+.dots i{width:6px;height:6px;border-radius:50%;background:#ccc} .dots i.on{background:var(--red)}
+.txt{flex:1;min-height:0;overflow:hidden;position:relative;padding:4px 10px 0}
+.txt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.96))}
+.txt h2{margin:4px 0 0;color:var(--red);font-size:16px;line-height:1.15}
+.txt p{margin:5px 0 0;font-size:14px;line-height:1.4;color:#222}
+.txt dl{margin:8px 0 0;padding-top:6px;background:var(--dh) left top/100% 1px no-repeat;display:grid;grid-template-columns:auto 1fr auto 1fr;gap:2px 8px;font-size:12px;line-height:1.3}
+.txt dt{color:#6e6e6a} .txt dd{margin:0}
+.nav2{flex:none;display:flex;justify-content:space-between;align-items:center;margin:0 10px;padding:4px 0 calc(env(safe-area-inset-bottom,0px) + 8px);background:var(--dh) left top/100% 1px no-repeat}
+.nav2 button{display:flex;align-items:center;gap:8px;border:0;background:none;font:400 12px Carlito,Calibri,sans-serif;letter-spacing:.06em;color:#555;padding:6px 0}
+/* downloads & links */
+.intro{margin:0 0 8px;font-size:14px;line-height:1.4;color:#555}
+.pdfs{list-style:none;margin:10px 0 0;padding:0}
+.pdfs{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}   /* the four PDFs in two rows of two */
+.pdfs li{display:flex;align-items:center;gap:8px;padding:4px 0} .pdfs span{font-size:14px!important;line-height:1.4}
+.pdfs li:last-child{background:none}
+.pdfs img{width:26px;height:auto}
+.pdfs span{font-size:14px} .pdfs small{display:block;font-size:12px;color:#6e6e6a;letter-spacing:.06em}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:12px}
+/* checkerboard (24 Oct, Steuart): each link - logo, name and line - sits on its own square, grey and white taking turns like a draughts board, so it is clear which text belongs to which logo; ?chk=0 shows the old look */
+.links.chk{gap:0} .links.chk .lk{padding:10px 10px 12px;background:#f4f4f2}
+.links.chk .lk:nth-child(4n+2),.links.chk .lk:nth-child(4n+3){background:#fff}
+html.nochk .links.chk{gap:14px 10px} html.nochk .links.chk .lk{padding:0;background:none!important}
+/* long grids (links, bits & bats) show about six at first, fading out greyed; "more …" shows the rest */
+.cut{overflow:hidden;transition:max-height .45s ease}
+.cut[data-extra].shut{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),rgba(0,0,0,.15));mask-image:linear-gradient(#000 calc(100% - 34px),rgba(0,0,0,.15))}
+.cut.shut{-webkit-mask-image:linear-gradient(#000 55%,rgba(0,0,0,.18));mask-image:linear-gradient(#000 55%,rgba(0,0,0,.18))}
+.more{position:relative;z-index:2;display:flex;width:100%;height:30px;margin:-30px 0 0;padding:0 2px;background:
+  repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left top/100% 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left bottom/100% 1px no-repeat,rgba(255,255,255,.94)}
+/* open: the bar drops back under the grid */
+.more[aria-expanded=true]{margin-top:8px}
+.more .cl{display:none} .more[aria-expanded=true] .cl{display:inline} .more[aria-expanded=true] .op{display:none}
+.more[aria-expanded=true] .cvt::after{content:none} .more[aria-expanded=true] .cvt{font-size:14px}
+@media (prefers-reduced-motion:reduce){.cut{transition:none}}
+.lk{display:flex;flex-direction:column;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.lg{display:flex;align-items:center;justify-content:center;height:50px;padding:9px 12px;background:#fff;position:relative}   /* low rectangles: each logo (trimmed to its edges, m-lg-*) at most 32 px high, a small margin all round */
+.lg img{display:block;max-width:100%;max-height:32px;width:auto;height:auto;object-fit:contain}
+.lg::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to right,var(--dot) 0 1px,transparent 1px 3px) left top/100% 1px no-repeat,repeating-linear-gradient(to right,var(--dot) 0 1px,transparent 1px 3px) left bottom/100% 1px no-repeat,
+  repeating-linear-gradient(to bottom,var(--dot) 0 1px,transparent 1px 3px) left top/1px 100% no-repeat,repeating-linear-gradient(to bottom,var(--dot) 0 1px,transparent 1px 3px) right top/1px 100% no-repeat}
+.lk b{margin-top:5px;font-size:14px;color:var(--red)} .lk small{font-size:12px;line-height:1.3;color:#555}
+.lk:active .lg{background:var(--green)}
+/* bits & bats: two columns, the tall pictures over two rows */
+.bgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:calc((100vw - var(--side) - 28px) / 2 * .9);grid-auto-flow:dense;gap:8px}
+.bgrid .tile{aspect-ratio:auto;height:100%}
+.bgrid .tall{grid-row:span 2}
+/* notes and links among the photos: a box of their own (dotted frame, grey bar underneath, like the photo tiles), type instead of a picture */
+.cwc{padding:6px 14px 30px;overflow:auto} .cwc .lab{margin-top:10px} .cwc h2{margin:6px 0 10px;font-size:20px;line-height:1.2;color:var(--red)}
+.cwc p{margin:0;font-size:14px;line-height:1.4;color:#222} .cwc .q{font-size:19px;line-height:1.45} .cwc .todo{color:var(--red)}
+.cwc .qm{display:block;font-style:normal;font-size:64px;line-height:.5;height:30px;margin-top:22px;color:var(--red)}
+.cwc .open{display:inline-block;margin-top:16px;font-size:14px;color:#1a5fd0;text-decoration:none;padding:6px 0;background:var(--dh) left bottom/100% 1px no-repeat}
+/* one picture full screen, swipe to the next */
+.ivcap{padding:10px 10px 30px;color:var(--red);font-size:16px;font-weight:700}
+.ivcap small{display:block;margin-top:4px;color:#6e6e6a;font-weight:400;font-size:12px;letter-spacing:.06em}

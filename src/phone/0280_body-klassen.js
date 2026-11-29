@@ -1,0 +1,1 @@
+document.body.classList.add('stack','pairs','wtr');

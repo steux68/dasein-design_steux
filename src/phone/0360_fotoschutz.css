@@ -1,0 +1,43 @@
+/* photos are harder to copy (24 Oct): no dragging, no selecting, no long-press "save image" on phones */
+img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* totop */
+html{--bar:0px!important}
+.bar{border:0!important;background:none!important;pointer-events:none}.bar::after{display:none!important}.bar button{display:none!important}
+#toTop{position:fixed;right:18px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;
+ border:0;border-radius:0;background:var(--dh) left top/100% 1px no-repeat,var(--dh) left bottom/100% 1px no-repeat,var(--dv) left top/1px 100% no-repeat,var(--dv) right top/1px 100% no-repeat,rgba(255,255,255,.94);opacity:0;pointer-events:none;transition:opacity .25s;-webkit-tap-highlight-color:transparent}
+#toTop.on{opacity:1;pointer-events:auto}
+#toTop svg{width:20px;height:20px;fill:none;stroke:#3a3c37;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ticks-short */
+.tk{background:repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) left top/var(--tw,7px) 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) left bottom/var(--tw,7px) 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) right top/var(--tw,7px) 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) right bottom/var(--tw,7px) 1px no-repeat!important}
+
+/* edge-align */
+.sec1 main > section.pg:not(#start) > .body :is(p,h2,h3,h4,ul,ol,.lab,.firm,.lh){padding-left:0;padding-right:0}
+
+/* tidy-edges */
+header{padding-left:18px!important;padding-right:18px!important}
+
+/* photo-border (rewritten 11 Nov, UI audit A1): the frame sits in a 1 px transparent border outside the image and is drawn with the fine dotted line
+   (1 px dot, 2 px gap: --dh / --dv, the same as every other dotted line) - not with the browser's own, denser "dotted" border */
+.tile,.phw,.wp img,.wpbody .wpi,.wsw .wth img,.wsq{box-sizing:border-box;border:1px solid transparent;background-origin:border-box;background-repeat:no-repeat;
+ background-image:var(--dh),var(--dh),var(--dv),var(--dv);background-position:left top,left bottom,left top,right top;background-size:100% 1px,100% 1px,1px 100%,1px 100%}
+.wp img,.wpbody .wpi,.wsw .wth img,.wsq{outline:0!important}
+.tile::after,.phw::after{display:none!important}
+.mapl a{text-decoration:none}   /* B10: links are regular blue, never underlined */
+/* C3 (11 Nov): invisible larger touch areas, about 40 px - the look is unchanged */
+.wtr .wsw{position:relative}
+.wsw::before{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:44px;transform:translateY(-50%)}
+a[href^="tel:"],a[href^="mailto:"]{position:relative}
+a[href^="tel:"]::after,a[href^="mailto:"]::after{content:"";position:absolute;left:-3px;right:-3px;top:-11px;bottom:-11px}
+/* linie-breite */
+header{border-image:none!important;border-bottom:1px solid transparent!important}
+header::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:1px;background:var(--gh);pointer-events:none}
+/* info-credit */
+.utl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+.utl button{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 10px;font:inherit;font-size:14px;color:#222;cursor:pointer;border:1px solid transparent;border-radius:0;
+ background-color:#fff!important;background-image:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px),repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px),repeating-linear-gradient(to bottom,#b8b8b8 0 1px,transparent 1px 3px),repeating-linear-gradient(to bottom,#b8b8b8 0 1px,transparent 1px 3px)!important;background-position:left top,left bottom,left top,right top!important;background-size:100% 1px,100% 1px,1px 100%,1px 100%!important;background-repeat:no-repeat!important;background-origin:border-box!important}
+.utl button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.utl button:active{background-color:#f4f4f4!important}
+.ucr{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px auto 0;max-width:200px;font-size:12px;color:#777;text-align:center;line-height:1.2}
+.ucr .bx{width:100%;height:46px;display:grid;place-items:center;padding:3px 6px;border:1px solid transparent;box-sizing:border-box;background-color:#fff!important;background-image:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px),repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px),repeating-linear-gradient(to bottom,#b8b8b8 0 1px,transparent 1px 3px),repeating-linear-gradient(to bottom,#b8b8b8 0 1px,transparent 1px 3px)!important;background-position:left top,left bottom,left top,right top!important;background-size:100% 1px,100% 1px,1px 100%,1px 100%!important;background-repeat:no-repeat!important;background-origin:border-box!important}
+.ucr .bx img{max-height:38px;max-width:100%;display:block}

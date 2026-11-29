@@ -1,0 +1,240 @@
+[
+ {
+  "art": "html",
+  "text": "<!doctype html>\n<html lang=\"de\">\n<head>"
+ },
+ {
+  "art": "script",
+  "datei": "0020_start-immer-oben.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "script",
+  "datei": "0030_schalter-url.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "html",
+  "datei": "0040_kopf-meta.html"
+ },
+ {
+  "art": "script",
+  "datei": "0050_start-top.js",
+  "tag": "<script id=\"start-top\">"
+ },
+ {
+  "art": "script",
+  "datei": "0060_sw-reg.js",
+  "tag": "<script id=\"sw-reg\">"
+ },
+ {
+  "art": "html",
+  "datei": "0070_titel-meta.html"
+ },
+ {
+  "art": "style",
+  "datei": "0080_basis.css",
+  "tag": "<style>"
+ },
+ {
+  "art": "style",
+  "datei": "0100_knopf-schrift.css",
+  "tag": "<style>"
+ },
+ {
+  "art": "style",
+  "datei": "0110_arrows-css.css",
+  "tag": "<style id=\"arrows-css\">"
+ },
+ {
+  "art": "style",
+  "datei": "0120_a11y-css.css",
+  "tag": "<style id=\"a11y-css\">"
+ },
+ {
+  "art": "style",
+  "datei": "0140_stack-css.css",
+  "tag": "<style id=\"stack-css\">"
+ },
+ {
+  "art": "style",
+  "datei": "0160_safe-ui.css",
+  "tag": "<style id=\"safe-ui\">"
+ },
+ {
+  "art": "style",
+  "datei": "0180_test-farbe.css",
+  "tag": "<style id=\"test-farbe\">"
+ },
+ {
+  "art": "style",
+  "datei": "0200_popup-pfeile-css.css",
+  "tag": "<style id=\"popup-pfeile-css\">"
+ },
+ {
+  "art": "style",
+  "datei": "0220_legal-uni.css",
+  "tag": "<style id=\"legal-uni\">"
+ },
+ {
+  "art": "style",
+  "datei": "0230_menue-linien-css.css",
+  "tag": "<style id=\"menue-linien-css\">"
+ },
+ {
+  "art": "style",
+  "datei": "0240_header-einheit-css.css",
+  "tag": "<style id=\"header-einheit-css\">"
+ },
+ {
+  "art": "script",
+  "tag": "<script src=\"common.js?v={{VERSION}}\">",
+  "text": ""
+ },
+ {
+  "art": "style",
+  "datei": "0260_audit-rest.css",
+  "tag": "<style id=\"audit-rest\">"
+ },
+ {
+  "art": "html",
+  "text": "</head>\n<body>\n"
+ },
+ {
+  "art": "script",
+  "datei": "0280_body-klassen.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "html",
+  "datei": "0290_seite.html"
+ },
+ {
+  "art": "script",
+  "datei": "0300_app.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "script",
+  "datei": "0320_karte.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "script",
+  "datei": "0340_links-neuer-tab.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "style",
+  "datei": "0360_fotoschutz.css",
+  "tag": "<style>"
+ },
+ {
+  "art": "script",
+  "datei": "0380_fotoschutz.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "script",
+  "datei": "0400_update-pruefen.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "html",
+  "text": "<button type=\"button\" id=\"toTop\" aria-label=\"back to the top\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 15L12 8L19 15\"/></svg></button>"
+ },
+ {
+  "art": "script",
+  "datei": "0420_totop-js.js",
+  "tag": "<script id=\"totop-js\">"
+ },
+ {
+  "art": "script",
+  "datei": "0430_ticks-js.js",
+  "tag": "<script id=\"ticks-js\">"
+ },
+ {
+  "art": "script",
+  "datei": "0450_credit-knoepfe.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "script",
+  "datei": "0470_a11y-js.js",
+  "tag": "<script id=\"a11y-js\">"
+ },
+ {
+  "art": "style",
+  "datei": "0490_ripple-css.css",
+  "tag": "<style id=\"ripple-css\">"
+ },
+ {
+  "art": "script",
+  "datei": "0510_ripple-js.js",
+  "tag": "<script id=\"ripple-js\">"
+ },
+ {
+  "art": "style",
+  "datei": "0530_barfx-css.css",
+  "tag": "<style id=\"barfx-css\">"
+ },
+ {
+  "art": "style",
+  "datei": "0540_num12-css.css",
+  "tag": "<style id=\"num12-css\">"
+ },
+ {
+  "art": "script",
+  "datei": "0560_barfx-js.js",
+  "tag": "<script id=\"barfx-js\">"
+ },
+ {
+  "art": "script",
+  "datei": "0580_de-only.js",
+  "tag": "<script id=\"de-only\">"
+ },
+ {
+  "art": "script",
+  "tag": "<script src=\"../lang.js?v={{VERSION}}\">",
+  "text": ""
+ },
+ {
+  "art": "script",
+  "datei": "0610_morebar-js.js",
+  "tag": "<script id=\"morebar-js\">"
+ },
+ {
+  "art": "style",
+  "datei": "0630_look-css.css",
+  "tag": "<style id=\"look-css\">"
+ },
+ {
+  "art": "script",
+  "datei": "0640_look-js.js",
+  "tag": "<script id=\"look-js\">"
+ },
+ {
+  "art": "style",
+  "datei": "0660_tableiste.css",
+  "tag": "<style id=\"tableiste-css\">"
+ },
+ {
+  "art": "script",
+  "datei": "0670_tableiste.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "script",
+  "datei": "0690_leisten-nummern.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "script",
+  "datei": "0710_common-wire.js",
+  "tag": "<script id=\"common-wire\">"
+ },
+ {
+  "art": "html",
+  "text": "</body>\n</html>\n"
+ }
+]

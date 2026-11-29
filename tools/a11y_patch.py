@@ -8,7 +8,7 @@ if(m&&m.tagName!=="MAIN"&&!m.getAttribute("role"))m.setAttribute("role","main");
 if(!document.querySelector("h1")){var h=document.createElement("h1");h.textContent="dasein-design \\u00b7 architecture + design \\u00b7 Wien";h.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0";var t=m||document.body;t.insertBefore(h,t.firstChild);}
 document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||"").trim()&&!b.getAttribute("aria-label"))b.setAttribute("aria-label","show or hide the full text");});})();</script>
 '''
-for f in ('phone/index.html', 'index.html'):
+for f in ('index.html',):   # seit 29.11.2026 nur noch Desktop; die App wird aus src/phone/ gebaut
     s = open(f, encoding='utf-8').read()
     if 'id="a11y-js"' in s:
         print(f, 'schon vorhanden'); continue

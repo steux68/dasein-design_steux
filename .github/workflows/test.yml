@@ -1,0 +1,24 @@
+# dasein-App · automatischer Test bei jedem Push auf main (wie PASSAGE, 29.11.2026)
+# 1. Passt phone/index.html zum Quellstand in src/phone/?  2. Rundgang durch alle Tabs & Pop-ups ohne Fehler?
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: phone/index.html passt zum Quellstand
+        run: python3 src/bauen_phone.py --pruefen
+      - name: Playwright installieren
+        run: |
+          pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Rundgang durch alle Ansichten
+        run: python3 tests/rundgang_phone.py

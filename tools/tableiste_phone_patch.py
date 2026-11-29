@@ -56,7 +56,7 @@ body.tabs #services .more[data-g=g-svc]{display:none!important}
  transform:rotate(-90deg) translateY(44px);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
 .crail.on{transform:rotate(-90deg);opacity:1;pointer-events:auto}
 .crail img{height:20px;width:auto;display:block;flex:none}
-.crail img.mk{height:12px;margin-left:-2px}
+.crail img.mk{height:18px;transform:rotate(90deg)}
 .crail span b{font-weight:700}
 .crail span{color:#c00010}
 .crail button{all:unset;position:relative;font-size:12px;font-weight:700;letter-spacing:.06em;color:#1a5fd0;background:#dfe9fa;padding:1px 8px 2px;line-height:1.2;cursor:pointer}
@@ -143,14 +143,19 @@ JS=r'''
 
  /* Copyright-Leiste rechts auf der Titelseite */
  const cr=document.createElement('footer');cr.className='crail';
- cr.innerHTML='<img src="../img/dd-kaefer.webp" alt="" width="300" height="135"><img class="mk" src="../img/m-mark.png" alt="" width="200" height="200"><span>© 2026 dasein<b>-design</b></span><button type="button">[Impressum]</button>';
+ cr.innerHTML='<img class="mk" src="../img/m-mark.png" alt="dasein-design" width="200" height="200"><span>© 2026 dasein<b>-design</b></span><button type="button">[Impressum]</button>';
  document.body.appendChild(cr);cr.querySelector('button').addEventListener('click',()=>go('contact','legal',false));
  function crail(){const st=$('start'),w=$('wonder');const on=tab==='us'&&st&&!(w&&!w.hidden)&&st.getBoundingClientRect().bottom>innerHeight*.6;cr.classList.toggle('on',!!on);}
  setTimeout(crail,900);addEventListener('scroll',crail,{passive:true});setInterval(crail,700);
  const fin=document.querySelector('#legal .finm');if(fin&&!fin.querySelector('.finbugw')){const w=document.createElement('div');w.className='finbugw';w.innerHTML='<img class="finbug" src="../img/m-bug-up.webp" alt="" loading="lazy">';fin.prepend(w);}
+ const uc=document.querySelector('#legal .ucrtop'),fn=document.querySelector('#legal .fin');if(uc&&fn&&uc.nextElementSibling!==fn)fn.before(uc);
+ const cp=document.querySelector('#legal .fin .copy');if(cp)cp.textContent='© 2026 dasein-design';
  window.daseinTab=k=>go(k,k,false);
 })();
 '''
+OLD="var t=q('.tk.t'),b=q('.tk.b'),m=q('.tk.m');if(!t||!b)return;"
+NEW="var t=q('.tk.t'),b=q('.tk.b'),m=q('.tk.m');if(!t||!b||document.body.classList.contains('tabs'))return;"
+if OLD in s: s=s.replace(OLD,NEW)  # altes Strich-Skript schweigt im Tab-Modus (sonst flackern die Striche)
 blk=A+'<style id="tableiste-css">'+CSS+'</style><script>'+JS+'</script>'+B
 i=s.rindex('</body>'); s=s[:i]+blk+s[i:]
 old=s[s.index('const V="')+9:][:14]; V=time.strftime('%Y%m%d%H%M%S')

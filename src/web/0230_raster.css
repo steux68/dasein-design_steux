@@ -114,7 +114,7 @@
 .dwsw[aria-pressed=true] .tg b{transform:translateX(calc(15 * var(--u)))}
 
 /* rechter Rand: © dasein-design & [Impressum] im hellblauen Kästchen wie in der App */
-.chrome [data-node-id="104:9"] p{font-size:calc(12 * var(--u))!important;line-height:1.2}
+.chrome [data-node-id="104:9"] p{font-size:calc(12 * var(--u) * var(--cpf,1))!important;line-height:1.2;white-space:nowrap!important}.chrome a.impl.ib{white-space:nowrap}
 .chrome .cpr{color:#e30613;font-family:Carlito,Calibri,sans-serif;font-weight:400}.chrome .cpr b{font-weight:700}
 .chrome a.impl.ib{display:inline-block;margin-left:calc(8 * var(--u));padding:calc(3 * var(--u)) calc(6 * var(--u));background:#dfe9fa;color:#1a5fd0!important;font-weight:700;letter-spacing:.04em;border-radius:calc(3 * var(--u));text-decoration:none;pointer-events:auto}
 .chrome a.impl.ib:hover{background:#c9dbf7}

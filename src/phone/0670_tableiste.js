@@ -34,9 +34,16 @@
   /* eingeklappte Raster (.cut) messen sich bei resize neu; versteckte Seiten hatten Höhe 0 */
   if(ch)dispatchEvent(new Event('resize'));}
  /* Tab wählen; target = Abschnitt, zu dem gesprungen wird */
- function go(k,target,sm){frei=false;wonderOff();const same=k===tab;setTab(k);
-  requestAnimationFrame(()=>{if(target&&target!=='start'&&!(k!=='us'&&target===k)&&!(k==='contact'&&target==='contact'))toEl($(target),same&&sm);
-   else if(k==='us'&&target!=='start')toEl($('us'),same&&sm);else scrollTo({top:0,behavior:same&&sm?'smooth':'auto'});});}
+ function go(k,target,sm){frei=false;wonderOff();setTab(k);lock=Date.now()+1200;
+  requestAnimationFrame(()=>{const el=target==='start'?null:($(target)||$(k));if(!el){scrollTo({top:0,behavior:sm?'smooth':'auto'});return;}toEl(el,sm);
+   /* Bilder darüber können beim Scrollen noch nachladen: am Ende genau nachrücken */
+   const fix=()=>{if(Date.now()<lock+200&&Math.abs(el.getBoundingClientRect().top-head())>3)toEl(el,false);};setTimeout(fix,650);setTimeout(fix,1100);});}
+ /* beim Scrollen zeigt die Leiste, wo man ist (wie auf der Website) */
+ const ORD=['start','us','services','projects','downloads','contact','legal'];let lock=0,spyR=0;
+ function spy(){spyR=0;if(Date.now()<lock)return;const y=head()+90;let cur='start';ORD.forEach(id=>{const e=$(id);if(e&&e.getBoundingClientRect().top<=y)cur=id;});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='legal';
+  if(scrollY>innerHeight*.5)frei=false;const k=OF[cur];if(k!==tab){tab=k;document.body.dataset.tab=k;if(window.AppBack)AppBack.sync();}mark();try{crail()}catch(e){}}
+ addEventListener('scroll',()=>{if(!spyR)spyR=requestAnimationFrame(spy);},{passive:true});
  nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.k,b.dataset.k,true);});
  /* alle Sprünge #us, #projects … (Kreise am Käfer, Logo) gehen über die Tabs */
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
@@ -44,7 +51,7 @@
   if(id==='start'){wonderOff();frei=true;setTab('us');scrollTo(0,0);return;}go(OF[id],id,false);},true);
  /* Zurück-Taste: anderer Tab -> erster Tab, aber erst wenn kein Pop-up & kein Wunder offen ist (die schließt common-wire zuerst) */
  const busy=()=>!!document.querySelector('dialog[open]')||($('wpop')&&!$('wpop').hidden)||($('wsw')&&$('wsw').getAttribute('aria-pressed')==='true');
- if(window.AppBack)AppBack.add({open:()=>tab!=='us'&&!busy(),close:()=>{setTab('us');frei=true;mark();scrollTo(0,0);}});
+ if(window.AppBack)AppBack.add({open:()=>scrollY>innerHeight*.5&&!busy(),close:()=>{setTab('us');frei=true;mark();lock=Date.now()+900;scrollTo({top:0,behavior:'smooth'});}});
  /* Titelseite allein bis zur Leiste */
  function vh(){document.documentElement.style.setProperty('--vh',innerHeight+'px');}
  vh();addEventListener('resize',vh);

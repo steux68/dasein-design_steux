@@ -18,7 +18,7 @@ var DE={
 "map not available":"Karte nicht verfügbar","open the map":"Karte öffnen",
 "full CV":"ganzer Lebenslauf","close CV":"kurzer Lebenslauf","CV":"Lebenslauf","again":"noch einmal",
 "work":"Werk","wonder":"Wunder","switch between work and wonder":"zwischen Werk und Wunder umschalten","more":"mehr","fewer":"weniger","more links":"mehr Links","more bits & bats":"mehr Fundstücke",
-"PDF follows":"PDF folgt","update":"aktualisieren","home":"start","desktop version":"Desktop-Version",
+"PDF follows":"PDF folgt","update loads the latest version.":"update lädt die neueste Version.","desktop version":"Desktop-Version",
 "back to the top":"nach oben","show or hide the full text":"ganzen Text zeigen oder verbergen",
 "services":"Leistungen","OUR SERVICES":"UNSERE LEISTUNGEN","OFFICE":"BÜRO","bio":"bio","BIO":"BIO",
 "PARTNERSHIP":"PARTNERSCHAFT","Professional":"Beruflich","Professional:":"Beruflich:",

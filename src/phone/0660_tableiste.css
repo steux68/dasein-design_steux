@@ -64,3 +64,7 @@ body.tabs #toTop{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 
 /* die letzte Seite reicht bis unten, damit „Kontakt“ oben anstehen kann */
 body.tabs #legal{min-height:calc(var(--vh,100vh) - var(--head,63px) - 84px)}
+
+/* 30.11. Hinweis unter update & home (wie PASSAGE & DOCH) */
+#legal .ucrtop{margin:4px 0 18px}
+#legal .uhint{font-size:14px;color:#555;margin:0}

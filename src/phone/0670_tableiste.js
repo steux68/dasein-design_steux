@@ -82,7 +82,7 @@
  function crail(){const st=$('start'),w=$('wonder');const on=tab==='us'&&st&&!(w&&!w.hidden)&&st.getBoundingClientRect().bottom>innerHeight*.6;cr.classList.toggle('on',!!on);}
  setTimeout(crail,900);addEventListener('scroll',crail,{passive:true});setInterval(crail,700);
  /* aufrechter Käfer am Ende entfällt (Steuart 29.11.: steux-Käfer steht schon darüber) */
- const uc=document.querySelector('#legal .ucrtop'),fn=document.querySelector('#legal .fin');if(uc&&fn&&uc.nextElementSibling!==fn)fn.before(uc);
+ /* 30.11. Steuart: Logo, update & home wieder direkt ÜBER dem Impressum (wie in PASSAGE & DOCH) */
  const cp=document.querySelector('#legal .fin .copy');if(cp)cp.textContent='© 2026 dasein-design';
  /* Zeile unter dem Logo (Steuart: nur „Architektur & Design“) */
  const lg=document.querySelector('header .logo>span');if(lg&&!lg.querySelector('.tag')){const tg=document.createElement('em');tg.className='tag';lg.appendChild(tg);

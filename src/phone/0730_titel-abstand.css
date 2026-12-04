@@ -1,0 +1,3 @@
+/* Titelleiste, gleich in allen drei Apps (4.12.2026, Variante B): Schalter etwas tiefer, mehr Abstand zu DE | EN. */
+#wsw{translate:0 7px}
+header #ddlang{top:calc(env(safe-area-inset-top,0px) + 4px)!important}

@@ -239,6 +239,11 @@
   "datei": "0720_aria-de.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"titel-abstand\">",
+  "datei": "0730_titel-abstand.css"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

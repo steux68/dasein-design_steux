@@ -610,7 +610,7 @@ html body .hb.on[data-i] b{padding-left:8px}
 <style id="legal-uni">.legal h4{margin:16px 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e30613;line-height:1.3}.legal p:not(.lab),.legal .lp{font-size:14px;line-height:1.4;color:#555}.legal .lab{color:#e30613;font-size:12px}.legal b{color:#222}.legal a{color:#1a5fd0}.legal .todo{color:#e30613}</style>
 <style id="menue-linien-css">.pbar.hb[data-pc]{background-image:none!important}.pbar.hb[data-pc]::before,.pbar.hb[data-pc]::after{display:none!important}</style>
 <style id="header-einheit-css">header{padding-top:8px!important;padding-bottom:0!important}.row1{height:54px!important}.logo{height:38px!important;gap:calc(2.41vw - .7px)!important}.logo img{width:calc(9.07vw - 2.6px)!important;height:calc(9.07vw - 2.6px)!important}.logo span{font-size:calc(8.16vw - 2.35px)!important}</style>
-<script src="common.js?v=20261206152803"></script>
+<script src="common.js?v=20261206172954"></script>
 <style id="audit-rest">#wpop{z-index:50}:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}</style>
 <style>/* photos are harder to copy (24 Oct): no dragging, no selecting, no long-press "save image" on phones */
 img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -755,7 +755,7 @@ body.tabs #services .cut{max-height:none!important}
 body.tabs #services .cut::after{display:none!important}
 body.tabs #services .more[data-g=g-svc]{display:none!important}
 /* Copyright senkrecht rechts, nur auf der Titelseite (wie PASSAGE): Käfer, Credit, [Impressum]; fliegt herein */
-.crail{--cw:250px;position:fixed;right:calc(18px - var(--cw) / 2);bottom:calc(84px + 72px + var(--cw) / 2 - 12px);width:var(--cw);height:24px;z-index:30;
+.crail{--cw:250px;position:fixed;right:calc(26px - var(--cw) / 2);bottom:calc(84px + 72px + var(--cw) / 2 - 12px + 55.6px);width:var(--cw);height:24px;z-index:30;
  display:flex;align-items:center;justify-content:flex-start;gap:8px;white-space:nowrap;font:12px/1 Carlito,Calibri,Lato,sans-serif;
  transform:rotate(-90deg) translateY(44px);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
 .crail.on{transform:rotate(-90deg);opacity:1;pointer-events:auto}
@@ -797,7 +797,6 @@ a[href^="tel"],a[href^="mailto"]{padding-block:13px;margin-block:-13px}
 .mz button{width:44px;height:44px;padding:4px}
 .mz button+button{margin-top:-4px}
 .mz #zhome{margin-top:5px}
-.crail button{min-width:44px;min-height:44px}
 </style>
 <style id="baender-css">/* 6.12.2026: Seitentitel als farbige Bänder (wie in DOCH / PASSAGE): 34 px hoch wie die Knöpfe, weiße Großbuchstaben füllen das Band, bündig links */
 h2.secH{--bh:34px;--b:#a8a8a4;font:700 calc(var(--bh)*1.647)/calc(var(--bh) - 2px) Carlito,Calibri,Lato,sans-serif!important;color:#fff!important;background:var(--b);letter-spacing:.02em;text-transform:uppercase;padding:0!important;height:var(--bh);overflow:visible;white-space:nowrap;border:0!important;box-sizing:border-box;margin:34px 0 17px!important}
@@ -1171,7 +1170,7 @@ function noMap(){ const w=document.querySelector('.mapw'); if(!w||w.classList.co
 (function(){ const ph=e=>{ const im=e.target.closest&&e.target.closest('img'); return im&&!im.closest('a[href^="http"]'); };
   document.addEventListener('contextmenu',e=>{ if(ph(e)) e.preventDefault(); },true);
   document.addEventListener('dragstart',e=>{ if(e.target.closest&&e.target.closest('img')) e.preventDefault(); },true); })();</script>
-<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261206152803"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
+<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261206172954"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
 <button type="button" id="toTop" aria-label="back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15L12 8L19 15"/></svg></button>
 <script id="totop-js">(function(){var b=document.getElementById('toTop');if(!b)return;
 function upd(){var y=innerHeight-10;document.querySelectorAll('.pbar').forEach(function(p){var r=p.getBoundingClientRect(),bt=parseFloat(getComputedStyle(p).bottom);if(!isNaN(bt)&&r.height&&r.bottom>=innerHeight-bt-3&&r.top<y)y=r.top;});
@@ -1224,7 +1223,7 @@ document.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(
 setTimeout(check,300);
 })();</script>
 <script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script>
-<script src="../lang.js?v=20261206152803"></script>
+<script src="../lang.js?v=20261206172954"></script>
 <script id="morebar-js">(function(){document.querySelectorAll('.more.mbar').forEach(function(b){var g=document.getElementById(b.dataset.g),n=b.querySelector('.mn');if(g&&n)n.textContent='('+g.children.length+')';});})();</script>
 <script id="look-js">(function(){var z=document.querySelector(".mz");if(!z||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){document.body.classList.toggle("mzv",e[0].isIntersecting);},{threshold:0}).observe(z);})();</script>
 <script>

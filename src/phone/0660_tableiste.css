@@ -41,7 +41,7 @@ body.tabs #services .cut{max-height:none!important}
 body.tabs #services .cut::after{display:none!important}
 body.tabs #services .more[data-g=g-svc]{display:none!important}
 /* Copyright senkrecht rechts, nur auf der Titelseite (wie PASSAGE): Käfer, Credit, [Impressum]; fliegt herein */
-.crail{--cw:250px;position:fixed;right:calc(18px - var(--cw) / 2);bottom:calc(84px + 72px + var(--cw) / 2 - 12px);width:var(--cw);height:24px;z-index:30;
+.crail{--cw:250px;position:fixed;right:calc(26px - var(--cw) / 2);bottom:calc(84px + 72px + var(--cw) / 2 - 12px + 55.6px);width:var(--cw);height:24px;z-index:30;
  display:flex;align-items:center;justify-content:flex-start;gap:8px;white-space:nowrap;font:12px/1 Carlito,Calibri,Lato,sans-serif;
  transform:rotate(-90deg) translateY(44px);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
 .crail.on{transform:rotate(-90deg);opacity:1;pointer-events:auto}

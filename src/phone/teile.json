@@ -244,6 +244,16 @@
   "datei": "0730_titel-abstand.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"tippflaechen\">",
+  "datei": "0740_tippflaechen.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"datenschutz-link\">",
+  "datei": "0750_datenschutz.js"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

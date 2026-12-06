@@ -1,0 +1,11 @@
+/* 6.12.2026 UX-Pickle-Audit: echte Tippflächen von mindestens 44 px (Polster + gegenläufiger Rand, das Aussehen bleibt) */
+.pin{min-height:44px}
+a[href^="tel"],a[href^="mailto"]{padding-block:13px;margin-block:-13px}
+.cvb:not(.more){min-height:44px}
+.legal a,.fin a,.ucrtop a,.box a[target="_blank"]{padding-block:14px}
+.todesk{padding-block:14px!important;margin-top:-8px!important;margin-bottom:-14px}
+.mz{gap:0;right:5px;top:5px}
+.mz button{width:44px;height:44px;padding:4px}
+.mz button+button{margin-top:-4px}
+.mz #zhome{margin-top:5px}
+.crail button{min-width:44px;min-height:44px}

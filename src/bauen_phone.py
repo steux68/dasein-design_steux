@@ -17,13 +17,18 @@ vtxt = os.path.join(root, 'phone', 'version.txt')
 
 def bauen(version):
     teile = json.load(open(os.path.join(app, 'teile.json'), encoding='utf8'))
-    out = []
+    out, spaet, im_body = [], [], False   # Styles hinter <body> kommen in den Kopf: sonst greifen sie erst nach dem ersten Zeichnen und die Seite springt (Layout-Verschiebung)
     for t in teile:
         text = t['text'] if 'text' in t else open(os.path.join(app, t['datei']), encoding='utf8', newline='').read()
         if t['art'] == 'style' and text.count('{') != text.count('}'):   # halb gelöschte CSS-Regel bricht alles danach
             sys.exit('Klammern { } passen nicht in %s' % t.get('datei'))
-        out.append(text if t['art'] == 'html' else t['tag'] + text + '</%s>' % t['art'])
-    return '\n'.join(out).replace('{{VERSION}}', version), len(teile)
+        teil = text if t['art'] == 'html' else t['tag'] + text + '</%s>' % t['art']
+        if t['art'] == 'style' and im_body: spaet.append(teil); continue
+        if t['art'] == 'html' and '<body' in text: im_body = True
+        out.append(teil)
+    html = '\n'.join(out)
+    if spaet: html = html.replace('</head>', '\n'.join(spaet) + '\n</head>', 1)
+    return html.replace('{{VERSION}}', version), len(teile)
 
 ziel = os.path.join(root, 'phone', 'index.html')
 version = open(vtxt, encoding='utf8').read().strip()

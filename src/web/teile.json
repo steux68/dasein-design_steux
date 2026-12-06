@@ -160,6 +160,16 @@
   "datei": "0220_aria-de.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"baender-css\">",
+  "datei": "0250_baender.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"baender-js\">",
+  "datei": "0260_baender.js"
+ },
+ {
   "art": "html",
   "text": "\n</body>\n</html>\n"
  }

@@ -1,0 +1,5 @@
+/* 6.12.2026: Seitentitel als farbige Bänder (wie in DOCH / PASSAGE): 34 px hoch wie die Knöpfe, weiße Großbuchstaben füllen das Band, bündig links */
+h2.secH{--bh:34px;--b:#a8a8a4;font:700 calc(var(--bh)*1.59)/calc(var(--bh) - 2px) Carlito,Calibri,Lato,sans-serif!important;color:#fff!important;background:var(--b);letter-spacing:.02em;text-transform:uppercase;padding:0!important;height:var(--bh);overflow:visible;white-space:nowrap;border:0!important;box-sizing:border-box;margin-bottom:12px!important}
+h2.secH>span.bt{display:inline-block;transform-origin:0 0}
+h2.secH[data-t=us]{--b:#e8919c}h2.secH[data-t=services]{--b:#b49be0}h2.secH[data-t=projects]{--b:#a9d15c}h2.secH[data-t=downloads]{--b:#86aee8}h2.secH[data-t=contact]{--b:#e6a06a}h2.secH[data-t=legal]{--b:#a8a8a4}
+h2.secH .u{position:relative}h2.secH .u::before,h2.secH .u::after{content:"";position:absolute;top:8px;width:.115em;height:.115em;border-radius:50%;background:var(--b)}h2.secH .u::before{left:.2em}h2.secH .u::after{left:.5em}

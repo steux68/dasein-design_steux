@@ -259,6 +259,16 @@
   "datei": "0750_datenschutz.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"baender-css\">",
+  "datei": "0760_baender.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"baender-js\">",
+  "datei": "0770_baender.js"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

@@ -974,7 +974,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 if(m&&m.tagName!=="MAIN"&&!m.getAttribute("role"))m.setAttribute("role","main");
 if(!document.querySelector("h1")){var h=document.createElement("h1");h.textContent="dasein-design \u00b7 architecture + design \u00b7 Wien";h.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0";var t=m||document.body;t.insertBefore(h,t.firstChild);}
 document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||"").trim()&&!b.getAttribute("aria-label"))b.setAttribute("aria-label","show or hide the full text");});})();</script>
-<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261206173430"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
+<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261206185958"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
 .enT{position:fixed;z-index:9999;background:#333;color:#fff;font:600 13px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}.enT.on{opacity:1;transform:none}#ddlang button[data-l="en"]{color:#757571}
 </style><style id="rand-css">/* Wortmarke senkrecht etwas weiter weg vom Logo (Steuart 29.11.) */
 [class*="rotate-90"] > div > p.text-\[50px\]{padding-right:12px}
@@ -1140,28 +1140,15 @@ document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||""
  function de(v){if(M[v])return M[v];return v.replace(/^open project: /,'Projekt öffnen: ').replace(/ \(opens in a new tab\)$/,' (öffnet in neuem Tab)');}
  function run(){document.querySelectorAll('[aria-label],[placeholder],[title]').forEach(function(e){['aria-label','placeholder','title'].forEach(function(a){var v=e.getAttribute(a);if(v){var n=de(v);if(n!==v)e.setAttribute(a,n);}});});}
  run();setTimeout(run,1500);setInterval(run,3000);})();
-</script><style id="baender-css">/* 6.12.2026: Seitentitel als farbige Bänder (wie in der Handy-App, DOCH und PASSAGE): so hoch wie die Tab-Knöpfe oben (30 px),
-   weiße Großbuchstaben füllen das Band, bündig links; Farbe nach dem Tab. */
-.rz h3{--bh:30px;--b:#a8a8a4;font:600 calc(var(--bh)*1.43)/calc(var(--bh) - 2px) Inter,Carlito,Calibri,sans-serif!important;color:#fff!important;background:var(--b);letter-spacing:.02em!important;text-transform:uppercase;padding:0!important;height:var(--bh);overflow:visible;white-space:nowrap;border:0;box-sizing:border-box;margin:6px 0 15px!important}
-.rz h3>span.bt{display:inline-block;transform-origin:0 0}
+</script><style id="baender-css">/* Titel (Steuart 6.12.): nur die Buchstaben in der Farbe der Sektion, kein Band, keine Linie */
+.rz h3{--b:#8a8a86;font:600 26px/1.15 Inter,Carlito,Calibri,sans-serif!important;color:var(--b)!important;letter-spacing:.02em!important;text-transform:uppercase;padding:0!important;border:0;background:none;margin:6px 0 8px!important;white-space:normal}
 .rz h3[data-bk=us]{--b:#e8919c}.rz h3[data-bk=pr]{--b:#a9d15c}.rz h3[data-bk=dl]{--b:#86aee8}.rz h3[data-bk=ko]{--b:#e6a06a}
-.rz h3 .u{position:relative}.rz h3 .u::before,.rz h3 .u::after{content:"";position:absolute;top:.14em;width:.115em;height:.115em;border-radius:50%;background:var(--b)}.rz h3 .u::before{left:.2em}.rz h3 .u::after{left:.5em}
-</style><script id="baender-js">/* Bänder: Schrift füllt die Bandhöhe, lange Titel schmaler gestaucht, erster Buchstabe bündig links, Umlaute als Punkte in Bandfarbe über dem Band */
-(function(){let busy=false,ro=null,mo=null;
+</style><script id="baender-js">/* Titelfarbe je Sektion: setzt data-bk (us/pr/dl/ko) an jede .rz h3; das Impressum bleibt grau */
+(function(){
  function key(h){const c=h.closest('[class*="rz-"]');const m=c&&/rz-(us|pr|dl|ko)/.exec(c.className);return m?m[1]:'';}
- function fit(){if(busy)return;busy=true;document.querySelectorAll('.rz h3').forEach(h=>{
-  if(!h.querySelector(':scope>span.bt')){const t=h.textContent;h.dataset.bt=t;h.setAttribute('aria-label',t);const k=key(h);if(k&&h.id!=='impressum')h.dataset.bk=k;h.innerHTML='<span class="bt">'+t.replace(/&/g,'&amp;').replace(/[äöüÄÖÜ]/g,m=>'<span class="u">'+({ä:'a',ö:'o',ü:'u',Ä:'A',Ö:'O',Ü:'U'})[m]+'</span>')+'</span>';}
-  if(!h.clientWidth)return;
-  const sp=h.querySelector(':scope>span.bt');sp.style.transform='none';sp.style.marginLeft='0';const w=sp.offsetWidth,av=h.clientWidth*.96,k=w>av?av/w:1;
-  sp.style.transform=k<1?'scaleX('+k.toFixed(3)+')':'none';
-  const cs=getComputedStyle(h),F4=parseFloat(cs.fontSize)*4,cv=document.createElement('canvas');cv.width=Math.ceil(F4*1.5);cv.height=Math.ceil(F4*1.6);const c2=cv.getContext('2d');c2.font=cs.fontWeight+' '+F4+'px '+cs.fontFamily;c2.fillStyle='#000';c2.fillText(h.dataset.bt.charAt(0).toUpperCase(),40,F4*1.2);
-  const id=c2.getImageData(0,0,cv.width,cv.height).data;let x0=cv.width;for(let y=0;y<cv.height;y+=2){for(let x=0;x<x0;x++){if(id[(y*cv.width+x)*4+3]>128){x0=x;break;}}}
-  sp.style.marginLeft=(-0.3-((x0-40)/4)*k).toFixed(2)+'px';});
-  busy=false;
-  if(window.ResizeObserver&&!ro)ro=new ResizeObserver(()=>fit());
-  if(!mo)mo=new MutationObserver(()=>fit());
-  document.querySelectorAll('.rz h3').forEach(h=>{if(!h._bo){h._bo=1;if(ro)ro.observe(h);mo.observe(h,{childList:true});}});}
- window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,300);setTimeout(fit,1500);setTimeout(fit,3500);})();
+ function mark(){document.querySelectorAll('.rz h3').forEach(h=>{const k=key(h);if(k&&h.id!=='impressum')h.dataset.bk=k;});}
+ mark();document.addEventListener('DOMContentLoaded',mark);setTimeout(mark,300);setTimeout(mark,1500);
+})();
 </script>
 </body>
 </html>

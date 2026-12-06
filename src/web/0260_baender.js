@@ -6,7 +6,7 @@
   if(!h.clientWidth)return;
   const sp=h.querySelector(':scope>span.bt');sp.style.transform='none';sp.style.marginLeft='0';const w=sp.offsetWidth,av=h.clientWidth*.96,k=w>av?av/w:1;
   sp.style.transform=k<1?'scaleX('+k.toFixed(3)+')':'none';
-  const cs=getComputedStyle(h),F4=parseFloat(cs.fontSize)*4,cv=document.createElement('canvas');cv.width=Math.ceil(F4*1.5);cv.height=Math.ceil(F4*1.6);const c2=cv.getContext('2d');c2.font='700 '+F4+'px '+cs.fontFamily;c2.fillStyle='#000';c2.fillText(h.dataset.bt.charAt(0).toUpperCase(),40,F4*1.2);
+  const cs=getComputedStyle(h),F4=parseFloat(cs.fontSize)*4,cv=document.createElement('canvas');cv.width=Math.ceil(F4*1.5);cv.height=Math.ceil(F4*1.6);const c2=cv.getContext('2d');c2.font=cs.fontWeight+' '+F4+'px '+cs.fontFamily;c2.fillStyle='#000';c2.fillText(h.dataset.bt.charAt(0).toUpperCase(),40,F4*1.2);
   const id=c2.getImageData(0,0,cv.width,cv.height).data;let x0=cv.width;for(let y=0;y<cv.height;y+=2){for(let x=0;x<x0;x++){if(id[(y*cv.width+x)*4+3]>128){x0=x;break;}}}
   sp.style.marginLeft=(-0.3-((x0-40)/4)*k).toFixed(2)+'px';});
   busy=false;

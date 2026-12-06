@@ -5,6 +5,11 @@
  },
  {
   "art": "script",
+  "tag": "<script id=\"desktop-rahmen\">",
+  "datei": "0010_desktop-rahmen.js"
+ },
+ {
+  "art": "script",
   "datei": "0020_start-immer-oben.js",
   "tag": "<script>"
  },

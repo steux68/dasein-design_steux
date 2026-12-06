@@ -6,7 +6,7 @@
 :root{--u:calc(1px * var(--iz,1));--cw:calc(220px / var(--iz,1));--g1:#f4f4f2;--g2:#e6e6e2;--g3:#f2f2f2}
 .scroller{scroll-snap-type:none}
 .pg{scroll-snap-align:none;scroll-snap-stop:normal}
-.pg.rs{display:block!important;width:1440px;height:auto;min-height:1024px;padding:0 0 0 225px;box-sizing:border-box;overflow:visible}
+.pg.rs{display:block!important;width:1440px;height:auto;min-height:1024px;padding:0 0 0 220px;box-sizing:border-box;overflow:visible}
 /* der weiße Streifen oben reicht bis unter das Menü */
 .mask[style*="height:32px"]{height:calc(42 * var(--u))!important}
 

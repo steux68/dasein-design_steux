@@ -1,3 +1,6 @@
 /* Titel (Steuart 6.12.): nur die Buchstaben in der Farbe der Sektion, kein Band, keine Linie */
 .rz h3{--b:#8a8a86;font:600 26px/1.15 Inter,Carlito,Calibri,sans-serif!important;color:var(--b)!important;letter-spacing:.02em!important;text-transform:uppercase;padding:0!important;border:0;background:none;margin:6px 0 8px!important;white-space:normal}
 .rz h3[data-bk=us]{--b:#e8919c}.rz h3[data-bk=pr]{--b:#a9d15c}.rz h3[data-bk=dl]{--b:#86aee8}.rz h3[data-bk=ko]{--b:#e6a06a}
+/* Projekte und Kontakt haben jetzt auch einen Titel: ueber die ganze Breite, danach etwas weniger Abstand */
+.rz-pr>h3,.rz-ko .pan>h3{grid-column:1/span 5;padding:0 12px!important}
+.rz-ko .adr,.rz-ko .mapbox{margin-top:10px}

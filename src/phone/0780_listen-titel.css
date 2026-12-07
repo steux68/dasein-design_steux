@@ -1,0 +1,4 @@
+/* 7.12.2026 Listen-Titel überall gleich (wie in DOCH & PASSAGE, mit Steuart abgestimmt):
+   weißer Streifen, Titel rot, fett, Großbuchstaben, 15 px; gepunktete Linie direkt oben auf dem Streifen,
+   kein grauer Spalt, keine Linie darunter. Gilt für Leistungen (.sh), Lebensläufe (details h4), Impressum (.legal h4) & die kleinen roten Titel (.lab). */
+html .sh,html .svc h4,html details h4,html .legal h4,html .box>.lab,html .body>.lab,html .legal .lab{margin:-1px 0 0;padding-top:24px;padding-bottom:8px;font-size:15px;line-height:1.2;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#e30613;background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left top/100% 1px no-repeat,#fff}

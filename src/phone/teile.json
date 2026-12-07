@@ -269,6 +269,11 @@
   "datei": "0770_baender.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"listen-titel-css\">",
+  "datei": "0780_listen-titel.css"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

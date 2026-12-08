@@ -2,7 +2,7 @@
 /* Balken: volle Breite, 25 px, Grossbuchstaben */
 .stack main > .hb{height:25px!important;font-size:14px!important}
 .stack main > .hb b{text-transform:uppercase;letter-spacing:1.6px;font-size:12px}
-.stack main > .hb small{font-size:10px!important;margin-left:6px!important;letter-spacing:.5px}
+.stack main > .hb small{font-size:11px!important;margin-left:6px!important;letter-spacing:.5px}
 .stack main > .hb.hl,.stack main > .hb.hr{margin:24px 10px -1px 10px!important}
 .stack main > #start + .hb{margin-top:14px!important}
 .stack main > .hb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none;background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px)}

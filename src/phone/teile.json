@@ -274,6 +274,11 @@
   "datei": "0780_listen-titel.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"icons-gross\">",
+  "datei": "0790_icons-gross.css"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

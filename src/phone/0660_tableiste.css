@@ -1,8 +1,8 @@
 
 /* Tab-Leiste unten, eine Seite pro Tab (wie PASSAGE 1170_tableiste.css) */
-header .logo{transform:translateY(-5px)}header .logo>span{position:relative}header .logo .tag{position:absolute;left:2px;top:calc(100% - 1px);font:600 11px/1 Carlito,Calibri,sans-serif;letter-spacing:.06em;color:#555;white-space:nowrap;font-style:normal;pointer-events:none}
-.enT{position:fixed;z-index:60;background:#333;color:#fff;font:600 13px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}.enT.on{opacity:1;transform:none}
-/* F5 Tippflaechen & Kontrast */#ddlang button{position:relative}#ddlang button::after{content:"";position:absolute;top:-1px;bottom:-5px;left:-6px;right:-3px}#ddlang button[data-l="en"]::after{left:-3px;right:-6px}#ddlang button[data-l="en"]{opacity:1!important;color:#757571}header .logo::after{content:"";position:absolute;left:0;right:0;top:-3px;bottom:-3px}a[href^="tel:"]::after,a[href^="mailto:"]::after{top:-13px;bottom:-13px}#us a[href^="tel:"]::after{top:-11px;bottom:-1px}#us a[href^="mailto:"]::after{top:-1px;bottom:-11px}#legal a[href^="tel:"]::after,#legal a[href^="mailto:"]::after{top:-15px;bottom:-15px}#zin,#zout,#zhome,#toTop{position:relative}#zin::before,#zout::before,#zhome::before,#toTop::before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;bottom:-4px}#zin::before{bottom:-2px}#zout::before{top:-2px}#toTop::before{left:-5px;right:-5px;top:-5px;bottom:-5px}body.tabs #toTop{position:fixed}.ucr{color:#666}
+header .logo{transform:translateY(-5px)}header .logo>span{position:relative}header .logo .tag{position:absolute;left:2px;top:calc(100% - 1px);font:700 11px/1 Carlito,Calibri,sans-serif;letter-spacing:.06em;color:#555;white-space:nowrap;font-style:normal;pointer-events:none}
+.enT{position:fixed;z-index:60;background:#3a3c37;color:#fff;font:700 12px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}.enT.on{opacity:1;transform:none}
+/* F5 Tippflaechen & Kontrast */#ddlang button{position:relative}#ddlang button::after{content:"";position:absolute;top:-1px;bottom:-5px;left:-6px;right:-3px}#ddlang button[data-l="en"]::after{left:-3px;right:-6px}#ddlang button[data-l="en"]{opacity:1!important;color:#6e6e6a}header .logo::after{content:"";position:absolute;left:0;right:0;top:-3px;bottom:-3px}a[href^="tel:"]::after,a[href^="mailto:"]::after{top:-13px;bottom:-13px}#us a[href^="tel:"]::after{top:-11px;bottom:-1px}#us a[href^="mailto:"]::after{top:-1px;bottom:-11px}#legal a[href^="tel:"]::after,#legal a[href^="mailto:"]::after{top:-15px;bottom:-15px}#zin,#zout,#zhome,#toTop{position:relative}#zin::before,#zout::before,#zhome::before,#toTop::before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;bottom:-4px}#zin::before{bottom:-2px}#zout::before{top:-2px}#toTop::before{left:-5px;right:-5px;top:-5px;bottom:-5px}body.tabs #toTop{position:fixed}.ucr{color:#6e6e6a}
 body.tabs .hb,body.tabs .pbar,body.tabs .sbar,body.tabs .bar,body.tabs.stack::after{display:none!important}
 body.tabs main{padding-top:var(--head)!important;padding-bottom:84px!important}
 body.tabs main>section.pg{scroll-snap-align:none;margin-top:0!important}
@@ -13,19 +13,19 @@ body.tabs #start{min-height:calc(var(--vh,100dvh) - var(--head) - 70px)!importan
  background:#fbfbf8;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:6px 7px env(safe-area-inset-bottom,0px)}
 .tabA[hidden]{display:none}
 .tabA button{all:unset;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin-bottom:6px;min-width:0;
- font:500 12px/1 Carlito,Calibri,Lato,sans-serif;color:#3a3c37;cursor:pointer;-webkit-tap-highlight-color:transparent;
- border:1px solid rgba(0,0,0,.08);background:var(--c);background:color-mix(in srgb,var(--c) 72%,#fff)}
+ font:400 12px/1 Carlito,Calibri,Lato,sans-serif;color:#3a3c37;cursor:pointer;-webkit-tap-highlight-color:transparent;
+ border:0;background:var(--c);background:color-mix(in srgb,var(--c) 72%,#fff)}
 .tabA button span{max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap;padding:0}
 @media (max-width:330px){.tabA button span{letter-spacing:-.04em}}
 .tabA button:focus-visible{outline:2px solid #1a1a1a;outline-offset:-2px}
-.tabA svg{width:22px;height:22px;flex:none;fill:none;stroke:#2a2b27;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.tabA button[aria-current=page]{background:var(--d);background:color-mix(in srgb,var(--d) 80%,#fff);font-weight:700;color:#111}
+.tabA svg{width:22px;height:22px;flex:none;fill:none;stroke:#1a1a1a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabA button[aria-current=page]{background:var(--d);background:color-mix(in srgb,var(--d) 80%,#fff);font-weight:700;color:#1a1a1a}
 .tabA button[aria-current=page]::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:#1a1a1a}
 .tabA button[data-k=us]{--c:#f4c6cc;--d:#e8919c}.tabA button[data-k=services]{--c:#d6c6ef;--d:#b49be0}
 .tabA button[data-k=projects]{--c:#cfe6a0;--d:#a9d15c}.tabA button[data-k=downloads]{--c:#b9d0f2;--d:#86aee8}
 .tabA button[data-k=contact]{--c:#f2c9a6;--d:#e6a06a}
 /* Seitentitel wie PASSAGE */
-h2.secH{font:700 20px/1 Carlito,Calibri,Lato,sans-serif!important;letter-spacing:.04em;text-transform:uppercase;color:#444;
+h2.secH{font:700 20px/1 Carlito,Calibri,Lato,sans-serif!important;letter-spacing:.04em;text-transform:uppercase;color:#3a3c37;
  margin:0 0 6px!important;padding:0 0 7px;border-bottom:1.5px dotted #b8b8b8}
 body.tabs section.pg>.body>h2.secH:first-child,body.tabs section.pg>h2.secH:first-child{margin-top:var(--secT,10px)!important}
 /* Rahmen: Linien gehen oben durch die Titelleiste (die Leiste malt sie selbst, weil sie weiß ist); keine Mittellinie */
@@ -60,7 +60,7 @@ body.tabs #downloads .body>p.lab.first,body.tabs #downloads .body>p.lab.first+p.
 .finbugw{display:flex;justify-content:center}
 body.tabs #toTop{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 
-/* Karte ohne Netz (Audit F15) */.mapw.nomap{height:auto!important;min-height:0!important;padding:14px 16px;background-image:var(--dh),var(--dh),var(--dv),var(--dv);background-position:left top,left bottom,left top,right top;background-size:100% 1px,100% 1px,1px 100%,1px 100%;background-repeat:no-repeat;font-size:14px;line-height:1.45}.mapw.nomap p{margin:0 0 6px}.mapw.nomap .dd{color:#d1000f;font-weight:400}.mapw.nomap .dd b{font-weight:700}.mapw.nomap .nmh{color:#666;font-size:12px}.mapw.nomap .nma{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#1a5fd0}
+/* Karte ohne Netz (Audit F15) */.mapw.nomap{height:auto!important;min-height:0!important;padding:14px 16px;background-image:var(--dh),var(--dh),var(--dv),var(--dv);background-position:left top,left bottom,left top,right top;background-size:100% 1px,100% 1px,1px 100%,1px 100%;background-repeat:no-repeat;font-size:14px;line-height:1.45}.mapw.nomap p{margin:0 0 6px}.mapw.nomap .dd{color:#d1000f;font-weight:400}.mapw.nomap .dd b{font-weight:700}.mapw.nomap .nmh{color:#6e6e6a;font-size:12px}.mapw.nomap .nma{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#1a5fd0}
 
 /* die letzte Seite reicht bis unten, damit „Kontakt“ oben anstehen kann */
 body.tabs #legal{min-height:calc(var(--vh,100vh) - var(--head,63px) - 84px)}

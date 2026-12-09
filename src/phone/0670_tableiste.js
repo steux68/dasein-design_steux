@@ -67,7 +67,7 @@
  const RR=document.querySelector('.rule.r');let raf=0;
  function upd(){raf=0;const w=$('wonder');if(w&&!w.hidden){ind.classList.remove('on');return;}
   const top=head()+8,bot=nav.getBoundingClientRect().top-8,H=bot-top,t=document.documentElement.scrollHeight,h=innerHeight;
-  if(H<40||t<=h+4){ind.classList.remove('on');return;}
+  if(H<40||t<=h*1.5){ind.classList.remove('on');return;}
   const th=Math.max(14,Math.min(40,H*h/t)),x=RR?RR.getBoundingClientRect().left-1:innerWidth-9;
   ind.style.height=th+'px';ind.style.left=x+'px';ind.style.top=(top+(scrollY/(t-h))*(H-th))+'px';ind.classList.add('on');}
  function req(){if(!raf)raf=requestAnimationFrame(upd);}

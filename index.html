@@ -974,7 +974,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 if(m&&m.tagName!=="MAIN"&&!m.getAttribute("role"))m.setAttribute("role","main");
 if(!document.querySelector("h1")){var h=document.createElement("h1");h.textContent="dasein-design \u00b7 architecture + design \u00b7 Wien";h.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0";var t=m||document.body;t.insertBefore(h,t.firstChild);}
 document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||"").trim()&&!b.getAttribute("aria-label"))b.setAttribute("aria-label","show or hide the full text");});})();</script>
-<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261209000515"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
+<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261210111556"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
 .enT{position:fixed;z-index:9999;background:#333;color:#fff;font:600 13px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}.enT.on{opacity:1;transform:none}#ddlang button[data-l="en"]{color:#757571}
 </style><style id="rand-css">/* Wortmarke senkrecht etwas weiter weg vom Logo (Steuart 29.11.) */
 [class*="rotate-90"] > div > p.text-\[50px\]{padding-right:12px}
@@ -1152,6 +1152,30 @@ document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||""
  function mark(){document.querySelectorAll('.rz h3').forEach(h=>{const k=key(h);if(k&&h.id!=='impressum')h.dataset.bk=k;});}
  mark();document.addEventListener('DOMContentLoaded',mark);setTimeout(mark,300);setTimeout(mark,1500);
 })();
+</script><style id="leicht-css">/* 10.12.2026 (Steuart): leichtere Schrift wie in DOCH! & PASSAGE. Lato Light = Carlito in leicht (gleiche Buchstaben), auf Carlito-Größe skaliert.
+   Gilt nur mit <html class="leicht"> (Schalter LEICHT im JS-Teil). Zurück: LEICHT=false, oder beide Teile entfernen. */
+@font-face{font-family:"CarlitoLeicht";font-weight:400;font-style:normal;font-display:swap;size-adjust:89%;src:url(fonts/lato-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"CarlitoLeicht";font-weight:400;font-style:normal;font-display:swap;size-adjust:89%;src:url(fonts/lato-latin-ext-300-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"CarlitoLeicht";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/carlito-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"CarlitoLeicht";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/carlito-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Jedes Element mit Carlito ab 15 px bekommt .lt15 (leicht), darunter .kl15 (Carlito normal) */
+html.leicht .lt15{font-family:"CarlitoLeicht","Carlito",Calibri,"Segoe UI",system-ui,sans-serif!important}
+html.leicht .kl15{font-family:"Carlito",Calibri,"Segoe UI",system-ui,sans-serif!important}
+</style><script id="leicht-js">/* 10.12.2026 (Steuart): Schalter für die leichtere Schrift. LEICHT=false: alles wie vorher (Carlito).
+   Text ab 15 px (wie er am Bildschirm erscheint) wird Lato Light (= Carlito leicht), kleinere Schrift bleibt Carlito normal.
+   AUS: Bereiche, die nie leicht werden (z. B. Logo, Wortmarke). */
+(function(){var LEICHT=true,AUS='.logo,.dd,.chrome';if(!LEICHT)return;var h=document.documentElement;h.classList.add('leicht');
+var q=[],on=false,RX=/^"?(Carlito|CarlitoLeicht)/;
+function size(e,s){var f=parseFloat(s.fontSize),w=e.offsetWidth,hh=e.offsetHeight;if(w>0&&hh>0){var r=e.getBoundingClientRect();if(r.width>0&&r.height>0)f*=Math.sqrt(r.width*r.height/(w*hh))}return f}
+function one(e){var c=e.classList;if(!c)return;var s=getComputedStyle(e);
+if(!RX.test(s.fontFamily))return;
+var k=(AUS&&e.closest&&e.closest(AUS))||size(e,s)<15?'kl15':'lt15',o=k==='kl15'?'lt15':'kl15';if(c.contains(o))c.remove(o);if(!c.contains(k))c.add(k);}
+function mark(root){if(!root||root.nodeType!==1)return;one(root);var a=root.getElementsByTagName('*');for(var i=0;i<a.length;i++)one(a[i]);}
+function run(){on=false;var r=q;q=[];for(var i=0;i<r.length;i++)if(r[i].isConnected)mark(r[i]);}
+function later(n){if(q.indexOf(n)<0)q.push(n);if(!on){on=true;(window.requestAnimationFrame||setTimeout)(run)}}
+function same(a,b){if(typeof b!=='string')b=b&&b.baseVal||'';var x=(a+' ').replace(/\b(kl15|lt15) /g,'').trim(),y=(b+' ').replace(/\b(kl15|lt15) /g,'').trim();return x===y}
+function start(){mark(document.body);new MutationObserver(function(m){for(var i=0;i<m.length;i++){var r=m[i];if(r.type==='attributes'){if(r.attributeName==='class'&&r.oldValue!==null&&same(r.oldValue,r.target.className))continue;later(r.target)}else{var a=r.addedNodes;for(var j=0;j<a.length;j++)if(a[j].nodeType===1)later(a[j])}}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class','data-mode']})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();
 </script>
 </body>
 </html>

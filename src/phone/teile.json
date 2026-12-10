@@ -279,6 +279,16 @@
   "datei": "0790_icons-gross.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"leicht-css\">",
+  "datei": "0800_leicht.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"leicht-js\">",
+  "datei": "0810_leicht.js"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

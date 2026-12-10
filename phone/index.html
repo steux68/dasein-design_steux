@@ -610,7 +610,7 @@ html body .hb.on[data-i] b{padding-left:8px}
 <style id="legal-uni">.legal h4{margin:16px 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e30613;line-height:1.3}.legal p:not(.lab),.legal .lp{font-size:14px;line-height:1.4;color:#555}.legal .lab{color:#e30613;font-size:12px}.legal b{color:#222}.legal a{color:#1a5fd0}.legal .todo{color:#e30613}</style>
 <style id="menue-linien-css">.pbar.hb[data-pc]{background-image:none!important}.pbar.hb[data-pc]::before,.pbar.hb[data-pc]::after{display:none!important}</style>
 <style id="header-einheit-css">header{padding-top:8px!important;padding-bottom:0!important}.row1{height:54px!important}.logo{height:38px!important;gap:calc(2.41vw - .7px)!important}.logo img{width:calc(9.07vw - 2.6px)!important;height:calc(9.07vw - 2.6px)!important}.logo span{font-size:calc(8.16vw - 2.35px)!important}</style>
-<script src="common.js?v=20261209144841"></script>
+<script src="common.js?v=20261210111556"></script>
 <style id="audit-rest">#wpop{z-index:50}:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}</style>
 <style>/* photos are harder to copy (24 Oct): no dragging, no selecting, no long-press "save image" on phones */
 img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -817,6 +817,16 @@ html .sh,html .svc h4,html details h4,html .legal h4,html .box>.lab,html .body>.
 </style>
 <style id="icons-gross">/* 08.12.: neue Leistungs-Icons (Vecteezy) sind feiner – größer zeigen */
 .sv3 img{width:44px!important;height:44px!important}
+</style>
+<style id="leicht-css">/* 10.12.2026 (Steuart): leichtere Schrift wie in DOCH! & PASSAGE. Lato Light = Carlito in leicht (gleiche Buchstaben), auf Carlito-Größe skaliert.
+   Gilt nur mit <html class="leicht"> (Schalter LEICHT im JS-Teil). Zurück: LEICHT=false, oder beide Teile entfernen. */
+@font-face{font-family:"CarlitoLeicht";font-weight:400;font-style:normal;font-display:swap;size-adjust:89%;src:url(../fonts/lato-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"CarlitoLeicht";font-weight:400;font-style:normal;font-display:swap;size-adjust:89%;src:url(../fonts/lato-latin-ext-300-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"CarlitoLeicht";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/carlito-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"CarlitoLeicht";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/carlito-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Jedes Element mit Carlito ab 15 px bekommt .lt15 (leicht), darunter .kl15 (Carlito normal) */
+html.leicht .lt15{font-family:"CarlitoLeicht","Carlito",Calibri,"Segoe UI",system-ui,sans-serif!important}
+html.leicht .kl15{font-family:"Carlito",Calibri,"Segoe UI",system-ui,sans-serif!important}
 </style>
 </head>
 <body>
@@ -1183,7 +1193,7 @@ function noMap(){ const w=document.querySelector('.mapw'); if(!w||w.classList.co
 (function(){ const ph=e=>{ const im=e.target.closest&&e.target.closest('img'); return im&&!im.closest('a[href^="http"]'); };
   document.addEventListener('contextmenu',e=>{ if(ph(e)) e.preventDefault(); },true);
   document.addEventListener('dragstart',e=>{ if(e.target.closest&&e.target.closest('img')) e.preventDefault(); },true); })();</script>
-<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261209144841"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
+<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261210111556"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
 <button type="button" id="toTop" aria-label="back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15L12 8L19 15"/></svg></button>
 <script id="totop-js">(function(){var b=document.getElementById('toTop');if(!b)return;
 function upd(){var y=innerHeight-10;document.querySelectorAll('.pbar').forEach(function(p){var r=p.getBoundingClientRect(),bt=parseFloat(getComputedStyle(p).bottom);if(!isNaN(bt)&&r.height&&r.bottom>=innerHeight-bt-3&&r.top<y)y=r.top;});
@@ -1236,7 +1246,7 @@ document.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(
 setTimeout(check,300);
 })();</script>
 <script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script>
-<script src="../lang.js?v=20261209144841"></script>
+<script src="../lang.js?v=20261210111556"></script>
 <script id="morebar-js">(function(){document.querySelectorAll('.more.mbar').forEach(function(b){var g=document.getElementById(b.dataset.g),n=b.querySelector('.mn');if(g&&n)n.textContent='('+g.children.length+')';});})();</script>
 <script id="look-js">(function(){var z=document.querySelector(".mz");if(!z||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){document.body.classList.toggle("mzv",e[0].isIntersecting);},{threshold:0}).observe(z);})();</script>
 <script>
@@ -1388,6 +1398,22 @@ let busy=false,ro=null,mo=null;let capR=0;function CAP(){if(!capR){const m=docum
   if(!mo)mo=new MutationObserver(()=>fit());
   document.querySelectorAll('h2.secH').forEach(h=>{if(!h._bo){h._bo=1;if(ro)ro.observe(h);mo.observe(h,{childList:true});}});}
  window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{capR=0;fit()});setTimeout(fit,300);setTimeout(fit,1500);setTimeout(fit,3500);})();
+</script>
+<script id="leicht-js">/* 10.12.2026 (Steuart): Schalter für die leichtere Schrift. LEICHT=false: alles wie vorher (Carlito).
+   Text ab 15 px (wie er am Bildschirm erscheint) wird Lato Light (= Carlito leicht), kleinere Schrift bleibt Carlito normal.
+   AUS: Bereiche, die nie leicht werden (z. B. Logo, Wortmarke). */
+(function(){var LEICHT=true,AUS='.logo,.dd,.chrome';if(!LEICHT)return;var h=document.documentElement;h.classList.add('leicht');
+var q=[],on=false,RX=/^"?(Carlito|CarlitoLeicht)/;
+function size(e,s){var f=parseFloat(s.fontSize),w=e.offsetWidth,hh=e.offsetHeight;if(w>0&&hh>0){var r=e.getBoundingClientRect();if(r.width>0&&r.height>0)f*=Math.sqrt(r.width*r.height/(w*hh))}return f}
+function one(e){var c=e.classList;if(!c)return;var s=getComputedStyle(e);
+if(!RX.test(s.fontFamily))return;
+var k=(AUS&&e.closest&&e.closest(AUS))||size(e,s)<15?'kl15':'lt15',o=k==='kl15'?'lt15':'kl15';if(c.contains(o))c.remove(o);if(!c.contains(k))c.add(k);}
+function mark(root){if(!root||root.nodeType!==1)return;one(root);var a=root.getElementsByTagName('*');for(var i=0;i<a.length;i++)one(a[i]);}
+function run(){on=false;var r=q;q=[];for(var i=0;i<r.length;i++)if(r[i].isConnected)mark(r[i]);}
+function later(n){if(q.indexOf(n)<0)q.push(n);if(!on){on=true;(window.requestAnimationFrame||setTimeout)(run)}}
+function same(a,b){if(typeof b!=='string')b=b&&b.baseVal||'';var x=(a+' ').replace(/\b(kl15|lt15) /g,'').trim(),y=(b+' ').replace(/\b(kl15|lt15) /g,'').trim();return x===y}
+function start(){mark(document.body);new MutationObserver(function(m){for(var i=0;i<m.length;i++){var r=m[i];if(r.type==='attributes'){if(r.attributeName==='class'&&r.oldValue!==null&&same(r.oldValue,r.target.className))continue;later(r.target)}else{var a=r.addedNodes;for(var j=0;j<a.length;j++)if(a[j].nodeType===1)later(a[j])}}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class','data-mode']})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();
 </script>
 </body>
 </html>

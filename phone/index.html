@@ -113,17 +113,15 @@ body{position:relative}
 .wband{position:relative;height:78px;margin:6px 0 0;overflow:hidden} .wband canvas{position:absolute;inset:0;width:100%;height:100%}
 .wband img{position:absolute;left:0;top:0;width:15px;height:32px;margin:-16px 0 0 -7px;will-change:transform;pointer-events:none}
 .wcats{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 0;background:#fff}
-.wonder .wcats .wfb{position:static;transform:none!important;box-shadow:none;height:32px;padding:0 2px;justify-content:center;font-size:14px;overflow:hidden}
+.wonder .wcats .wfb{position:static;transform:none!important;box-shadow:none;height:32px;padding:0 2px;justify-content:center;font-size:12px;overflow:hidden}
 .wonder .wcats .wfb b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wonder .wcats .wfb.on{box-shadow:inset 0 0 0 2px #1a1a1a} .wonder .wcats .wfb.on::after{content:"×";margin-left:3px;font-size:14px;font-weight:700}
+.wonder .wcats .wfb.on{box-shadow:none} .wonder .wcats .wfb.on::after{content:"×";margin-left:3px;font-size:14px;font-weight:700}
 .wfb{position:absolute;left:0;top:0;display:flex;align-items:center;gap:4px;height:23px;padding:0 10px;border:0;font:inherit;font-size:12px;color:#222;white-space:nowrap;cursor:pointer;pointer-events:auto;
   background:var(--dh) left top/100% 1px no-repeat,var(--dh) left bottom/100% 1px no-repeat,rgba(242,242,242,.93);box-shadow:0 1px 6px rgba(0,0,0,.18);will-change:transform;-webkit-tap-highlight-color:transparent}
 .wfb b{font-weight:700} .wfb small{font-size:12px;color:inherit;opacity:.7}
-/* eight categories, eight colours (23 Oct) - no grey; the chosen one gets a dark ring */
-.wfb{background-image:none!important;border-radius:2px}
-.wfb:nth-child(1){background-color:#d4f06a} .wfb:nth-child(2){background-color:#f2cf3a} .wfb:nth-child(3){background-color:#4a8fe0;color:#fff} .wfb:nth-child(4){background-color:#f2bccf}
-.wfb:nth-child(5){background-color:#d03a3a;color:#fff} .wfb:nth-child(6){background-color:#45ad5c;color:#fff} .wfb:nth-child(7){background-color:#ee9233} .wfb:nth-child(8){background-color:#9a7ee6;color:#fff} .wfb:nth-child(9){background-color:#26a69c;color:#fff} .wfb:nth-child(10){background-color:#2e3a72;color:#fff}
-.wfb.on{box-shadow:0 0 0 2px #1a1a1a,0 1px 6px rgba(0,0,0,.25)} .wfb.on small{display:none} .wfb.on::after{content:"× all";margin-left:4px;font-size:12px;font-weight:700;opacity:.85} .wfb:active{filter:brightness(1.1)}   /* the six categories float above the grid, as the half title bars do on the main page */
+/* categories: grey like every other chip, neon only for the chosen one (12.12.2026, colour pass) */
+.wfb{background-image:none!important;border-radius:0;background-color:#ebebeb;color:#3a3c37}
+.wfb.on{background-color:#cdff3e;color:#1a1a1a;box-shadow:none} .wfb.on small{display:none} .wfb.on::after{content:"× all";margin-left:4px;font-size:12px;font-weight:700;opacity:.85} .wfb:active{filter:brightness(1.1)}   /* the six categories float above the grid, as the half title bars do on the main page */
 .wonder .wgrid{display:block;position:relative;margin-top:6px;grid-template-columns:repeat(5,1fr);grid-auto-rows:calc((100vw - 36px - 12px) / 5);grid-auto-flow:dense;gap:4px;margin-top:10px}
 .wempty{display:block;background:#fff}
 .wonder .wgrid > *{position:relative;box-sizing:border-box;border:0;margin:0;width:auto;height:auto}
@@ -610,7 +608,7 @@ html body .hb.on[data-i] b{padding-left:8px}
 <style id="legal-uni">.legal h4{margin:16px 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e30613;line-height:1.3}.legal p:not(.lab),.legal .lp{font-size:14px;line-height:1.4;color:#555}.legal .lab{color:#e30613;font-size:12px}.legal b{color:#222}.legal a{color:#1a5fd0}.legal .todo{color:#e30613}</style>
 <style id="menue-linien-css">.pbar.hb[data-pc]{background-image:none!important}.pbar.hb[data-pc]::before,.pbar.hb[data-pc]::after{display:none!important}</style>
 <style id="header-einheit-css">header{padding-top:8px!important;padding-bottom:0!important}.row1{height:54px!important}.logo{height:38px!important;gap:calc(2.41vw - .7px)!important}.logo img{width:calc(9.07vw - 2.6px)!important;height:calc(9.07vw - 2.6px)!important}.logo span{font-size:calc(8.16vw - 2.35px)!important}</style>
-<script src="common.js?v=20261210111556"></script>
+<script src="common.js?v=20261212034758"></script>
 <style id="audit-rest">#wpop{z-index:50}:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}</style>
 <style>/* photos are harder to copy (24 Oct): no dragging, no selecting, no long-press "save image" on phones */
 img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -827,6 +825,20 @@ html .sh,html .svc h4,html details h4,html .legal h4,html .box>.lab,html .body>.
 /* Jedes Element mit Carlito ab 15 px bekommt .lt15 (leicht), darunter .kl15 (Carlito normal) */
 html.leicht .lt15{font-family:"CarlitoLeicht","Carlito",Calibri,"Segoe UI",system-ui,sans-serif!important}
 html.leicht .kl15{font-family:"Carlito",Calibri,"Segoe UI",system-ui,sans-serif!important}
+</style>
+<style id="impressum-pop-css">/* 12.12.2026 Impressum als Fenster mit Standardkopf: 32 px Leiste, eckiges × links, flach */
+#impPop{position:fixed;inset:0;width:100%;max-width:484px;height:100%;max-height:none;margin:0 auto;padding:0;border:0;background:#fff;color:#222;overflow:hidden}
+#impPop:not([open]){display:none}
+#impPop[open]{display:flex;flex-direction:column}
+#impPop::backdrop{background:#fff}
+#impPop .iph{flex:none;position:relative;display:flex;align-items:center;height:32px;margin:8px 18px 0;padding:0 12px 0 0;background:#ebebeb;border-left:4px solid #1a1a1a;font-family:inherit;font-size:14px;font-weight:700;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:#1a1a1a}
+#impPop .iph b{flex:1;padding-left:12px;font-weight:700}
+#impPop .ix{position:relative;flex:none;width:44px;height:32px;margin:0;padding:0;border:0;border-radius:0;background:none;font-family:inherit;font-size:22px;font-weight:400;line-height:1;color:#1a1a1a;cursor:pointer}
+#impPop .ix::before{content:"";position:absolute;inset:-6px 0}
+#impPop .ix::after{content:"";position:absolute;right:2px;top:7px;bottom:7px;border-right:1px solid rgba(0,0,0,.25)}
+#impPop .ix:focus:not(:focus-visible){outline:none}
+#impPop .ipb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 18px 24px}
+#impPop .ipb .box{margin:0;padding:0;background:none;border:0}
 </style>
 </head>
 <body>
@@ -1193,7 +1205,7 @@ function noMap(){ const w=document.querySelector('.mapw'); if(!w||w.classList.co
 (function(){ const ph=e=>{ const im=e.target.closest&&e.target.closest('img'); return im&&!im.closest('a[href^="http"]'); };
   document.addEventListener('contextmenu',e=>{ if(ph(e)) e.preventDefault(); },true);
   document.addEventListener('dragstart',e=>{ if(e.target.closest&&e.target.closest('img')) e.preventDefault(); },true); })();</script>
-<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261210111556"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
+<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261212034758"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
 <button type="button" id="toTop" aria-label="back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15L12 8L19 15"/></svg></button>
 <script id="totop-js">(function(){var b=document.getElementById('toTop');if(!b)return;
 function upd(){var y=innerHeight-10;document.querySelectorAll('.pbar').forEach(function(p){var r=p.getBoundingClientRect(),bt=parseFloat(getComputedStyle(p).bottom);if(!isNaN(bt)&&r.height&&r.bottom>=innerHeight-bt-3&&r.top<y)y=r.top;});
@@ -1246,7 +1258,7 @@ document.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(
 setTimeout(check,300);
 })();</script>
 <script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script>
-<script src="../lang.js?v=20261210111556"></script>
+<script src="../lang.js?v=20261212034758"></script>
 <script id="morebar-js">(function(){document.querySelectorAll('.more.mbar').forEach(function(b){var g=document.getElementById(b.dataset.g),n=b.querySelector('.mn');if(g&&n)n.textContent='('+g.children.length+')';});})();</script>
 <script id="look-js">(function(){var z=document.querySelector(".mz");if(!z||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){document.body.classList.toggle("mzv",e[0].isIntersecting);},{threshold:0}).observe(z);})();</script>
 <script>
@@ -1298,6 +1310,7 @@ setTimeout(check,300);
  nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.k,b.dataset.k,true);});
  /* alle Sprünge #us, #projects … (Kreise am Käfer, Logo) gehen über die Tabs */
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
+  if(id==='legal'&&window.openImpressum){e.preventDefault();e.stopImmediatePropagation();window.openImpressum();return;}
   if(!(id in OF))return;e.preventDefault();e.stopImmediatePropagation();
   if(id==='start'){wonderOff();frei=true;setTab('us');scrollTo(0,0);return;}go(OF[id],id,false);},true);
  /* Zurück-Taste: anderer Tab -> erster Tab, aber erst wenn kein Pop-up & kein Wunder offen ist (die schließt common-wire zuerst) */
@@ -1329,7 +1342,7 @@ setTimeout(check,300);
  /* Copyright-Leiste rechts auf der Titelseite */
  const cr=document.createElement('footer');cr.className='crail';
  cr.innerHTML='<img class="mk" src="../img/m-mark.png" alt="dasein-design" width="200" height="200"><span>© 2026 dasein<b>-design</b></span><button type="button">[Impressum]</button>';
- document.body.appendChild(cr);cr.querySelector('button').addEventListener('click',()=>go('contact','legal',false));
+ document.body.appendChild(cr);cr.querySelector('button').addEventListener('click',()=>{if(window.openImpressum)window.openImpressum();});
  function crail(){const st=$('start'),w=$('wonder');const on=tab==='us'&&st&&!(w&&!w.hidden)&&st.getBoundingClientRect().bottom>innerHeight*.6;cr.classList.toggle('on',!!on);}
  setTimeout(crail,900);addEventListener('scroll',crail,{passive:true});setInterval(crail,700);
  /* aufrechter Käfer am Ende entfällt (Steuart 29.11.: steux-Käfer steht schon darüber) */
@@ -1414,6 +1427,25 @@ function later(n){if(q.indexOf(n)<0)q.push(n);if(!on){on=true;(window.requestAni
 function same(a,b){if(typeof b!=='string')b=b&&b.baseVal||'';var x=(a+' ').replace(/\b(kl15|lt15) /g,'').trim(),y=(b+' ').replace(/\b(kl15|lt15) /g,'').trim();return x===y}
 function start(){mark(document.body);new MutationObserver(function(m){for(var i=0;i<m.length;i++){var r=m[i];if(r.type==='attributes'){if(r.attributeName==='class'&&r.oldValue!==null&&same(r.oldValue,r.target.className))continue;later(r.target)}else{var a=r.addedNodes;for(var j=0;j<a.length;j++)if(a[j].nodeType===1)later(a[j])}}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class','data-mode']})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();
+</script>
+<script id="impressum-pop-js">/* 12.12.2026 Steuart: Impressum ist keine Seite am Ende mehr, sondern ein Fenster mit Standardkopf.
+   Es öffnet über [Impressum] auf der Titelseite und über den Pin „§ impressum“. Inhalt: Logo, update, home, Impressum & Datenschutz, desktop version. */
+(function(){
+ const leg=document.getElementById('legal');if(!leg||document.getElementById('impPop'))return;
+ const top=leg.querySelector('.ucrtop'),box=leg.querySelector('#g-legal'),fin=leg.querySelector('.fin'),more=leg.querySelector('.cvb.more');
+ if(!box)return;
+ const dlg=document.createElement('dialog');dlg.id='impPop';dlg.setAttribute('aria-label','Impressum');
+ dlg.innerHTML='<div class="iph"><button type="button" class="ix" aria-label="close">×</button><b>Impressum</b></div><div class="ipb"></div>';
+ const body=dlg.querySelector('.ipb');
+ /* Titel steht im Kopf; alles ausgeklappt */
+ const lab=box.querySelector('p.lab');if(lab)lab.remove();
+ box.className='box legal';box.removeAttribute('style');['data-show','data-extra'].forEach(a=>box.removeAttribute(a));
+ if(more)more.remove();
+ if(top)body.appendChild(top);body.appendChild(box);if(fin)body.appendChild(fin);
+ leg.remove();document.body.appendChild(dlg);
+ dlg.querySelector('.ix').addEventListener('click',()=>dlg.close());
+ window.openImpressum=function(){if(dlg.open)return;dlg.showModal();body.scrollTop=0;};
+})();
 </script>
 </body>
 </html>

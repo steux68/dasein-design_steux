@@ -86,17 +86,15 @@ body{position:relative}
 .wband{position:relative;height:78px;margin:6px 0 0;overflow:hidden} .wband canvas{position:absolute;inset:0;width:100%;height:100%}
 .wband img{position:absolute;left:0;top:0;width:15px;height:32px;margin:-16px 0 0 -7px;will-change:transform;pointer-events:none}
 .wcats{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 0;background:#fff}
-.wonder .wcats .wfb{position:static;transform:none!important;box-shadow:none;height:32px;padding:0 2px;justify-content:center;font-size:14px;overflow:hidden}
+.wonder .wcats .wfb{position:static;transform:none!important;box-shadow:none;height:32px;padding:0 2px;justify-content:center;font-size:12px;overflow:hidden}
 .wonder .wcats .wfb b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wonder .wcats .wfb.on{box-shadow:inset 0 0 0 2px #1a1a1a} .wonder .wcats .wfb.on::after{content:"×";margin-left:3px;font-size:14px;font-weight:700}
+.wonder .wcats .wfb.on{box-shadow:none} .wonder .wcats .wfb.on::after{content:"×";margin-left:3px;font-size:14px;font-weight:700}
 .wfb{position:absolute;left:0;top:0;display:flex;align-items:center;gap:4px;height:23px;padding:0 10px;border:0;font:inherit;font-size:12px;color:#222;white-space:nowrap;cursor:pointer;pointer-events:auto;
   background:var(--dh) left top/100% 1px no-repeat,var(--dh) left bottom/100% 1px no-repeat,rgba(242,242,242,.93);box-shadow:0 1px 6px rgba(0,0,0,.18);will-change:transform;-webkit-tap-highlight-color:transparent}
 .wfb b{font-weight:700} .wfb small{font-size:12px;color:inherit;opacity:.7}
-/* eight categories, eight colours (23 Oct) - no grey; the chosen one gets a dark ring */
-.wfb{background-image:none!important;border-radius:2px}
-.wfb:nth-child(1){background-color:#d4f06a} .wfb:nth-child(2){background-color:#f2cf3a} .wfb:nth-child(3){background-color:#4a8fe0;color:#fff} .wfb:nth-child(4){background-color:#f2bccf}
-.wfb:nth-child(5){background-color:#d03a3a;color:#fff} .wfb:nth-child(6){background-color:#45ad5c;color:#fff} .wfb:nth-child(7){background-color:#ee9233} .wfb:nth-child(8){background-color:#9a7ee6;color:#fff} .wfb:nth-child(9){background-color:#26a69c;color:#fff} .wfb:nth-child(10){background-color:#2e3a72;color:#fff}
-.wfb.on{box-shadow:0 0 0 2px #1a1a1a,0 1px 6px rgba(0,0,0,.25)} .wfb.on small{display:none} .wfb.on::after{content:"× all";margin-left:4px;font-size:12px;font-weight:700;opacity:.85} .wfb:active{filter:brightness(1.1)}   /* the six categories float above the grid, as the half title bars do on the main page */
+/* categories: grey like every other chip, neon only for the chosen one (12.12.2026, colour pass) */
+.wfb{background-image:none!important;border-radius:0;background-color:#ebebeb;color:#3a3c37}
+.wfb.on{background-color:#cdff3e;color:#1a1a1a;box-shadow:none} .wfb.on small{display:none} .wfb.on::after{content:"× all";margin-left:4px;font-size:12px;font-weight:700;opacity:.85} .wfb:active{filter:brightness(1.1)}   /* the six categories float above the grid, as the half title bars do on the main page */
 .wonder .wgrid{display:block;position:relative;margin-top:6px;grid-template-columns:repeat(5,1fr);grid-auto-rows:calc((100vw - 36px - 12px) / 5);grid-auto-flow:dense;gap:4px;margin-top:10px}
 .wempty{display:block;background:#fff}
 .wonder .wgrid > *{position:relative;box-sizing:border-box;border:0;margin:0;width:auto;height:auto}

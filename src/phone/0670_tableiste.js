@@ -47,6 +47,7 @@
  nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.k,b.dataset.k,true);});
  /* alle Sprünge #us, #projects … (Kreise am Käfer, Logo) gehen über die Tabs */
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
+  if(id==='legal'&&window.openImpressum){e.preventDefault();e.stopImmediatePropagation();window.openImpressum();return;}
   if(!(id in OF))return;e.preventDefault();e.stopImmediatePropagation();
   if(id==='start'){wonderOff();frei=true;setTab('us');scrollTo(0,0);return;}go(OF[id],id,false);},true);
  /* Zurück-Taste: anderer Tab -> erster Tab, aber erst wenn kein Pop-up & kein Wunder offen ist (die schließt common-wire zuerst) */
@@ -78,7 +79,7 @@
  /* Copyright-Leiste rechts auf der Titelseite */
  const cr=document.createElement('footer');cr.className='crail';
  cr.innerHTML='<img class="mk" src="../img/m-mark.png" alt="dasein-design" width="200" height="200"><span>© 2026 dasein<b>-design</b></span><button type="button">[Impressum]</button>';
- document.body.appendChild(cr);cr.querySelector('button').addEventListener('click',()=>go('contact','legal',false));
+ document.body.appendChild(cr);cr.querySelector('button').addEventListener('click',()=>{if(window.openImpressum)window.openImpressum();});
  function crail(){const st=$('start'),w=$('wonder');const on=tab==='us'&&st&&!(w&&!w.hidden)&&st.getBoundingClientRect().bottom>innerHeight*.6;cr.classList.toggle('on',!!on);}
  setTimeout(crail,900);addEventListener('scroll',crail,{passive:true});setInterval(crail,700);
  /* aufrechter Käfer am Ende entfällt (Steuart 29.11.: steux-Käfer steht schon darüber) */

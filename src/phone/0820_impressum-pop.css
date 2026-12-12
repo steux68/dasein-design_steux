@@ -11,3 +11,9 @@
 #impPop .ix:focus:not(:focus-visible){outline:none}
 #impPop .ipb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 18px 24px}
 #impPop .ipb .box{margin:0;padding:0;background:none;border:0}
+/* 12.12.2026 Projekt-Fenster: eckiges graues × links, Zähler (projects 06 / 11) in der Mitte */
+#lb .top.tc>span{grid-column:3;grid-row:1}
+#lb .top.tc .x{grid-column:1;grid-row:1;justify-self:start;position:relative;width:32px;height:32px;margin:0;padding:0;border-radius:0;background:#ebebeb;color:#1a1a1a;font-size:0;align-items:center;justify-content:center}
+#lb .top.tc .x svg{display:none}
+#lb .top.tc .x::before{content:"\00d7";font-size:22px;line-height:1;font-weight:400}
+#lb .top.tc .x::after{content:"";position:absolute;inset:-6px}

@@ -608,7 +608,7 @@ html body .hb.on[data-i] b{padding-left:8px}
 <style id="legal-uni">.legal h4{margin:16px 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e30613;line-height:1.3}.legal p:not(.lab),.legal .lp{font-size:14px;line-height:1.4;color:#555}.legal .lab{color:#e30613;font-size:12px}.legal b{color:#222}.legal a{color:#1a5fd0}.legal .todo{color:#e30613}</style>
 <style id="menue-linien-css">.pbar.hb[data-pc]{background-image:none!important}.pbar.hb[data-pc]::before,.pbar.hb[data-pc]::after{display:none!important}</style>
 <style id="header-einheit-css">header{padding-top:8px!important;padding-bottom:0!important}.row1{height:54px!important}.logo{height:38px!important;gap:calc(2.41vw - .7px)!important}.logo img{width:calc(9.07vw - 2.6px)!important;height:calc(9.07vw - 2.6px)!important}.logo span{font-size:calc(8.16vw - 2.35px)!important}</style>
-<script src="common.js?v=20261212034758"></script>
+<script src="common.js?v=20261212105815"></script>
 <style id="audit-rest">#wpop{z-index:50}:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}</style>
 <style>/* photos are harder to copy (24 Oct): no dragging, no selecting, no long-press "save image" on phones */
 img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -839,6 +839,12 @@ html.leicht .kl15{font-family:"Carlito",Calibri,"Segoe UI",system-ui,sans-serif!
 #impPop .ix:focus:not(:focus-visible){outline:none}
 #impPop .ipb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 18px 24px}
 #impPop .ipb .box{margin:0;padding:0;background:none;border:0}
+/* 12.12.2026 Projekt-Fenster: eckiges graues × links, Zähler (projects 06 / 11) in der Mitte */
+#lb .top.tc>span{grid-column:3;grid-row:1}
+#lb .top.tc .x{grid-column:1;grid-row:1;justify-self:start;position:relative;width:32px;height:32px;margin:0;padding:0;border-radius:0;background:#ebebeb;color:#1a1a1a;font-size:0;align-items:center;justify-content:center}
+#lb .top.tc .x svg{display:none}
+#lb .top.tc .x::before{content:"\00d7";font-size:22px;line-height:1;font-weight:400}
+#lb .top.tc .x::after{content:"";position:absolute;inset:-6px}
 </style>
 </head>
 <body>
@@ -1205,7 +1211,7 @@ function noMap(){ const w=document.querySelector('.mapw'); if(!w||w.classList.co
 (function(){ const ph=e=>{ const im=e.target.closest&&e.target.closest('img'); return im&&!im.closest('a[href^="http"]'); };
   document.addEventListener('contextmenu',e=>{ if(ph(e)) e.preventDefault(); },true);
   document.addEventListener('dragstart',e=>{ if(e.target.closest&&e.target.closest('img')) e.preventDefault(); },true); })();</script>
-<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261212034758"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
+<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261212105815"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
 <button type="button" id="toTop" aria-label="back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15L12 8L19 15"/></svg></button>
 <script id="totop-js">(function(){var b=document.getElementById('toTop');if(!b)return;
 function upd(){var y=innerHeight-10;document.querySelectorAll('.pbar').forEach(function(p){var r=p.getBoundingClientRect(),bt=parseFloat(getComputedStyle(p).bottom);if(!isNaN(bt)&&r.height&&r.bottom>=innerHeight-bt-3&&r.top<y)y=r.top;});
@@ -1258,7 +1264,7 @@ document.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(
 setTimeout(check,300);
 })();</script>
 <script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script>
-<script src="../lang.js?v=20261212034758"></script>
+<script src="../lang.js?v=20261212105815"></script>
 <script id="morebar-js">(function(){document.querySelectorAll('.more.mbar').forEach(function(b){var g=document.getElementById(b.dataset.g),n=b.querySelector('.mn');if(g&&n)n.textContent='('+g.children.length+')';});})();</script>
 <script id="look-js">(function(){var z=document.querySelector(".mz");if(!z||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){document.body.classList.toggle("mzv",e[0].isIntersecting);},{threshold:0}).observe(z);})();</script>
 <script>

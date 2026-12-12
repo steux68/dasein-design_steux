@@ -9,7 +9,7 @@ Aufruf im Repo-Ordner:  python3 tests/rundgang_web.py [--bilder ORDNER]
 import os, sys, re, subprocess, time
 from playwright.sync_api import sync_playwright
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-bad = re.compile(r'(?i)smaller text example|\bdemo\b|undefined|NaN')
+bad = re.compile(r'(?i)smaller text example|\bdemo\b|coming soon|undefined|NaN')
 offen = re.compile(r'Lorem ipsum|bitte ergänzen|bitte bestätigen|bitte prüfen|rechtlich zu prüfen')
 bilder = sys.argv[sys.argv.index('--bilder') + 1] if '--bilder' in sys.argv else None
 if bilder: os.makedirs(bilder, exist_ok=True)

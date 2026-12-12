@@ -428,9 +428,8 @@ img[src^="img/m-lg-"]{box-sizing:border-box;padding:6px 12px;background:#fff}   
 .dwsc{top:246px!important;padding-top:6px!important}   /* the category row sits on the tick at y 250 (by the i of dasein), the photos start 10 px under it */
 .dwfb{position:absolute;top:0;width:95px;height:22px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;border:0;font:13px Carlito,Calibri,sans-serif;color:#222;white-space:nowrap;overflow:hidden;cursor:pointer}
 .dwfb b{font-weight:700} .dwfb small{font-size:9px;opacity:.7} .dwfb:hover{filter:brightness(1.08)}
-.dwfb:nth-child(1){background:#d4f06a} .dwfb:nth-child(2){background:#f2cf3a} .dwfb:nth-child(3){background:#4a8fe0;color:#fff} .dwfb:nth-child(4){background:#f2bccf}
-.dwfb:nth-child(5){background:#d03a3a;color:#fff} .dwfb:nth-child(6){background:#45ad5c;color:#fff} .dwfb:nth-child(7){background:#ee9233} .dwfb:nth-child(8){background:#9a7ee6;color:#fff} .dwfb:nth-child(9){background:#26a69c;color:#fff} .dwfb:nth-child(10){background:#2e3a72;color:#fff}
-.dwfb.on{box-shadow:inset 0 0 0 2px #111}
+.dwfb{background:#ebebeb;color:#3a3c37}   /* 12.12.2026 colour pass: grey, neon only for the chosen one */
+.dwfb.on{background:#cdff3e;color:#1a1a1a;box-shadow:none}
 .dwfb.on small{display:none} .dwfb.on::after{content:"× all";margin-left:4px;font-size:11px;font-weight:700;opacity:.85}   /* the chosen category offers the way back to all photos */
 .dwpop{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.62);backdrop-filter:blur(1.5px)}
 .dwpop[hidden]{display:none}
@@ -974,7 +973,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 if(m&&m.tagName!=="MAIN"&&!m.getAttribute("role"))m.setAttribute("role","main");
 if(!document.querySelector("h1")){var h=document.createElement("h1");h.textContent="dasein-design \u00b7 architecture + design \u00b7 Wien";h.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0";var t=m||document.body;t.insertBefore(h,t.firstChild);}
 document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||"").trim()&&!b.getAttribute("aria-label"))b.setAttribute("aria-label","show or hide the full text");});})();</script>
-<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261210111556"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
+<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261212011926"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
 .enT{position:fixed;z-index:9999;background:#333;color:#fff;font:600 13px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}.enT.on{opacity:1;transform:none}#ddlang button[data-l="en"]{color:#757571}
 </style><style id="rand-css">/* Wortmarke senkrecht etwas weiter weg vom Logo (Steuart 29.11.) */
 [class*="rotate-90"] > div > p.text-\[50px\]{padding-right:12px}

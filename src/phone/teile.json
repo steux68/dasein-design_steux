@@ -289,6 +289,16 @@
   "datei": "0810_leicht.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"impressum-pop-css\">",
+  "datei": "0820_impressum-pop.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"impressum-pop-js\">",
+  "datei": "0820_impressum-pop.js"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

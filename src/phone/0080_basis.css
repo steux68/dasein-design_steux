@@ -299,7 +299,7 @@ html,body{overflow-x:clip}
 .pin:nth-of-type(3){--c1:#2f8cff;--c2:#cdff3e} .pin:nth-of-type(4){--c1:#e30613;--c2:#2fbf4a} .pin:nth-of-type(5){--c1:#cdff3e;--c2:#e30613} .pin:nth-of-type(6){--c1:#3a3c37;--c2:#ffd400}
 @keyframes pinring{0%{transform:scale(1);opacity:.9}12.5%{transform:scale(2.3);opacity:0}100%{transform:scale(2.3);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pin b,.pin b::before,.pin b::after{animation:none}}
-.pin span{font-size:12px;line-height:1.15;background:rgba(255,255,255,.85);padding:1px 3px}
+.pin span{text-transform:lowercase;font-size:12px;line-height:1.15;background:rgba(255,255,255,.85);padding:1px 3px}
 /* thin dotted leader lines from the circles to the beetle, as on the desktop start page */
 .leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 /* the lines are white drawn in "difference": black over the white page, white where they cross the dark beetle, so they always show */

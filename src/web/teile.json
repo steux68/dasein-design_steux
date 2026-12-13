@@ -185,6 +185,11 @@
   "datei": "0290_ruhiger.css"
  },
  {
+  "art": "script",
+  "tag": "<script id=\"a11y-namen\">",
+  "datei": "0300_a11y-namen.js"
+ },
+ {
   "art": "html",
   "text": "\n</body>\n</html>\n"
  }

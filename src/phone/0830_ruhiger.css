@@ -16,3 +16,5 @@ html body .secH:not(#z0):not(#z1):not(#z2):not(#z3) .u{--dy:.16em}
 html body .secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){line-height:1!important;padding:0 8px!important;background:linear-gradient(var(--bp),var(--bp)) 0 var(--bt,.18em)/100% var(--bk,.71em) no-repeat!important;--bp:color-mix(in srgb,var(--b) 28%,#fff)}
 html body .secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4)>span{line-height:1!important;padding-top:0!important}
 html body .secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4) .u{--dy:.36em}
+/* 13.12. 21h: etwas weniger Weiß unter dem Kapitelband (24 statt 34) */
+html body .secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){margin-bottom:24px!important}

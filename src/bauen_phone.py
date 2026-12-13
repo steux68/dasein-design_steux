@@ -28,7 +28,9 @@ def bauen(version):
         out.append(teil)
     html = '\n'.join(out)
     if spaet: html = html.replace('</head>', '\n'.join(spaet) + '\n</head>', 1)
-    return html.replace('{{VERSION}}', version), len(teile)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from filigran import filigran
+    return filigran(html.replace('{{VERSION}}', version)), len(teile)
 
 ziel = os.path.join(root, 'phone', 'index.html')
 version = open(vtxt, encoding='utf8').read().strip()

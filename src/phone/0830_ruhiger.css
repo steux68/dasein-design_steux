@@ -2,3 +2,9 @@
 html body i.rule:not(#z0):not(#z1),html body i.tk:not(#z0):not(#z1){opacity:.35!important}
 html body .titlebar:not(#z0):not(#z1)::after{opacity:.35!important}
 html body header:not(#z0):not(#z1)::after{opacity:.35!important}
+/* 13.12. Kapitelband neu: Titel ganz lesbar in Dunkelgrau, Band in blasser Kapitelfarbe, unten 3px Kapitelfarbe wie bei Reitern & Knöpfen */
+html body .secH:not(#z0):not(#z1):not(#z2){color:#3a3c37!important;background:color-mix(in srgb,var(--b) 22%,#fff)!important;box-shadow:inset 0 -3px 0 var(--b)!important;height:auto!important;line-height:1!important;padding:8px 12px 8px!important;overflow:visible!important;border:0!important}
+html body .secH:not(#z0):not(#z1):not(#z2)>span{transform:none!important}
+html body .secH:not(#z0):not(#z1):not(#z2) .u::before,html body .secH:not(#z0):not(#z1):not(#z2) .u::after{background:currentColor!important}
+html body .secH:not(#z0):not(#z1):not(#z2)>span{line-height:1!important;display:block!important;height:auto!important;position:static!important}
+html body .secH:not(#z0):not(#z1):not(#z2) .u{--dy:.36em}

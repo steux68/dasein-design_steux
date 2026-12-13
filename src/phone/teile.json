@@ -299,6 +299,11 @@
   "datei": "0820_impressum-pop.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"ruhiger-css\">",
+  "datei": "0830_ruhiger.css"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

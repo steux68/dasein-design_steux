@@ -1,0 +1,4 @@
+/* 13.12. ruhiger (wie DOCH! & PASSAGE): alles bleibt, nur leiser. Rahmen & Schmucklinien schwächer */
+html body i.rule:not(#z0):not(#z1),html body i.tk:not(#z0):not(#z1){opacity:.35!important}
+html body .titlebar:not(#z0):not(#z1)::after{opacity:.35!important}
+html body header:not(#z0):not(#z1)::after{opacity:.35!important}

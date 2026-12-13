@@ -1,0 +1,4 @@
+/* 13.12. ruhiger (wie DOCH! & PASSAGE): alles bleibt, nur leiser. Rasterlinien, Ticks & Bildrahmen schwächer */
+html body canvas#gl:not(#z0){opacity:.55!important}
+html body .lbg i:not(#z0){opacity:.55!important}
+html body .frame .border-dashed.border-black:not(#z0)::after{opacity:.6!important}

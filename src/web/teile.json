@@ -180,6 +180,11 @@
   "datei": "0280_leicht.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"ruhiger-css\">",
+  "datei": "0290_ruhiger.css"
+ },
+ {
   "art": "html",
   "text": "\n</body>\n</html>\n"
  }

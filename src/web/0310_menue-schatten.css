@@ -1,0 +1,5 @@
+/* 14.12. Menü & Knöpfe: aktiver Reiter = weicher Schatten (L4) statt schwarzem Balken; die anderen Reiter etwas blasser */
+html body .hot.tab.cur:not(#z0):not(#z1):not(#z2){box-shadow:0 3px 8px rgba(0,0,0,.30),0 0 0 1px rgba(0,0,0,.06)!important;z-index:3}
+html body .hot.tab:not(.cur):not(#z0):not(#z1):not(#z2){background:color-mix(in srgb,var(--c) 55%,#fff)}
+html body .hot.tab:not(.cur):hover:not(#z0):not(#z1){background:color-mix(in srgb,var(--d) 55%,#fff)}
+html body .dwfb.on:not(#z0):not(#z1){box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}

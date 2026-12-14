@@ -190,6 +190,11 @@
   "datei": "0300_a11y-namen.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"menue-schatten\">",
+  "datei": "0310_menue-schatten.css"
+ },
+ {
   "art": "html",
   "text": "\n</body>\n</html>\n"
  }

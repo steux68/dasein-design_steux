@@ -309,6 +309,11 @@
   "datei": "0850_menue-schatten.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"adresskarte\">",
+  "datei": "0860_adresskarte.css"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

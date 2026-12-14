@@ -304,6 +304,11 @@
   "datei": "0830_ruhiger.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"menue-schatten\">",
+  "datei": "0850_menue-schatten.css"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

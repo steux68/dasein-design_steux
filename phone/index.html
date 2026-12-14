@@ -608,7 +608,7 @@ html body .hb.on[data-i] b{padding-left:8px}
 <style id="legal-uni">.legal h4{margin:16px 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e30613;line-height:1.3}.legal p:not(.lab),.legal .lp{font-size:14px;line-height:1.4;color:#555}.legal .lab{color:#e30613;font-size:12px}.legal b{color:#222}.legal a{color:#1a5fd0}.legal .todo{color:#e30613}</style>
 <style id="menue-linien-css">.pbar.hb[data-pc]{background-image:none!important}.pbar.hb[data-pc]::before,.pbar.hb[data-pc]::after{display:none!important}</style>
 <style id="header-einheit-css">header{padding-top:8px!important;padding-bottom:0!important}.row1{height:54px!important}.logo{height:38px!important;gap:calc(2.41vw - .7px)!important}.logo img{width:calc(9.07vw - 2.6px)!important;height:calc(9.07vw - 2.6px)!important}.logo span{font-size:calc(8.16vw - 2.35px)!important}</style>
-<script src="common.js?v=20261214105416"></script>
+<script src="common.js?v=20261214142456"></script>
 <style id="audit-rest">#wpop{z-index:50}:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}</style>
 <style>/* photos are harder to copy (24 Oct): no dragging, no selecting, no long-press "save image" on phones */
 img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -866,6 +866,15 @@ html body .secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4)>span{line-height:1!
 html body .secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4) .u{--dy:.36em}
 /* 13.12. 21h: etwas weniger Weiß unter dem Kapitelband (24 statt 34) */
 html body .secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){margin-bottom:24px!important}
+
+/* 14.12. Kapitelband: Buchstaben bündig links (kein heller Rand davor, in einer Linie mit dem Text) & etwas weniger Weiß darunter, in allen drei Apps gleich */
+html body .secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){padding-left:0!important;padding-right:0!important;margin-bottom:18px!important}
+/* 14.12. keine gepunktete Linie unter dem Seitentitel */
+html body h2.secH+*:not(#z0) .lab.first,html body h2.secH+.lab.first:not(#z0){background-image:none!important;padding-top:0!important;margin-top:0!important}
+html body h2.secH:not(#z0)+p.lab{background-image:none!important;padding-top:0!important;margin-top:0!important}
+html body #downloads .body>ul.pdfs+p.lab:not(#z0){background-image:none!important;padding-top:0!important;margin-top:0!important}
+/* Seiten, die mit Text beginnen: die Zeile bringt selbst etwas Weiß mit */
+html body h2.secH:is([data-t=us],[data-t=contact]):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-bottom:12px!important}
 </style>
 <style id="menue-schatten">/* 14.12. Menüleiste: aktiver Reiter = weicher Schatten (wie die Knöpfe) statt schwarzem Balken; eine Spur größer, Reiter hebt sich 2 px ab */
 html body .tabA:not(#z0):not(#z1){height:72px!important;gap:6px!important;padding:8px 7px env(safe-area-inset-bottom,0px)!important}
@@ -1245,7 +1254,7 @@ function noMap(){ const w=document.querySelector('.mapw'); if(!w||w.classList.co
 (function(){ const ph=e=>{ const im=e.target.closest&&e.target.closest('img'); return im&&!im.closest('a[href^="http"]'); };
   document.addEventListener('contextmenu',e=>{ if(ph(e)) e.preventDefault(); },true);
   document.addEventListener('dragstart',e=>{ if(e.target.closest&&e.target.closest('img')) e.preventDefault(); },true); })();</script>
-<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261214105416"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
+<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261214142456"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
 <button type="button" id="toTop" aria-label="back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15L12 8L19 15"/></svg></button>
 <script id="totop-js">(function(){var b=document.getElementById('toTop');if(!b)return;
 function upd(){var y=innerHeight-10;document.querySelectorAll('.pbar').forEach(function(p){var r=p.getBoundingClientRect(),bt=parseFloat(getComputedStyle(p).bottom);if(!isNaN(bt)&&r.height&&r.bottom>=innerHeight-bt-3&&r.top<y)y=r.top;});
@@ -1298,7 +1307,7 @@ document.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(
 setTimeout(check,300);
 })();</script>
 <script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script>
-<script src="../lang.js?v=20261214105416"></script>
+<script src="../lang.js?v=20261214142456"></script>
 <script id="morebar-js">(function(){document.querySelectorAll('.more.mbar').forEach(function(b){var g=document.getElementById(b.dataset.g),n=b.querySelector('.mn');if(g&&n)n.textContent='('+g.children.length+')';});})();</script>
 <script id="look-js">(function(){var z=document.querySelector(".mz");if(!z||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){document.body.classList.toggle("mzv",e[0].isIntersecting);},{threshold:0}).observe(z);})();</script>
 <script>
@@ -1440,7 +1449,7 @@ let busy=false,ro=null,mo=null;let capR=0;function CAP(){if(!capR){const m=docum
   const sp=h.querySelector(':scope>span.bt');const bh=BH(h.clientWidth);h.style.setProperty('--bh',bh.toFixed(2)+'px');h.style.setProperty('font-size',((bh-1.2)/CAP()).toFixed(3)+'px','important');sp.style.transform='none';sp.style.marginLeft='0';sp.style.top='0';sp.style.position='relative';const k=1;
   const cs=getComputedStyle(h),F4=parseFloat(cs.fontSize)*4,cv=document.createElement('canvas');cv.width=Math.ceil(F4*1.5);cv.height=Math.ceil(F4*1.6);const c2=cv.getContext('2d');c2.font='600 '+F4+'px '+cs.fontFamily;c2.fillStyle='#000';c2.fillText(h.dataset.bt.charAt(0).toUpperCase(),40,F4*1.2);
   const id=c2.getImageData(0,0,cv.width,cv.height).data;let x0=cv.width;for(let y=0;y<cv.height;y+=2){for(let x=0;x<x0;x++){if(id[(y*cv.width+x)*4+3]>128){x0=x;break;}}}
-  sp.style.marginLeft=(-1-((x0-40)/4)*k).toFixed(2)+'px';
+  sp.style.marginLeft=(0-((x0-40)/4)*k).toFixed(2)+'px';
   /* Grundlinie genau auf die Unterkante des Bands: gemessen statt geschätzt, damit der Text auf jedem Handy/Browser am Band klebt */
   let pr=sp.querySelector(':scope>i.bl');if(!pr){pr=document.createElement('i');pr.className='bl';pr.setAttribute('aria-hidden','true');pr.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';sp.appendChild(pr);}
   const hr=h.getBoundingClientRect(),dy=hr.top+h.offsetHeight-pr.getBoundingClientRect().bottom;sp.style.top=dy.toFixed(2)+'px';

@@ -9,7 +9,7 @@ let busy=false,ro=null,mo=null;let capR=0;function CAP(){if(!capR){const m=docum
   const sp=h.querySelector(':scope>span.bt');const bh=BH(h.clientWidth);h.style.setProperty('--bh',bh.toFixed(2)+'px');h.style.setProperty('font-size',((bh-1.2)/CAP()).toFixed(3)+'px','important');sp.style.transform='none';sp.style.marginLeft='0';sp.style.top='0';sp.style.position='relative';const k=1;
   const cs=getComputedStyle(h),F4=parseFloat(cs.fontSize)*4,cv=document.createElement('canvas');cv.width=Math.ceil(F4*1.5);cv.height=Math.ceil(F4*1.6);const c2=cv.getContext('2d');c2.font='600 '+F4+'px '+cs.fontFamily;c2.fillStyle='#000';c2.fillText(h.dataset.bt.charAt(0).toUpperCase(),40,F4*1.2);
   const id=c2.getImageData(0,0,cv.width,cv.height).data;let x0=cv.width;for(let y=0;y<cv.height;y+=2){for(let x=0;x<x0;x++){if(id[(y*cv.width+x)*4+3]>128){x0=x;break;}}}
-  sp.style.marginLeft=(-1-((x0-40)/4)*k).toFixed(2)+'px';
+  sp.style.marginLeft=(0-((x0-40)/4)*k).toFixed(2)+'px';
   /* Grundlinie genau auf die Unterkante des Bands: gemessen statt geschätzt, damit der Text auf jedem Handy/Browser am Band klebt */
   let pr=sp.querySelector(':scope>i.bl');if(!pr){pr=document.createElement('i');pr.className='bl';pr.setAttribute('aria-hidden','true');pr.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';sp.appendChild(pr);}
   const hr=h.getBoundingClientRect(),dy=hr.top+h.offsetHeight-pr.getBoundingClientRect().bottom;sp.style.top=dy.toFixed(2)+'px';

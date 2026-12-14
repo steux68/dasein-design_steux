@@ -1,0 +1,32 @@
+# Gemeinsamer Design-Standard (DOCH!, PASSAGE, dasein-App)
+
+Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Aussehen.
+
+## Kapitelband (Seitentitel) · Stand 14.12.2026
+- Titel in dunkler Kapitelfarbe auf blassem Band, Band nur so hoch wie die Großbuchstaben.
+- **Keine Linie unter dem Titel**, auch keine gepunktete. Die erste Zwischenüberschrift direkt darunter hat weder Linie noch eigenen Abstand.
+- **Buchstaben ganz links**, bündig mit der Bandkante & dem Text darunter (18 px vom Rand). Kein Innenabstand, kein heller Rand vor dem ersten Buchstaben.
+- **Weiß unter dem Band:** sichtbar rund 20 px, in allen drei Apps gleich (Außenabstand 18 px; 12 px, wenn die Seite mit Text beginnt, weil die Zeile selbst Weiß mitbringt).
+
+## Schrift
+35 / 22 / 16 / 14 / 12 / 11 px, Carlito (Ersatz Lato). Kopfzeile in Pop-ups: 14 px fett, Großbuchstaben, Sperrung .12em.
+
+## Abstände
+Nur 0 / 4 / 8 / 12 / 18 / 24 px. Seitenrand 18 px. Keine negativen Abstände.
+
+## Linien (6 Arten)
+L1 gestrichelter Rahmen 1px #b8b8b8 · L2 gepunktete Trennlinie 1.5px #b8b8b8 · L3 3px Zugehörigkeit · L4 aktiv: Neon + weicher Schatten `0 2px 6px rgba(0,0,0,.28), 0 0 0 1px rgba(0,0,0,.06)` · L5 Rolle · L6 Fehler rot gestrichelt.
+
+## Farben
+Neon #cdff3e nur für aktiv. Rot #e30613 Marke & Fehler. Band #e9e9e6. Richtig #1e7d34 auf #e8f3ea mit ✓. Fälle: Nom #ededeb · Akk #f0be83 · Dat #c3ccfc · Gen #a98ae0.
+
+## Bausteine
+- Reiter & Auswahlknöpfe: 32 px, grau #ebebeb, aktiv Neon + Schatten, Fuge 2px.
+- Aktionsknöpfe: 48 px, grau, weicher Schatten.
+- Tab-Leiste unten: 72 px, Zeichen 24 px, aktiv in Kapitelfarbe, 2 px angehoben; Platz darunter 92 px.
+- Pop-ups: Kopfzeile 32 px, eckiges × links, keine runden Knöpfe oder Karten.
+- Tippfläche mindestens 44 × 44 px.
+- Bilder nur gemeinfrei / CC / eigen / mit Erlaubnis, immer mit Nachweis.
+
+## Arbeitsweise
+Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*.py` & `python3 tests/standard_check.py`, pushen, auf Deutsch berichten.

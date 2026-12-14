@@ -18,3 +18,12 @@ html body .secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4)>span{line-height:1!
 html body .secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4) .u{--dy:.36em}
 /* 13.12. 21h: etwas weniger Weiß unter dem Kapitelband (24 statt 34) */
 html body .secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){margin-bottom:24px!important}
+
+/* 14.12. Kapitelband: Buchstaben bündig links (kein heller Rand davor, in einer Linie mit dem Text) & etwas weniger Weiß darunter, in allen drei Apps gleich */
+html body .secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){padding-left:0!important;padding-right:0!important;margin-bottom:18px!important}
+/* 14.12. keine gepunktete Linie unter dem Seitentitel */
+html body h2.secH+*:not(#z0) .lab.first,html body h2.secH+.lab.first:not(#z0){background-image:none!important;padding-top:0!important;margin-top:0!important}
+html body h2.secH:not(#z0)+p.lab{background-image:none!important;padding-top:0!important;margin-top:0!important}
+html body #downloads .body>ul.pdfs+p.lab:not(#z0){background-image:none!important;padding-top:0!important;margin-top:0!important}
+/* Seiten, die mit Text beginnen: die Zeile bringt selbst etwas Weiß mit */
+html body h2.secH:is([data-t=us],[data-t=contact]):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-bottom:12px!important}

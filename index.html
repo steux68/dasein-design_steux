@@ -973,7 +973,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 if(m&&m.tagName!=="MAIN"&&!m.getAttribute("role"))m.setAttribute("role","main");
 if(!document.querySelector("h1")){var h=document.createElement("h1");h.textContent="dasein-design \u00b7 architecture + design \u00b7 Wien";h.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0";var t=m||document.body;t.insertBefore(h,t.firstChild);}
 document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||"").trim()&&!b.getAttribute("aria-label"))b.setAttribute("aria-label","show or hide the full text");});})();</script>
-<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261214013129"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
+<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261214014433"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
 .enT{position:fixed;z-index:9999;background:#333;color:#fff;font:600 13px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}.enT.on{opacity:1;transform:none}#ddlang button[data-l="en"]{color:#757571}
 </style><style id="rand-css">/* Wortmarke senkrecht etwas weiter weg vom Logo (Steuart 29.11.) */
 [class*="rotate-90"] > div > p.text-\[50px\]{padding-right:12px}
@@ -1194,6 +1194,9 @@ html body .hot.tab.cur:not(#z0):not(#z1):not(#z2){box-shadow:0 3px 8px rgba(0,0,
 html body .hot.tab:not(.cur):not(#z0):not(#z1):not(#z2){background:color-mix(in srgb,var(--c) 55%,#fff)}
 html body .hot.tab:not(.cur):hover:not(#z0):not(#z1){background:color-mix(in srgb,var(--d) 55%,#fff)}
 html body .dwfb.on:not(#z0):not(#z1){box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
+</style><style id="baender-band">/* 14.12. Kapitelüberschriften wie in den Apps: Schrift in dunkler Kapitelfarbe auf blassem Band, nur so hoch wie die Großbuchstaben, ohne Linie */
+html body .rz h3:not(#z0):not(#z1){--bt:.12em;--bk:.75em;--bp:color-mix(in srgb,var(--b) 28%,#fff);line-height:1!important;padding:0 8px!important;margin:4px 0 12px!important;background:linear-gradient(var(--bp),var(--bp)) 0 var(--bt)/100% var(--bk) no-repeat!important;color:color-mix(in srgb,var(--b) 50%,#1a1a1a)!important;box-shadow:none!important}
+html body .rz-pr>h3:not(#z0):not(#z1),html body .rz-ko .pan>h3:not(#z0):not(#z1){margin-left:12px!important;margin-right:12px!important}
 </style>
 </body>
 </html>

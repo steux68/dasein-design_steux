@@ -195,6 +195,11 @@
   "datei": "0310_menue-schatten.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"baender-band\">",
+  "datei": "0320_baender-band.css"
+ },
+ {
   "art": "html",
   "text": "\n</body>\n</html>\n"
  }

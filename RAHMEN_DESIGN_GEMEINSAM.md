@@ -36,3 +36,9 @@ Neon #cdff3e nur für aktiv. Rot #e30613 Marke & Fehler. Band #e9e9e6. Richtig #
 
 ## Arbeitsweise
 Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*.py` & `python3 tests/standard_check.py`, pushen, auf Deutsch berichten.
+
+## Chapter boxes, «Ohne Seiten» (14.12., Steuart)
+- Every chapter on the scrolling page is a white box reaching the dashed frame lines, with the soft L4 shadow **above & below only, never at the sides**. Content width unchanged. Title page without box.
+- Built: PASSAGE `1405_kapitelkaesten.css`, DOCH! `2407_kapitelkaesten.css` (a shadowed strip between chapters, as they have no wrapper), dasein app `0870_kapitelkaesten.css`. The desktop website is unchanged.
+- Going back: remove the file's entry from `teile.json`, raise the version & rebuild.
+

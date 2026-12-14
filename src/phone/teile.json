@@ -314,6 +314,11 @@
   "datei": "0860_adresskarte.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"kapitelkaesten\">",
+  "datei": "0870_kapitelkaesten.css"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

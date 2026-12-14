@@ -12,11 +12,11 @@ var DE={
 "contact":"kontakt","CONTACT":"KONTAKT","impressum":"impressum",
 "click the menu or a number on the beetle":"Menü oder eine Zahl am Käfer anklicken",
 "scroll or click the menu":"scrollen oder Menü anklicken","scroll":"scrollen",
-"full":"ganz","close":"schließen","previous":"zurück","next":"weiter","next page":"nächste Seite",
+"full":"mehr","close":"schließen","previous":"zurück","next":"weiter","next page":"nächste Seite",
 "architecture":"architektur","design":"design",
 "nothing found":"nichts gefunden","search not available":"Suche nicht verfügbar",
 "map not available":"Karte nicht verfügbar","open the map":"Karte öffnen",
-"full CV":"ganzer Lebenslauf","close CV":"kurzer Lebenslauf","CV":"Lebenslauf","again":"noch einmal",
+"full CV":"mehr Lebenslauf","close CV":"weniger Lebenslauf","CV":"Lebenslauf","again":"noch einmal",
 "work":"Werk","wonder":"Wunder","switch between work and wonder":"zwischen Werk und Wunder umschalten","more":"mehr","fewer":"weniger","more links":"mehr Links","more bits & bats":"mehr Fundstücke",
 "PDF follows":"PDF folgt","update loads the latest version.":"update lädt die neueste Version.","desktop version":"Desktop-Version",
 "back to the top":"nach oben","show or hide the full text":"ganzen Text zeigen oder verbergen",
@@ -87,7 +87,7 @@ function ctx(n){ /* "full"/"close" next to CV or impressum (desktop open/close b
   var p=n.parentNode; if(!p||!p.classList||!(p.classList.contains("op")||p.classList.contains("cl"))||!p.closest(".cvt")) return null;
   var btn=p.closest("button,a")||p.parentNode.parentNode, b=btn&&btn.querySelector("b"), w=b?norm(b.__en||b.textContent):"";
   var imp=/impressum/i.test(w), op=p.classList.contains("op");
-  return op?(imp?"ganzes":"ganzer"):(imp?"kurzes":"kurzer");
+  return op?"mehr":"weniger";
 }
 function doText(n){
   if(n.__en===undefined){ var d=ctx(n); if(d===null) d=deOf(n.nodeValue); if(d===null) return; n.__en=n.nodeValue; n.__de=keep(n.nodeValue,d); txt.push(n); }

@@ -8,6 +8,12 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - **Buchstaben ganz links**, bündig mit der Bandkante & dem Text darunter (18 px vom Rand). Kein Innenabstand, kein heller Rand vor dem ersten Buchstaben.
 - **Weiß unter dem Band:** sichtbar rund 20 px, in allen drei Apps gleich (Außenabstand 18 px; 12 px, wenn die Seite mit Text beginnt, weil die Zeile selbst Weiß mitbringt).
 
+## Aufklapp-Zeilen („Mehr …“) · Stand 14.12.2026
+- Runder Knopf immer mit **Pfeil nach unten** (offen: nach oben). Kein Plus, kein Minus. Auch bei Lebensläufen & Impressum, in Apps & Website.
+- Ein Wort überall: **„Mehr …“** (Mehr Lebenslauf, Mehr Bio, Mehr Redewendungen, Mehr Projekte), offen **„Weniger …“**. Nicht „ganz“, „ganzer“ oder „alle“.
+- **Punktlinie darüber & darunter.**
+- **Kompakt:** Zeile 44 px hoch, darunter kein zusätzlicher Abstand (rund 12–15 px bis zum nächsten Kapitelband).
+
 ## Schrift
 35 / 22 / 16 / 14 / 12 / 11 px, Carlito (Ersatz Lato). Kopfzeile in Pop-ups: 14 px fett, Großbuchstaben, Sperrung .12em.
 

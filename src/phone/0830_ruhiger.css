@@ -27,3 +27,13 @@ html body h2.secH:not(#z0)+p.lab{background-image:none!important;padding-top:0!i
 html body #downloads .body>ul.pdfs+p.lab:not(#z0){background-image:none!important;padding-top:0!important;margin-top:0!important}
 /* Seiten, die mit Text beginnen: die Zeile bringt selbst etwas Weiß mit */
 html body h2.secH:is([data-t=us],[data-t=contact]):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-bottom:12px!important}
+/* 14.12. Aufklapp-Zeilen: überall gleich. Pfeil nach unten (offen: nach oben), Punktlinie oben & unten, „Mehr …“ / „Weniger …“, kompakt */
+html body .cvb:not(#z0):not(#z1):not(#z2){display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;height:44px;min-height:44px;margin:4px 0 0!important;padding:0!important;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#222;white-space:nowrap;
+ background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left top/100% 1.5px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left bottom/100% 1.5px no-repeat,#fff!important}
+html body .cvb:not(#z0):not(#z1):not(#z2) :is(.cvt,.cvt span,b){font:inherit;color:inherit;margin:0;letter-spacing:inherit}
+html body .cvb:not(#z0):not(#z1):not(#z2) .cvx{width:30px;height:30px;flex:none;order:-1}
+html body .cvb:not(#z0):not(#z1):not(#z2) .cvx .c{fill:#cdff3e}
+html body .cvb:not(.mbar):not(#z0) .cvt .cl,html body .cvb:not(.mbar)[aria-expanded=true]:not(#z0) .cvt .op{display:none}
+html body .cvb:not(.mbar)[aria-expanded=true]:not(#z0) .cvt .cl{display:inline}
+html body .cvb:not(.mbar)[aria-expanded=true]:not(#z0) .cvx path{transform:rotate(180deg)}
+html body .who .cvb:not(#z0):not(#z1):not(#z2){gap:4px;letter-spacing:.02em}

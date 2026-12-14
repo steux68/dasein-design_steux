@@ -1,3 +1,8 @@
 /* 14.12. Kapitelüberschriften wie in den Apps: Schrift in dunkler Kapitelfarbe auf blassem Band, nur so hoch wie die Großbuchstaben, ohne Linie */
 html body .rz h3:not(#z0):not(#z1){--bt:.12em;--bk:.75em;--bp:color-mix(in srgb,var(--b) 28%,#fff);line-height:1!important;padding:0 8px!important;margin:4px 0 12px!important;background:linear-gradient(var(--bp),var(--bp)) 0 var(--bt)/100% var(--bk) no-repeat!important;color:color-mix(in srgb,var(--b) 50%,#1a1a1a)!important;box-shadow:none!important}
 html body .rz-pr>h3:not(#z0):not(#z1),html body .rz-ko .pan>h3:not(#z0):not(#z1){margin-left:12px!important;margin-right:12px!important}
+/* 14.12. wie in den Apps: Aufklapp-Zeilen mit Punktlinie oben & unten, Pfeil nach unten, kompakt */
+html body .mo:not(#z0):not(#z1){align-self:stretch;width:100%;min-height:44px;margin:4px 0 0!important;padding:0!important;font-size:12px;
+ background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left top/100% 1.5px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left bottom/100% 1.5px no-repeat!important}
+/* Seitentitel: Buchstaben bündig links wie in den Apps */
+html body .rz h3:not(#z0):not(#z1):not(#z2){padding-left:0!important;padding-right:0!important}

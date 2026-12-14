@@ -2,3 +2,6 @@
    weicher Schatten nur oben & unten. Inhalt bleibt gleich breit. Die Titelseite bleibt ohne Kasten. */
 html body section.pg:not(#start):not(#z0){margin-top:4px!important;margin-bottom:18px!important;padding-bottom:12px!important;box-sizing:border-box;background:#fff!important;
 box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);clip-path:inset(-10px 0 -10px 0)}
+/* 14.12. «Mehr …»-Zeile am Ende eines Kastens: keine gepunkteten Linien (die Kastenkante trennt schon), 4px bis zur Kante. */
+html body :is(#us,#projects,#downloads).pg button.cvb:not(.more:not(.mbar)):not(#z0):not(#z1):not(#z2){margin-top:0!important;background-image:none!important}
+html body section.pg:is(#us,#projects,#downloads):not(#z0):not(#z1){padding-bottom:4px!important}

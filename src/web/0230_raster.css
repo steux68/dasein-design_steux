@@ -57,9 +57,6 @@
 
 /* grüner Pfeil wie in der App */
 .mo{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;cursor:pointer;font:700 11px/1 Carlito,Calibri,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#222}
-.mo .ar{width:24px;height:24px;border-radius:50%;background:#cdff3e;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px rgba(205,255,62,.35);transition:transform .25s;flex:none}
-.mo .ar svg{width:14px;height:14px;fill:none;stroke:#111;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.mo[aria-expanded="true"] .ar{transform:rotate(180deg)}
 .mo .cl,.mo[aria-expanded="true"] .op{display:none}.mo[aria-expanded="true"] .cl{display:inline}
 .mo:hover{color:#e30613}
 

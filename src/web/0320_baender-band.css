@@ -1,8 +1,20 @@
 /* 14.12. Kapitelüberschriften wie in den Apps: Schrift in dunkler Kapitelfarbe auf blassem Band, nur so hoch wie die Großbuchstaben, ohne Linie */
 html body .rz h3:not(#z0):not(#z1){--bt:.12em;--bk:.75em;--bp:color-mix(in srgb,var(--b) 28%,#fff);line-height:1!important;padding:0 8px!important;margin:4px 0 12px!important;background:linear-gradient(var(--bp),var(--bp)) 0 var(--bt)/100% var(--bk) no-repeat!important;color:color-mix(in srgb,var(--b) 50%,#1a1a1a)!important;box-shadow:none!important}
 html body .rz-pr>h3:not(#z0):not(#z1),html body .rz-ko .pan>h3:not(#z0):not(#z1){margin-left:12px!important;margin-right:12px!important}
-/* 14.12. wie in den Apps: Aufklapp-Zeilen mit Punktlinie oben & unten, Pfeil nach unten, kompakt */
-html body .mo:not(#z0):not(#z1){align-self:stretch;width:100%;min-height:44px;margin:4px 0 0!important;padding:0!important;font-size:12px;
- background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left top/100% 1.5px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left bottom/100% 1.5px no-repeat!important}
+/* 15.12. „Mehr …“-Zeile wie in DOCH! (RAHMEN 14.12.): 30-px-Knopf neon mit rotem Rand & rotem Pfeil, zwei Pulsringe, Zeile 48 px, keine Punktlinien */
+html body .mo:not(#z0):not(#z1){align-self:flex-start;width:auto;min-height:48px;margin:0!important;padding:0!important;font:700 12px/1 Carlito,Calibri,sans-serif;letter-spacing:.12em;gap:8px;background:none!important}
+.mo .pl{flex:none;width:30px;height:30px;overflow:visible;transition:transform .25s}
+.mo .pl .c{fill:#cdff3e;stroke:#e30613;stroke-width:1.5}
+.mo .pl path{fill:none;stroke:#e30613;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mo .pl .r1,.mo .pl .r2{fill:none;stroke:#cdff3e;stroke-width:2.2;transform-box:fill-box;transform-origin:center;animation:mrp 1.8s ease-out infinite}
+.mo .pl .r2{animation-delay:.9s}
+@keyframes mrp{0%{transform:scale(1);opacity:.95}100%{transform:scale(1.9);opacity:0}}
+.mo[aria-expanded="true"] .pl{transform:rotate(180deg)}
+.mo[aria-expanded="true"] .pl .r1,.mo[aria-expanded="true"] .pl .r2{display:none}
+@media (prefers-reduced-motion:reduce){.mo .pl .r1,.mo .pl .r2{animation:none}}
+.cvrow{padding:0 12px 0 0}.cvrow .mo{flex:0 1 auto}
 /* Seitentitel: Buchstaben bündig links wie in den Apps */
 html body .rz h3:not(#z0):not(#z1):not(#z2){padding-left:0!important;padding-right:0!important}
+/* 15.12. über uns: Grau endet knapp unter der „Mehr Lebenslauf“-Zeile, der Rest rückt nach oben */
+.rz-us{min-height:0;padding-bottom:12px}
+.rz-us::before{bottom:0}

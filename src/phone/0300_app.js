@@ -84,7 +84,13 @@
     const place=(e,w,h)=>{ if(w>NC) w=NC; for(let r=0;;r++) for(let c=0;c<NC;c++){ if(!ok(c,w)||!free(c,r,w,h)) continue; take(c,r,w,h);
       e.style.cssText=''; Object.assign(e.style,{position:'absolute',left:X(c)+'px',top:(r*PITCH)+'px',width:WD(c,w)+'px',height:HT(h)+'px'}); grid.appendChild(e); bottom=Math.max(bottom,r+h); return; } };
     let n=0;
+    /* (16 Dec) bridges: a few photos break the centre line - 3 x 3 pieces over two squares on one side and one on the other, about half the screen wide;
+       the first pass only (not in the repeats), at photos 3, 10, 17 and 24, alternately leaning left (start at square 2) and right (start at square 3) */
+    const BR={2:1,9:2,16:1,23:2};
+    const bridge=(e,c)=>{ const w=3,h=3; for(let r=0;;r++){ if(!free(c,r,w,h)) continue; take(c,r,w,h);
+      e.style.cssText=''; Object.assign(e.style,{position:'absolute',left:X(c)+'px',top:(r*PITCH)+'px',width:(X(c+w-1)+SW-X(c))+'px',height:HT(h)+'px'}); grid.appendChild(e); bottom=Math.max(bottom,r+h); return; } };
     ph.forEach((t,k)=>{ if(k%5===3){ const e=document.createElement('i'); e.className=EMPTY; place(e,1,1); }
+      if(BR[k]){ t.hidden=false; bridge(t,BR[k]); return; }
       let [w,h]=SZ[n%SZ.length]; n++; t.hidden=false; place(t,w,h); });
     /* fill the screen: with all categories on, the photos come round again (repeats open the same post) until the carpet is well over a screen deep */
     if(only===null&&ph.length) for(let k=0; k<ph.length*3 && bottom*PITCH<innerHeight*2.2; k++){ const t=ph[(k*7+3)%ph.length], e=t.cloneNode(true); e.classList.add('again'); e.hidden=false;

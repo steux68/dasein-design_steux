@@ -329,6 +329,11 @@
   "datei": "0890_bildrahmen.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"schliessen\">",
+  "datei": "0900_schliessen.css"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

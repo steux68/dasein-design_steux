@@ -20,7 +20,7 @@ var DE={
 "work":"Werk","wonder":"Wunder","switch between work and wonder":"zwischen Werk und Wunder umschalten","more":"mehr","fewer":"weniger","more links":"mehr Links","more bits & bats":"mehr Fundstücke",
 "PDF follows":"PDF folgt","update loads the latest version.":"update lädt die neueste Version.","desktop version":"Desktop-Version",
 "back to the top":"nach oben","show or hide the full text":"ganzen Text zeigen oder verbergen",
-"services":"Leistungen","OUR SERVICES":"UNSERE LEISTUNGEN","OFFICE":"BÜRO","bio":"bio","BIO":"BIO",
+"services":"Leistungen","OUR SERVICES":"UNSERE LEISTUNGEN","OFFICE":"BÜRO","bio":"bio","BIO":"BIO","BIO & CV":"BIO & LEBENSLAUF",
 "PARTNERSHIP":"PARTNERSCHAFT","Professional":"Beruflich","Professional:":"Beruflich:",
 "Academic":"Akademisch","Academic:":"Akademisch:","Qualifications:":"Qualifikationen:",
 "us & our services":"wir & unsere Leistungen","bits & bats":"Fundstücke","SKILLS":"KÖNNEN",

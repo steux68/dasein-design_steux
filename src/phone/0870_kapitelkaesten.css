@@ -5,3 +5,9 @@ box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);clip-path:inset(-
 /* 14.12. «Mehr …»-Zeile am Ende eines Kastens: keine gepunkteten Linien (die Kastenkante trennt schon), 4px bis zur Kante. */
 html body :is(#us,#projects,#downloads).pg button.cvb:not(.more:not(.mbar)):not(#z0):not(#z1):not(#z2){margin-top:0!important;background-image:none!important}
 html body section.pg:is(#us,#projects,#downloads):not(#z0):not(#z1){padding-bottom:4px!important}
+/* 16.12. (Steuart) «Mehr Bio»: ebenfalls ohne Punktlinien oben & unten; die Vorschau darunter wird grauer und zeigt zwei, drei Zeilen mehr. */
+html body #us.pg button.cvb.more:not(.mbar):not(#z0):not(#z1):not(#z2){background-image:none!important;margin-top:4px!important}
+html body #us #g-bio.cut[data-extra].shut{-webkit-mask-image:linear-gradient(#000 calc(100% - 64px),rgba(0,0,0,.1));mask-image:linear-gradient(#000 calc(100% - 64px),rgba(0,0,0,.1))}
+/* 16.12. kleiner roter Titel «BIO & LEBENSLAUF» über den beiden Personen: ohne Linie, 24 px davor, 12 px danach (Leiter 0/4/8/12/18/24) */
+html body #us .body>p.lab.bcl:not(#z0){background-image:none!important;margin:24px 0 0!important;padding:0 0 12px!important;font-size:12px;letter-spacing:.12em}
+html body #us .body>p.lab.bcl+.duo{margin-top:0!important}

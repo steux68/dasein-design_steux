@@ -42,3 +42,9 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - Built: PASSAGE `1405_kapitelkaesten.css`, DOCH! `2407_kapitelkaesten.css` (a shadowed strip between chapters, as they have no wrapper), dasein app `0870_kapitelkaesten.css`. The desktop website is unchanged.
 - Going back: remove the file's entry from `teile.json`, raise the version & rebuild.
 
+
+## Randlos in der dasein-design-Phone-App (16.12.2026)
+- Gleiche Regeln wie in DOCH! („Randlos, Stand 16.12.2026“), gebaut in `src/phone/0880_randlos.css` + `0670_tableiste.js`.
+- Kapitelkästen bis zum Bildschirmrand, Bänder und Text von Linie zu Linie (8 px). Linien & Ticks über allem, vier Ticks je Seite.
+- Seitenende: Unterkante des letzten Kastens am unteren Tick (`--endpb`). Titelseite unverändert.
+- Noch offen: Kopfzeile, Leistungen-Seite (Mock-up A/B), Impressum-Leiste auf der Linie prüfen.

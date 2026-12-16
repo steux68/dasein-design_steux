@@ -1,0 +1,9 @@
+/* 16.12.2026 Randlos (Regeln: RAHMEN_DESIGN_GEMEINSAM.md «Randlos, Stand 16.12.2026», Vorbild DOCH! 2420 & PASSAGE 1420).
+   Kapitel-Kästen bis zum Bildschirmrand, Text & Inhalt bis an die Linien (8 px), Linien & Ticks über allem. */
+html body .rule:not(#z0):not(#z1):not(#z2),html body .tk:not(#z0):not(#z1):not(#z2){z-index:2147483000!important}
+html body main>section.pg:not(#start):not(#z0):not(#z1):not(#z2){margin-left:-8px!important;margin-right:-8px!important}
+html body main>section.pg:not(#start)>.body:not(#z0):not(#z1):not(#z2){padding-left:8px!important;padding-right:8px!important}
+html body main>section.pg:not(#start) .body>h2.secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-left:-8px!important;margin-right:-8px!important;padding-left:8px!important;padding-right:8px!important}
+/* Seitenende: Unterkante des letzten Kastens steht am unteren Tick, danach kein Weiß (--endpb setzt 0670_tableiste.js) */
+html body.tabs main:not(#z0):not(#z1){padding-bottom:var(--endpb,84px)!important}
+html body main>section.pg:last-of-type:not(#z0):not(#z1):not(#z2){margin-bottom:0!important}

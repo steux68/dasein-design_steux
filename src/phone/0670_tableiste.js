@@ -59,7 +59,7 @@
  /* Striche wie PASSAGE 0850_ticks-js: oben unter der Titelleiste, unten direkt über der Leiste, in der Mitte genau dazwischen */
  function ticks(){const t=document.querySelector('.tk.t'),b=document.querySelector('.tk.b'),m=document.querySelector('.tk.m');if(!t||!b||!m)return;
   const set=(e,top)=>{e.style.setProperty('top',Math.round(top)+'px','important');e.style.setProperty('bottom','auto','important');e.style.setProperty('height','11px','important');};
-  const tt=head()-2,bt=nav.hidden?innerHeight-11:nav.getBoundingClientRect().top-11;let m2=document.querySelector('.tk.m2');if(!m2){m2=document.createElement('i');m2.className='tk m m2';t.parentNode.appendChild(m2);}
+  const tt=head()-2,bt=nav.hidden?innerHeight-11:(()=>{const f=nav.querySelector('button');return (f?f.getBoundingClientRect().top:nav.getBoundingClientRect().top)-11;})();let m2=document.querySelector('.tk.m2');if(!m2){m2=document.createElement('i');m2.className='tk m m2';t.parentNode.appendChild(m2);}
   set(t,tt);set(b,bt);set(m,tt+(bt-tt)/3);set(m2,tt+2*(bt-tt)/3);document.documentElement.style.setProperty('--endpb',Math.max(0,Math.round(innerHeight-bt))+'px');
   /* Seitentitel: Oberkante der Großbuchstaben auf Höhe des unteren oberen Strichs */
   document.documentElement.style.setProperty('--secT',Math.max(0,Math.round(tt+10-head()-3))+'px');}

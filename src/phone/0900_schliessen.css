@@ -3,3 +3,7 @@ html body button[aria-label*="schließen" i]:not(#z0):not(#z1):not(#z2):not(#z3)
 html body button[aria-label*="schließen" i] .xx,html body button[aria-label*="close" i] .xx{stroke-width:2.6!important;stroke:#1a1a1a!important}
 html body button[aria-label*="schließen" i] .rg,html body button[aria-label*="close" i] .rg{display:none!important}
 html body button[aria-label*="schließen" i] svg:not(#z0):not(#z1),html body button[aria-label*="close" i] svg:not(#z0):not(#z1){width:26px!important;height:26px!important}
+/* einheitliche Größe in allen Apps: 32 × 32 px (Antippfläche 44 px über ::before/::after der Apps), Trennstrich neben dem Knopf entfällt */
+html body button[aria-label*="schließen" i]:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4),html body button[aria-label*="close" i]:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+html body button[aria-label*="schließen" i]:not(#z0):not(#z1):not(#z2)::after,html body button[aria-label*="close" i]:not(#z0):not(#z1):not(#z2)::after{border-right:0!important}
+html body button[aria-label*="schließen" i] svg:not(#z0):not(#z1),html body button[aria-label*="close" i] svg:not(#z0):not(#z1){width:24px!important;height:24px!important}

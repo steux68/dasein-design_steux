@@ -138,7 +138,7 @@
     const S=stage.getBoundingClientRect(), Bt=btl.getBoundingClientRect(); let h='', g='';
     stage.querySelectorAll('.pin').forEach(p=>{
       const c=p.querySelector('b').getBoundingClientRect(), left=p.classList.contains('l');
-      const sx=(left?c.right+4:c.left-4)-S.left, sy=c.top+c.height/2-S.top;
+      const sx=(left?c.right:c.left)-S.left, sy=c.top+c.height/2-S.top;
       const tx=Bt.left+Bt.width*p.dataset.fx-S.left, ty=Bt.top+Bt.height*p.dataset.fy-S.top, d=ty>sy?1:-1, r=4.5;
       h+=`<path d="M${sx} ${sy}H${tx}V${ty-d*r}"/>`; g+=`<circle cx="${tx}" cy="${ty}" r="${r}"/>`;
     });

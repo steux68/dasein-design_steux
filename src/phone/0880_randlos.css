@@ -17,3 +17,6 @@ html body .tabA:not(#z0):not(#z1){background:#fff!important}
 
 /* Ticks vom Bildschirmrand bis über die Linie (wie DOCH!/PASSAGE) */
 html body .tk,html body .tk.tk{left:0!important;right:0!important;background:repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) left top/calc(var(--tw,7px) + 8px) 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) left bottom/calc(var(--tw,7px) + 8px) 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) right top/calc(var(--tw,7px) + 8px) 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) right bottom/calc(var(--tw,7px) + 8px) 1px no-repeat!important}
+
+/* 16.12.: Käfer, Nummern & Linien um einen Kreis-Durchmesser (23px) tiefer; die Seite behält ihre Höhe */
+html body main>section#start .stage:not(#z0):not(#z1){margin-top:23px!important;margin-bottom:-23px!important}

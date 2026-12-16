@@ -140,7 +140,8 @@
       const c=p.querySelector('b').getBoundingClientRect(), left=p.classList.contains('l');
       const sx=(left?c.right:c.left)-S.left, sy=c.top+c.height/2-S.top;
       const tx=Bt.left+Bt.width*p.dataset.fx-S.left, ty=Bt.top+Bt.height*p.dataset.fy-S.top, d=ty>sy?1:-1, r=4.5;
-      h+=`<path d="M${sx} ${sy}H${tx}V${ty-d*r}"/>`; g+=`<circle cx="${tx}" cy="${ty}" r="${r}"/>`;
+      if(p.hasAttribute('data-up')){const ux=c.left+c.width/2-S.left, uy=c.top-S.top, sg=tx>ux?1:-1; h+=`<path d="M${ux} ${uy}V${ty}H${tx-sg*r}"/>`;}   /* 16.12.: § -Linie startet oben am Kreis, geht hoch und dann zur Seite, nicht über das Käferbein */
+      else h+=`<path d="M${sx} ${sy}H${tx}V${ty-d*r}"/>`; g+=`<circle cx="${tx}" cy="${ty}" r="${r}"/>`;
     });
     leads.innerHTML=h; document.getElementById('leadots').innerHTML=g;
   }

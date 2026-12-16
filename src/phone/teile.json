@@ -324,6 +324,11 @@
   "datei": "0880_randlos.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"bildrahmen\">",
+  "datei": "0890_bildrahmen.css"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

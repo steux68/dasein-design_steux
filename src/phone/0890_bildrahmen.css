@@ -1,0 +1,4 @@
+/* 17.12.2026 Standard «Bildrahmen im Pop-up» (Steuart): nur zwei gepunktete Querlinien (oben & unten), Bild von Linie zu Linie, keine Seitenlinien
+   (sie lagen auf den gestrichelten Rahmenlinien: Doppellinien). Gilt für das Projekt-Pop-up und das Wunder-Pop-up. */
+html body .phw:not(#z0):not(#z1):not(#z2){margin-left:8px!important;margin-right:0!important;border-left-width:0!important;border-right-width:0!important;background-size:100% 1px,100% 1px,0 0,0 0!important}
+html body .wp img:not(#z0):not(#z1):not(#z2),html body .wpbody .wpi:not(#z0):not(#z1):not(#z2){border-left-width:0!important;border-right-width:0!important;background-size:100% 1px,100% 1px,0 0,0 0!important}

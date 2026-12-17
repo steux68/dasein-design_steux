@@ -334,6 +334,11 @@
   "datei": "0900_schliessen.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"kopf\">",
+  "datei": "0910_kopf.css"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

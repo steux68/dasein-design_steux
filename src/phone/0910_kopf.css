@@ -1,0 +1,8 @@
+/* 17.12. Kopfzeile wie in DOCH!: Logo & Schalter eine Spur größer, Wörter dichter am Schalter */
+html body header .row1:not(#z0):not(#z1){height:58px!important}
+html body header .logo img:not(#z0):not(#z1){width:calc(9.5vw - 2.7px)!important;height:calc(9.5vw - 2.7px)!important}
+html body header .logo span:not(#z0):not(#z1){font-size:calc(8.5vw - 2.4px)!important}
+html body .wtr .wsw:not(#z0):not(#z1){font-size:12px!important;gap:4px!important}
+html body .wsw .tg:not(#z0):not(#z1){width:38px!important;height:20px!important;border-radius:10px!important}
+html body .wsw .tg b:not(#z0):not(#z1){width:15px!important;height:15px!important}
+html body .wsw[aria-pressed=true] .tg b:not(#z0):not(#z1){transform:translateX(17px)!important}

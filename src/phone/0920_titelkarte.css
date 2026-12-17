@@ -1,0 +1,6 @@
+/* 17.12.2026 (Steuart): Titelseite wie in DOCH! & PASSAGE.
+   Oben: die Karte beginnt direkt unter der Kopfzeile, kein Abstand, das Weiß geht nahtlos weiter.
+   Unten: Ende der Karte (Schatten) → 18 px Abstand → Anfang der Karte Über uns.
+   Ursache vorher: der Rand des Käfer-Bildes (23 px oben, −23 px unten) lief durch die Karte hindurch und schob ihre Oberkante nach unten
+   bzw. ihre Unterkante in die nächste Karte. Jetzt bleibt er in der Karte; Käfer & Seitenhöhe bleiben gleich. */
+html body main>section#start:not(#z0):not(#z1){display:flow-root!important;margin-top:0!important;margin-bottom:18px!important}

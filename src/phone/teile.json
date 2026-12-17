@@ -339,6 +339,11 @@
   "datei": "0910_kopf.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"titelkarte\">",
+  "datei": "0920_titelkarte.css"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

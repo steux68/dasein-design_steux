@@ -47,4 +47,5 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - Gleiche Regeln wie in DOCH! („Randlos, Stand 16.12.2026“), gebaut in `src/phone/0880_randlos.css` + `0670_tableiste.js`.
 - Kapitelkästen bis zum Bildschirmrand, Bänder und Text von Linie zu Linie (8 px). Linien & Ticks über allem, vier Ticks je Seite.
 - Seitenende: Unterkante des letzten Kastens am unteren Tick (`--endpb`). Titelseite unverändert.
+- Titelseite (17.12.): Karte beginnt direkt unter der Kopfzeile, ohne Lücke (wie DOCH! & PASSAGE); Ende der Karte → 18 px Abstand → Anfang Über uns. Gebaut in `src/phone/0920_titelkarte.css`.
 - Noch offen: Kopfzeile, Leistungen-Seite (Mock-up A/B), Impressum-Leiste auf der Linie prüfen.

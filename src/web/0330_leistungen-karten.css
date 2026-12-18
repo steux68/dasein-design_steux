@@ -1,0 +1,7 @@
+/* 19.12.2026 (Steuart): IT, Projekte & Können als offene Karten mit den großen Zeichen (wie die App),
+   ganzer Text sichtbar, kein Aufklappen. Partnerschaft bleibt die kleine Klappkarte. */
+.kks{align-items:start}
+.kl{padding-bottom:12px}
+.kl .kli{display:block;width:64px;height:56px;object-fit:contain;margin:4px auto 8px}
+.rz .kl h4{display:block;text-align:center;letter-spacing:.12em;margin:0 0 8px}
+.kl p{margin:0;line-height:1.4}

@@ -200,6 +200,11 @@
   "datei": "0320_baender-band.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"leistungen-karten\">",
+  "datei": "0330_leistungen-karten.css"
+ },
+ {
   "art": "html",
   "text": "\n</body>\n</html>\n"
  }

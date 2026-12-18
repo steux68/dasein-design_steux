@@ -344,6 +344,16 @@
   "datei": "0920_titelkarte.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"leistungen-reiter\">",
+  "datei": "0930_leistungen-reiter.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"leistungen-reiter-js\">",
+  "datei": "0940_leistungen-reiter.js"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

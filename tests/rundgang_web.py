@@ -46,7 +46,9 @@ try:
    chk('seite-' + a)
   pg.click('.hot.tab[href="#services"]'); pg.wait_for_timeout(1000)
   must(pg.evaluate("document.querySelectorAll('.kl .kli').length") == 3, 'drei offene Leistungskarten mit Zeichen')
-  for i in range(1):
+  must(pg.evaluate("document.querySelectorAll('.kk').length") == 0, 'Partnerschaft-Karte ist im Text über uns aufgegangen')
+  chk('leistungskarten')
+  for i in range(0):
    pg.locator('.kk').nth(i).hover(); pg.wait_for_timeout(600)
    must(pg.evaluate(f"getComputedStyle(document.querySelectorAll('.kk .kv')[{i}]).opacity") == '1', 'Klappkarte %d klappt auf' % i)
    if i == 0: chk('klappkarte-partnerschaft')

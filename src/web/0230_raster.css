@@ -31,7 +31,7 @@
 
 /* ---------- über uns: Klappkarten ---------- */
 .kks{grid-column:1/span 4;display:grid;grid-template-columns:repeat(4,var(--cw));margin-top:56px}
-.kk{position:relative;margin:0 calc(10px / var(--iz,1));padding:8px 9px;background:var(--g2);cursor:default;outline:none;z-index:1}
+.kk,.kl{position:relative;margin:0 calc(10px / var(--iz,1));padding:8px 9px;background:var(--g2);cursor:default;outline:none;z-index:1}
 .kk>p{margin:0}
 .kk .kv{position:absolute;left:0;right:0;top:0;padding:8px 9px 11px;background:#fff;transform-origin:top;transform:perspective(600px) rotateX(-88deg);opacity:0;
   transition:transform .45s cubic-bezier(.2,.8,.2,1.15),opacity .2s;box-shadow:0 8px 22px rgba(0,0,0,.12);line-height:1.35;pointer-events:none}

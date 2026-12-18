@@ -45,10 +45,11 @@ try:
    must(pg.evaluate(f"document.querySelector('.hot.tab[href=\"#{a}\"]').classList.contains('cur')"), 'Menü markiert ' + a)
    chk('seite-' + a)
   pg.click('.hot.tab[href="#services"]'); pg.wait_for_timeout(1000)
-  for i in range(4):
+  must(pg.evaluate("document.querySelectorAll('.kl .kli').length") == 3, 'drei offene Leistungskarten mit Zeichen')
+  for i in range(1):
    pg.locator('.kk').nth(i).hover(); pg.wait_for_timeout(600)
    must(pg.evaluate(f"getComputedStyle(document.querySelectorAll('.kk .kv')[{i}]).opacity") == '1', 'Klappkarte %d klappt auf' % i)
-   if i == 1: chk('klappkarte-it')
+   if i == 0: chk('klappkarte-partnerschaft')
   pg.mouse.move(5, 5); pg.wait_for_timeout(500)
   for k in ('1', '2'):
    pg.click(f'.dcvn[data-k="{k}"]'); pg.wait_for_timeout(600)

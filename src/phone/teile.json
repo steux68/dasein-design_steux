@@ -354,6 +354,16 @@
   "datei": "0940_leistungen-reiter.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"titel-umriss\">",
+  "datei": "0950_titel-umriss.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"titel-umriss-js\">",
+  "datei": "0960_titel-umriss.js"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

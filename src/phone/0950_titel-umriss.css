@@ -1,0 +1,17 @@
+/* 19.12.2026 PROBE (Steuart): Kapiteltitel rechts als gepunktete Umriss-Buchstaben ohne Band; Trennung der Kapitel = eine
+   gepunktete Linie (L2) über die ganze Breite statt Schattenfuge; die vier anderen Reiter treten zurück. */
+html body main .body>h2.secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7){background:none!important;position:relative}
+html body h2.secH.um>span.bt{visibility:hidden!important}
+h2.secH>svg.umr{position:absolute;left:0;top:0;width:calc(100% - 6px);height:100%;overflow:visible;pointer-events:none}
+h2.secH>svg.umr text{font:inherit;letter-spacing:.04em;fill:none;stroke:color-mix(in srgb,var(--b) 50%,#1a1a1a);stroke-width:1.2px;stroke-linecap:round;stroke-dasharray:0 2.1}
+/* Kapitel: kein Schatten, 24 px Weiß, dann die Linie */
+html body main>section.pg:not(#z0):not(#z1):not(#z2):not(#z3){box-shadow:none!important;clip-path:none!important;margin-top:0!important;margin-bottom:0!important}
+html body main>section.pg:not(#start):not(#z0):not(#z1):not(#z2):not(#z3){padding-bottom:24px!important;background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left top/100% 1.5px no-repeat,#fff!important}
+html body main>section.pg:last-of-type:not(#z0):not(#z1):not(#z2):not(#z3){background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left top/100% 1.5px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left bottom/100% 1.5px no-repeat,#fff!important}
+/* Menü: gewählter Reiter in voller Farbe, die anderen fast weiß mit grauem Symbol */
+html body .tabA:not(#z0):not(#z1):not(#z2) button{transition:background-color .25s,translate .25s,box-shadow .25s}
+html body .tabA:not(#z0):not(#z1):not(#z2) button:not([aria-current=page]){background:color-mix(in srgb,var(--c) 22%,#fff)!important;color:#6e6e6a}
+html body .tabA:not(#z0):not(#z1):not(#z2) button:not([aria-current=page]) svg{stroke:#6e6e6a}
+@media (prefers-reduced-motion:reduce){html body .tabA:not(#z0):not(#z1):not(#z2) button{transition:none}}
+/* Schatten der Leistungen-Fläche endet seitlich & unten an der Fläche: sonst bleibt über der Linie eine blasse Kante */
+html body #services .lsr-s{clip-path:inset(-12px 0 2px 0)}

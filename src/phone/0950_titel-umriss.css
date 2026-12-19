@@ -10,10 +10,9 @@ html body main>section.pg:not(#z0):not(#z1):not(#z2):not(#z3){box-shadow:none!im
 html body main>section.pg:not(#z0):not(#z1):not(#z2):not(#z3){background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left bottom/100% 1.5px no-repeat,#fff!important}
 html body main>section.pg:not(#start):not(#z0):not(#z1):not(#z2):not(#z3){padding-bottom:12px!important}
 html body main>section.pg:last-of-type:not(#z0):not(#z1):not(#z2):not(#z3){margin-bottom:0!important}
-html body main>section.pg:not(#start)::before{content:"";position:absolute;left:0;right:0;top:-18.5px;height:12px;pointer-events:none;z-index:5;background:
- radial-gradient(circle,rgba(0,0,0,.42) 0 .85px,transparent 1.1px) -.75px 2px/3px 3px repeat-x,
- radial-gradient(circle,rgba(0,0,0,.26) 0 .6px,transparent .85px) .75px 5px/3px 3px repeat-x,
- radial-gradient(circle,rgba(0,0,0,.13) 0 .4px,transparent .65px) -.75px 8px/3px 3px repeat-x}
+html body main>section.pg:not(#start)::before{content:"";position:absolute;left:0;right:0;top:-18.5px;height:11px;pointer-events:none;z-index:5;
+ /* beginnt scharf an der Unterkante der Punktlinie und klingt in einer weichen Kurve aus (viele Stufen, kein Knick): am Ende genau 0 */
+ background:linear-gradient(rgba(0,0,0,.13),rgba(0,0,0,.095) 18%,rgba(0,0,0,.06) 36%,rgba(0,0,0,.032) 54%,rgba(0,0,0,.013) 72%,rgba(0,0,0,.004) 88%,rgba(0,0,0,0))}
 /* Menü: gewählter Reiter in voller Farbe, die anderen fast weiß mit grauem Symbol */
 html body .tabA:not(#z0):not(#z1):not(#z2) button{transition:background-color .25s,translate .25s,box-shadow .25s}
 html body .tabA:not(#z0):not(#z1):not(#z2) button:not([aria-current=page]){background:color-mix(in srgb,var(--c) 22%,#fff)!important;color:#6e6e6a}
@@ -23,6 +22,3 @@ html body .tabA:not(#z0):not(#z1):not(#z2) button:not([aria-current=page]) svg{s
 html body #services .lsr-s{clip-path:inset(-12px 0 2px 0)}
 /* gleiche Abstände in jedem Kapitel (Steuart 19.12.): 33 px von der Linie bis zum Titel, 18 px unter dem Titel (Über uns & Kontakt hatten 12) */
 html body h2.secH:is([data-t=us],[data-t=contact],[data-t=services],[data-t=projects],[data-t=downloads]):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-bottom:18px!important}
-/* 19.12. 23:2x (Steuart): Schatten unter der Punktlinie = 3 Reihen Punkte, oben dunkel & groß, nach unten heller & kleiner (Zeitungsraster, Fassung H).
-   Rückfall F (etwas helleres weiches Verlaufsband): <html class="sh-hell"> setzen, z. B. in 0960 oder per document.documentElement.classList.add('sh-hell'). */
-html.sh-hell body main>section.pg:not(#start)::before{height:10.5px;background:linear-gradient(rgba(0,0,0,.13),rgba(0,0,0,.045) 45%,rgba(0,0,0,0))}

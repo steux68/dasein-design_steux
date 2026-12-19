@@ -20,3 +20,14 @@ html body .tabA:not(#z0):not(#z1):not(#z2) button:not([aria-current=page]) svg{s
 html body #services .lsr-s{clip-path:inset(-12px 0 2px 0)}
 /* gleiche Abstände in jedem Kapitel (Steuart 19.12.): 33 px von der Linie bis zum Titel, 18 px unter dem Titel (Über uns & Kontakt hatten 12) */
 html body h2.secH:is([data-t=us],[data-t=contact],[data-t=services],[data-t=projects],[data-t=downloads]):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-bottom:18px!important}
+/* PROBE 19.12. 23 h (Steuart): Schatten unter der Punktlinie in drei Varianten, Auswahl per Klasse auf <html> (nur zum Ansehen)
+   sh-hell = etwas heller · sh-punkte = 3 Reihen gleiche Punkte (Zeitungsraster) · sh-raster = 3 Reihen, oben dunkel & groß, nach unten heller & kleiner */
+html.sh-hell body main>section.pg:not(#start)::before{background:linear-gradient(rgba(0,0,0,.13),rgba(0,0,0,.045) 45%,rgba(0,0,0,0))}
+html.sh-punkte body main>section.pg:not(#start)::before{height:12px;background:
+ radial-gradient(circle,rgba(0,0,0,.3) 0 .6px,transparent .85px) -.75px 2px/3px 3px repeat-x,
+ radial-gradient(circle,rgba(0,0,0,.3) 0 .6px,transparent .85px) .75px 5px/3px 3px repeat-x,
+ radial-gradient(circle,rgba(0,0,0,.3) 0 .6px,transparent .85px) -.75px 8px/3px 3px repeat-x}
+html.sh-raster body main>section.pg:not(#start)::before{height:12px;background:
+ radial-gradient(circle,rgba(0,0,0,.42) 0 .85px,transparent 1.1px) -.75px 2px/3px 3px repeat-x,
+ radial-gradient(circle,rgba(0,0,0,.26) 0 .6px,transparent .85px) .75px 5px/3px 3px repeat-x,
+ radial-gradient(circle,rgba(0,0,0,.13) 0 .4px,transparent .65px) -.75px 8px/3px 3px repeat-x}

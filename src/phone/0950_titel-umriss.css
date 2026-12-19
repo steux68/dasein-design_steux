@@ -15,7 +15,7 @@ html body main>section.pg:not(#start)::before{content:"";position:absolute;left:
  background:linear-gradient(rgba(0,0,0,.13),rgba(0,0,0,.095) 18%,rgba(0,0,0,.06) 36%,rgba(0,0,0,.032) 54%,rgba(0,0,0,.013) 72%,rgba(0,0,0,.004) 88%,rgba(0,0,0,0))}
 /* Menü: gewählter Reiter in voller Farbe, die anderen fast weiß mit grauem Symbol */
 html body .tabA:not(#z0):not(#z1):not(#z2) button{transition:background-color .25s,translate .25s,box-shadow .25s}
-html body .tabA:not(#z0):not(#z1):not(#z2) button:not([aria-current=page]){background:color-mix(in srgb,var(--c) 22%,#fff)!important;color:#6e6e6a}
+html body .tabA:not(#z0):not(#z1):not(#z2) button:not([aria-current=page]){background:color-mix(in srgb,var(--c) 38%,#fff)!important;color:#6e6e6a}
 html body .tabA:not(#z0):not(#z1):not(#z2) button:not([aria-current=page]) svg{stroke:#6e6e6a}
 @media (prefers-reduced-motion:reduce){html body .tabA:not(#z0):not(#z1):not(#z2) button{transition:none}}
 /* Schatten der Leistungen-Fläche endet seitlich & unten an der Fläche: sonst bleibt über der Linie eine blasse Kante */

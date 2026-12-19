@@ -5,17 +5,12 @@ html body h2.secH.um>span.bt{visibility:hidden!important}
 h2.secH>svg.umr{position:absolute;left:8px;top:0;width:calc(100% - 8px);height:100%;overflow:visible;pointer-events:none}
 h2.secH>svg.umr text{font:inherit;letter-spacing:.04em;fill:none;stroke:#6e6e6a;stroke-width:1.2px;stroke-linecap:round;stroke-dasharray:0 2.1}
 /* Kapitel (Fassung E, 19.12. 22:2x): EINE gepunktete Linie am Ende jedes Kapitels, darunter der weiche Schatten, kein zweiter Strich.
-   Der Schatten ist ein eigener Streifen (::after) ÜBER dem nächsten Kapitel, damit der Titel (Fassung mit ?anim) darunter hervorgleiten kann. */
+   Der Schatten ist ein eigener Streifen (::before am Anfang des nächsten Kapitels; die Titelseite hat overflow:clip, daher nicht ::after unten). */
 html body main>section.pg:not(#z0):not(#z1):not(#z2):not(#z3){box-shadow:none!important;clip-path:none!important;margin-top:0!important;margin-bottom:18px!important;position:relative}
 html body main>section.pg:not(#z0):not(#z1):not(#z2):not(#z3){background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left bottom/100% 1.5px no-repeat,#fff!important}
 html body main>section.pg:not(#start):not(#z0):not(#z1):not(#z2):not(#z3){padding-bottom:12px!important}
 html body main>section.pg:last-of-type:not(#z0):not(#z1):not(#z2):not(#z3){margin-bottom:0!important}
-html body main>section.pg:not(:last-of-type)::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.07) 45%,rgba(0,0,0,0));pointer-events:none;z-index:5}
-/* Fassung mit Bewegung (html.anim): Titel gleitet beim Eintreten unter dem Schatten des Kapitels darüber hervor (--up, --dy setzt 0960_titel-umriss.js) */
-html.anim h2.secH>svg.umr{clip-path:inset(calc(0px - var(--up,40px)) -6px -8px -6px)}
-html.anim h2.secH>svg.umr text{transform:translateY(var(--dy,-90px))}
-html.anim h2.secH.in>svg.umr text{transform:none;transition:transform 1.2s cubic-bezier(.22,.7,.2,1)}
-@media (prefers-reduced-motion:reduce){html.anim h2.secH>svg.umr text{transform:none!important;transition:none!important}}
+html body main>section.pg:not(#start)::before{content:"";position:absolute;left:0;right:0;top:-18px;height:10px;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.07) 45%,rgba(0,0,0,0));pointer-events:none;z-index:5}
 /* Menü: gewählter Reiter in voller Farbe, die anderen fast weiß mit grauem Symbol */
 html body .tabA:not(#z0):not(#z1):not(#z2) button{transition:background-color .25s,translate .25s,box-shadow .25s}
 html body .tabA:not(#z0):not(#z1):not(#z2) button:not([aria-current=page]){background:color-mix(in srgb,var(--c) 22%,#fff)!important;color:#6e6e6a}
@@ -23,3 +18,5 @@ html body .tabA:not(#z0):not(#z1):not(#z2) button:not([aria-current=page]) svg{s
 @media (prefers-reduced-motion:reduce){html body .tabA:not(#z0):not(#z1):not(#z2) button{transition:none}}
 /* Schatten der Leistungen-Fläche endet seitlich & unten an der Fläche: sonst bleibt über der Linie eine blasse Kante */
 html body #services .lsr-s{clip-path:inset(-12px 0 2px 0)}
+/* gleiche Abstände in jedem Kapitel (Steuart 19.12.): 33 px von der Linie bis zum Titel, 18 px unter dem Titel (Über uns & Kontakt hatten 12) */
+html body h2.secH:is([data-t=us],[data-t=contact],[data-t=services],[data-t=projects],[data-t=downloads]):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-bottom:18px!important}

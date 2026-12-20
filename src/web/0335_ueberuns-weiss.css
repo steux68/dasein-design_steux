@@ -24,3 +24,7 @@ html body .rz-us .cvx{grid-row:3}
    Lebenslauf Cuong steht unter dem Text: versetzt wie eine Collage. */
 html body .rz-us .cvx.cv1{grid-row:3}
 html body .rz-us .cvx.cv2{grid-row:2/span 2;margin-top:0}
+/* PROBE 4: beide Lebensläufe auf gleicher Höhe unten; die drei Leistungen nebeneinander rechts vom Text (Spalte 3–5). */
+html body .rz-us .kks{grid-column:3/span 3;grid-row:2;display:grid;grid-template-columns:repeat(3,var(--cw));gap:0;align-items:start}
+html body .rz-us .cvx.cv1,html body .rz-us .cvx.cv2{grid-row:3;margin-top:24px}
+html body .rz-us .kk .kli{height:88px;padding:16px 0}

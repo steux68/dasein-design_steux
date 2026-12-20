@@ -1,0 +1,17 @@
+/* 20.12.2026 Eine linke Kante (16 px) & Rand an der unteren Leiste – wie DOCH! & PASSAGE (RAHMEN_DESIGN_GEMEINSAM.md «Eine linke Kante», «Untere Leiste»).
+   Flächen & Fotos laufen weiter bis zur Linie (8 px), Titel & Text beginnen bei 16 px. */
+html body main>section.pg:not(#start)>.body:not(#z0):not(#z1):not(#z2):not(#z3){padding-left:16px!important;padding-right:16px!important}
+html body main>section.pg:not(#start) .body>h2.secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-left:-16px!important;margin-right:-16px!important;padding-left:16px!important;padding-right:16px!important}
+html body h2.secH>svg.umr:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){left:16px!important;width:calc(100% - 32px)!important}
+html body .body .links:not(#z0):not(#z1):not(#z2){margin-left:-8px!important;margin-right:-8px!important}
+html body .body .links .lk:not(#z0):not(#z1):not(#z2){padding-left:8px!important;padding-right:8px!important}
+html body .links .lk:not(#z0):not(#z1):not(#z2) .lg{margin:0}
+html body .lsr-f [role=tabpanel]:not(#z0):not(#z1):not(#z2){padding-left:0!important;padding-right:0!important}
+html body .bgrid .cap:not(#z0):not(#z1):not(#z2){padding-left:8px!important}
+
+html body .body .bgrid:not(#z0):not(#z1):not(#z2){margin-left:-8px!important;margin-right:-8px!important}
+/* untere Leiste: feiner Rand um jedes Feld, aktives Feld etwas kräftiger */
+html body .tabA button:not(#z0):not(#z1):not(#z2){box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)!important}
+html body .tabA button[aria-current=page]:not(#z0):not(#z1):not(#z2){box-shadow:inset 0 0 0 1px #d6d6d2,0 3px 8px rgba(0,0,0,.30)!important}
+/* Kontakt: Karten-Kasten bleibt an seinem Platz (Kasten bis nahe an die Linie, Text darin ab 16 px) */
+html body .mapw:not(#z0):not(#z1):not(#z2){margin-left:-8px!important;margin-right:-8px!important}

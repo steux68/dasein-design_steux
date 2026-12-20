@@ -364,6 +364,11 @@
   "datei": "0960_titel-umriss.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"einheit-kante\">",
+  "datei": "0970_einheit-kante.css"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

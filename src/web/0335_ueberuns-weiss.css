@@ -13,3 +13,10 @@ html body .rz-us .cvx{grid-row:2;margin-top:24px}
 .rz-us .kk .kv h4{text-align:left;margin-bottom:6px}
 .rz-us .kk .kv p{line-height:1.35}
 html body .rz-us .kks>.kk{align-self:stretch;width:auto;box-sizing:border-box}
+/* PROBE 2: „über uns“ & Bio = EIN Text. Titel über alle 5 Spalten, Text links (1–2) & rechts (4–5),
+   Leistungen in der Mitte (Spalte 3) ab dem Text bis zu den Lebensläufen. */
+html body .rz-us .ush{grid-column:1/span 5;grid-row:1;padding:0 12px}
+html body .rz-us .ut1{grid-column:1/span 2;grid-row:2}
+html body .rz-us .ut2{grid-column:4/span 2;grid-row:2}
+html body .rz-us .kks{grid-row:2/span 2;margin-top:0}
+html body .rz-us .cvx{grid-row:3}

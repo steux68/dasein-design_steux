@@ -973,7 +973,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 if(m&&m.tagName!=="MAIN"&&!m.getAttribute("role"))m.setAttribute("role","main");
 if(!document.querySelector("h1")){var h=document.createElement("h1");h.textContent="dasein-design \u00b7 architecture + design \u00b7 Wien";h.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0";var t=m||document.body;t.insertBefore(h,t.firstChild);}
 document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||"").trim()&&!b.getAttribute("aria-label"))b.setAttribute("aria-label","show or hide the full text");});})();</script>
-<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261220224857"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
+<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261220225307"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
 .enT{position:fixed;z-index:9999;background:#333;color:#fff;font:600 13px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}.enT.on{opacity:1;transform:none}#ddlang button[data-l="en"]{color:#757571}
 </style><style id="rand-css">/* Wortmarke senkrecht etwas weiter weg vom Logo (Steuart 29.11.) */
 [class*="rotate-90"] > div > p.text-\[50px\]{padding-right:12px}
@@ -1236,6 +1236,17 @@ html body .rz-us .kl{background:#fff;padding:0 0 12px}
 html body .rz-us .kl .kli{width:100%;height:88px;padding:18px 0;box-sizing:border-box;background:#f4f4f2;margin:0 0 8px}
 html body .rz-us .kl h4{margin:0 0 4px}
 html body .rz-us .kl p{padding:4px 8px 0;line-height:1.35}
-</style>
+</style><style id="titel-umriss">/* 20.12.2026 (Steuart): Seitentitel ohne Farbband, nur graue gepunktete Umriss-Buchstaben wie in der dasein-App.
+   Die echte Schrift bleibt (durchsichtig) für Suche & Bildschirmleser; darüber liegt ein SVG-Text (gepunktete Kontur geht nur als SVG-Strich). */
+html body .rz h3:not(#z0):not(#z1):not(#z2):not(#z3){background:none!important;color:transparent!important;position:relative;font-size:34px!important;line-height:1!important;letter-spacing:.04em!important}
+.rz h3>svg.umr{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.rz h3>svg.umr text{font:inherit;letter-spacing:.04em;fill:none;stroke:#6e6e6a;stroke-width:1.2px;stroke-linecap:round;stroke-dasharray:0 2.1}
+</style><script>/* 20.12.2026: Umriss-Titel für die Website (wie src/phone/0960_titel-umriss.js). */
+(function(){const N='http://www.w3.org/2000/svg';
+ document.querySelectorAll('.rz h3').forEach(h=>{if(h.querySelector(':scope>svg.umr'))return;
+  const s=document.createElementNS(N,'svg'),t=document.createElementNS(N,'text');s.setAttribute('class','umr');s.setAttribute('aria-hidden','true');
+  t.setAttribute('x','.6');t.setAttribute('y','.86em');t.textContent=h.textContent.trim().toUpperCase();s.appendChild(t);h.appendChild(s);});
+})();
+</script>
 </body>
 </html>

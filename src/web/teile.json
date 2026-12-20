@@ -210,6 +210,16 @@
   "datei": "0335_ueberuns-weiss.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"titel-umriss\">",
+  "datei": "0340_titel-umriss.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script>",
+  "datei": "0350_titel-umriss.js"
+ },
+ {
   "art": "html",
   "text": "\n</body>\n</html>\n"
  }

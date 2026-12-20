@@ -2,9 +2,11 @@
    IT · Projekte · Können (Spalte 1–3) mit den großen Zeichen & ganzem Text. Bio bleibt rechts (Spalte 4–5),
    dann kleine Lücke & die beiden Lebensläufe. */
 .rz .c45{grid-row:1/span 2}
-.kks{grid-column:1/span 3;grid-row:2;grid-template-columns:repeat(3,var(--cw));margin-top:18px;align-items:start}
-.rz .cvx{margin-top:24px}
+.kks{grid-column:1/span 3;grid-row:2;grid-template-columns:repeat(3,var(--cw));margin-top:12px;align-items:start}
+.rz .cvx{margin-top:18px}
 .kl{padding-bottom:12px}
-.kl .kli{display:block;width:64px;height:56px;object-fit:contain;margin:4px auto 8px}
+.kl .kli{display:block;width:64px;height:56px;object-fit:contain;margin:0 auto 4px}
 .rz .kl h4{display:block;text-align:center;letter-spacing:.12em;margin:0 0 8px}
-.kl p{margin:0;line-height:1.4}
+.kl p{margin:0;line-height:1.35}
+
+/* 20.12.2026: neue, längere Texte – Abstände etwas kleiner, damit „über uns“ samt Lebensläufen wieder auf 1280 × 800 passt. */

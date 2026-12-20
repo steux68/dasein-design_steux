@@ -1,34 +1,13 @@
-/* PROBE 20.12.2026 (Steuart): über uns neu geordnet. Oben „über uns“ (1–3) & Bio (4–5);
-   darunter Lebenslauf Cuong (1–2), die drei Leistungen untereinander in der Mitte (Spalte 3), Lebenslauf Steuart (4–5).
-   Leistungen = kleine Kacheln (Zeichen, Titel, Kurzzeile); Maus darüber / Tipp klappt den ganzen Text weiß auf. Seite weiß. */
+/* 20.12.2026 (Steuart): „über uns“ neu. Seite weiß statt grau. Titel ÜBER UNS über alle 5 Spalten;
+   darunter EIN kurzer Text (Spalte 1–2) & die drei Leistungen IT · Projekte · Können nebeneinander (Spalte 3–5),
+   offen mit ganzem Text: graues Feld mit Zeichen, roter Titel, Text darunter. Ganz unten beide Lebensläufe auf gleicher Höhe
+   (Cuong 1–2, Steuart 4–5). Die Bio ist im kurzen Text aufgegangen. */
 html body .rz-us::before{background:#fff}
-.rz .c45{grid-row:1}
-html body .rz-us .kks{grid-column:3;grid-row:2;display:flex;flex-direction:column;gap:12px;margin-top:24px}
-html body .rz-us .cvx{grid-row:2;margin-top:24px}
-.rz-us .kk{margin:0 10px;padding:0 0 10px;background:#fff;text-align:center;cursor:pointer}
-.rz-us .kk .kli{display:block;width:100%;height:72px;padding:12px 0;box-sizing:border-box;background:#f4f4f2;object-fit:contain;margin:0 0 8px}
-.rz-us .kk h4{display:block;letter-spacing:.12em;margin:0 0 2px}
-.rz-us .kk .kz{margin:0 8px;color:#666;line-height:1.3}
-.rz-us .kk .kv{text-align:left;padding:10px 10px 12px;z-index:2}
-.rz-us .kk .kv h4{text-align:left;margin-bottom:6px}
-.rz-us .kk .kv p{line-height:1.35}
-html body .rz-us .kks>.kk{align-self:stretch;width:auto;box-sizing:border-box}
-/* PROBE 2: „über uns“ & Bio = EIN Text. Titel über alle 5 Spalten, Text links (1–2) & rechts (4–5),
-   Leistungen in der Mitte (Spalte 3) ab dem Text bis zu den Lebensläufen. */
 html body .rz-us .ush{grid-column:1/span 5;grid-row:1;padding:0 12px}
 html body .rz-us .ut1{grid-column:1/span 2;grid-row:2}
-html body .rz-us .ut2{grid-column:4/span 2;grid-row:2}
-html body .rz-us .kks{grid-row:2/span 2;margin-top:0}
-html body .rz-us .cvx{grid-row:3}
-/* PROBE 3: nur EIN kurzer Text (Spalte 1–2). Lebenslauf Steuart rückt rechts nach oben (neben den Text),
-   Lebenslauf Cuong steht unter dem Text: versetzt wie eine Collage. */
-html body .rz-us .cvx.cv1{grid-row:3}
-html body .rz-us .cvx.cv2{grid-row:2/span 2;margin-top:0}
-/* PROBE 4: beide Lebensläufe auf gleicher Höhe unten; die drei Leistungen nebeneinander rechts vom Text (Spalte 3–5). */
-html body .rz-us .kks{grid-column:3/span 3;grid-row:2;display:grid;grid-template-columns:repeat(3,var(--cw));gap:0;align-items:start}
+html body .rz-us .kks{grid-column:3/span 3;grid-row:2;display:grid;grid-template-columns:repeat(3,var(--cw));gap:0;margin-top:0;align-items:start}
 html body .rz-us .cvx.cv1,html body .rz-us .cvx.cv2{grid-row:3;margin-top:24px}
-html body .rz-us .kk .kli{height:88px;padding:16px 0}
-/* PROBE 5: Leistungen zeigen den ganzen Text (nicht klappen); Lebensläufe rutschen darunter. */
-html body .rz-us .kk{cursor:default}
-html body .rz-us .kk .kz,html body .rz-us .kk .kv h4{display:none}
-html body .rz-us .kk .kv{position:static;transform:none;opacity:1;box-shadow:none;pointer-events:auto;padding:6px 8px 0;background:none;transition:none}
+html body .rz-us .kl{background:#fff;padding:0 0 12px}
+html body .rz-us .kl .kli{width:100%;height:88px;padding:18px 0;box-sizing:border-box;background:#f4f4f2;margin:0 0 8px}
+html body .rz-us .kl h4{margin:0 0 4px}
+html body .rz-us .kl p{padding:4px 8px 0;line-height:1.35}

@@ -95,7 +95,7 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - Kleine Anmerkungen (Varianten, Ausnahmen, Österreich / Deutschland) stehen **in eckigen Klammern**, 12 px, grau #6e6e6a, **direkt hinter dem Wort, zu dem sie gehören** (8 px Abstand, gleiche Zeile). Nie als eigener Absatz darunter: das wirkt wie etwas Getrenntes. Nur das Nötigste, nicht kleiner als 12 px, nie rot, nie fett.
 - Beispiel: bin + gestanden [in Deutschland: habe]. Baustein DOCH!: Klasse `.notiz` (`2500_einheit-leiste-pfeil.css`).
 
-## Stand dasein-Phone-App gegenüber diesen Regeln · gemessen 20.12.2026
-- **Schon gleich:** Pfeile (nur kleines ↗ im Text, Chevrons bei „Mehr …“), untere Leiste (Zeichen 24 px, aktiver Reiter angehoben mit Schatten, andere blasser), Notizen in eckigen Klammern („[Impressum]“).
-- **Weicht ab, offen:** (1) Linke Kante uneinheitlich (Titel ca. 8 px, Text 18 px, Kacheln 15 px, Reiter „IT / Projekte / Können“ ab 0 px) – Ziel 16 px. (2) Untere Leiste ohne den feinen Rand der Felder (PASSAGE & DOCH! haben ihn) – Entscheidung offen.
+## Stand dasein-Phone-App gegenüber diesen Regeln · 20.12.2026
+- **Gleich in allen drei Apps:** Pfeile (nur kleines ↗ im Text, Chevrons bei „Mehr …“), untere Leiste (Zeichen 24 px, aktiver Reiter angehoben mit Schatten, feiner Rand um jedes Feld wie in PASSAGE & DOCH!), eine linke Kante bei 16 px (Titel, Text, Überschriften, Link-Karten; Flächen & Fotos laufen weiter bis zur Linie), Notizen in eckigen Klammern.
+- **Rand an der unteren Leiste:** bleibt in allen drei Apps (Entscheidung 20.12.2026).
 - **Gibt es dort nicht:** Banner, zwei halbe Knöpfe, Sehen.

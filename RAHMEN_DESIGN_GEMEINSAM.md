@@ -2,10 +2,18 @@
 
 Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Aussehen.
 
+## BANNER FEST · Stand 20.12.2026 (Steuart) – NICHT ÄNDERN, gilt vor allem anderen
+- „Was PASSAGE bietet“ (PASSAGE) & „Mein Ziel“ (DOCH!) sind **immer genau gleich groß**: Punktlinie bis Punktlinie **97,5 px** (1,5 Linie + 18 Weiß + 60 Inhalt + 18 Weiß). Symbol 44 × 46 px bei 16 px, Text bei 72 px, Titel 22 px, Pfeilspitze im weißen 26-px-Kreis.
+- **Allgemeine Abstandsregeln (37 px usw.) gelten für das Banner nicht.** Wer Abstände, Kapitel oder Ränder umbaut, lässt das Banner in Ruhe.
+- **Eine einzige Datei** gestaltet es: PASSAGE `1480_banner-fest.css`, DOCH! `2510_banner-fest.css`. Keine Banner-Regel in anderen Dateien.
+- `tests/banner_check.py` (gleich in beiden Apps, läuft mit `rundgang.py` bei jedem Push) misst nach & schlägt bei jeder Abweichung an.
+- Ändern nur, wenn Steuart es ausdrücklich sagt: dann Datei, Test & diese Regel in **beiden** Apps.
+- **dasein-App:** hat kein solches Banner; die Regel steht hier nur, damit alle drei Dateien gleich sind.
+
 ## Kapitel-Look · Stand 19.12.2026 (Steuart) – GILT, ersetzt Kapitelband, Kapitelkästen & Randlos-Endkanten der drei Phone-Apps
 - **Titel:** graue **gepunktete Umriss-Buchstaben** (SVG-Strich #6e6e6a, 1,2 px, Punktmuster 0 / 2,1, runde Enden), **links** bündig an der linken Linie, **kein Farbband**, keine Umlautpunkte in Bandfarbe. Schrift wie bisher (35 px, Großbuchstaben). Lesetext bleibt echter Text (Screenreader), die Umrisse sind `aria-hidden`.
 - **Trennung:** **eine** gepunktete Linie (L2, 1,5 px #b8b8b8) am Ende jedes Kapitels – auch die Titelseite –, direkt darunter ein **weicher Schatten** (Fassung F: 11 px hoch, von rgba(0,0,0,.13) sanft bis 0, genau unter der Linie, über die ganze Breite gleich). Keine zweite Linie, keine Kantenstreifen, keine Kastenschatten, keine Punktreihen. Seitenende: nur die Linie.
-- **Abstände (überall gleich, gemessen 20.12.2026):** sichtbarer Inhalt → Linie **37 px** und Linie → Titelschrift **37 px** (Box 33 px, Schrift sitzt ca. 4 px tiefer); Titel → Text 18 px. Karten („Mein Ziel“, „Was PASSAGE bietet“) sind ein eigenes Kapitel: 37 px Weiß oben & unten, Linie + Schatten oben & unten. Gilt auch für Titelseite (außer dasein-App: dort ca. 73 px, Pins fest) und Seitenende. Beim Ändern von Inhalt nachmessen (Skript-Idee: Textzeilen-/Box-Unterkanten bis Linie), die Werte stehen als `padding-bottom` je Kapitel am Ende der Umriss-Teile.
+- **Abstände (überall gleich, gemessen 20.12.2026):** sichtbarer Inhalt → Linie **37 px** und Linie → Titelschrift **37 px** (Box 33 px, Schrift sitzt ca. 4 px tiefer); Titel → Text 18 px. Das Banner („Mein Ziel“, „Was PASSAGE bietet“) ist ausgenommen: siehe „BANNER FEST“. Gilt auch für Titelseite (außer dasein-App: dort ca. 73 px, Pins fest) und Seitenende. Beim Ändern von Inhalt nachmessen (Skript-Idee: Textzeilen-/Box-Unterkanten bis Linie), die Werte stehen als `padding-bottom` je Kapitel am Ende der Umriss-Teile.
 - **Unten, Reiter:** die vier inaktiven Reiter **blasser** (Kapitelfarbe 38 % auf Weiß, Symbol & Text #6e6e6a); aktiver Reiter wie bisher (Farbe + Schatten, 2 px angehoben).
 - **Gebaut:** dasein-App `0950_titel-umriss.css` + `0960_titel-umriss.js`; DOCH! `2490_kapitel-umriss.css` + `2491_kapitel-umriss.js`; PASSAGE `1460_kapitel-umriss.css` + `1461_kapitel-umriss.js`. Wer den Look ändern will, ändert **diese Dateien**, nicht die alten Band-Regeln (die sind nur überdeckt).
 - **Fallen:** alte Regeln haben `:not(#zN)` mit `!important` – neue brauchen gleich viele oder mehr `:not(#zN)` (+ `html body`). Titelseite `overflow:clip` schneidet ein `::after` unten ab: Schatten daher als `::before` am Anfang des nächsten Kapitels. Prüfen: 360 px, Linie & Schatten lückenlos, `standard_check.py` (Sonderwerte 33 / 15 px sind gewollt → `--basis`).
@@ -23,6 +31,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - Ein Wort überall: **„Mehr …“** (Mehr Lebenslauf, Mehr Bio, Mehr Redewendungen, Mehr Projekte), offen **„Weniger …“**. Nicht „ganz“, „ganzer“ oder „alle“.
 - **Punktlinie darüber & darunter**, außer die Zeile schließt einen Kapitelkasten ab: dann **keine Linien** (die Kastenkante trennt schon) & wenig Abstand zur Kante (4 px dasein App, 8 px DOCH!).
 - **Kompakt:** Zeile 44 px hoch, darunter kein zusätzlicher Abstand.
+- **Aussehen (Vorlage: „Mehr Redewendungen“ in DOCH!, seit 15.12.2026 auch „Mehr Zitate“ in PASSAGE):** 30-px-Kreis in Neon #cdff3e mit rotem Rand #e30613 (1,5) & rotem Pfeil (1,9, runde Enden), zwei Neon-Ringe pulsieren nach außen (1,8 s, versetzt 0,9 s; bei „weniger Bewegung“ aus). Offen: Kreis um 180° gedreht, keine Ringe. Text „MEHR …“ 12 px fett, Großbuchstaben, Sperrung .12em, #222; daneben „noch N“ 12 px grau #6e6e6a. Zeile 48 px, Abstand Kreis–Text 12 px. Bausteine: DOCH! `.mrow.rwmehr`, PASSAGE `1412_zitate-kurz.css` (auch die ältere `.zmore`). Derselbe Kreis auch bei aufklappbaren Karten (PASSAGE `rassen.html`): kein „+“ mehr.
 
 ## Schrift
 35 / 22 / 16 / 14 / 12 / 11 px, Carlito (Ersatz Lato). Kopfzeile in Pop-ups: 14 px fett, Großbuchstaben, Sperrung .12em.
@@ -59,3 +68,34 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - Seitenende: Unterkante des letzten Kastens am unteren Tick (`--endpb`). Titelseite unverändert.
 - Titelseite (17.12.): Karte beginnt direkt unter der Kopfzeile, ohne Lücke (wie DOCH! & PASSAGE); Ende der Karte → 18 px Abstand → Anfang Über uns. Gebaut in `src/phone/0920_titelkarte.css`.
 - Noch offen: Kopfzeile, Leistungen-Seite (Mock-up A/B), Impressum-Leiste auf der Linie prüfen.
+
+## Untere Leiste & Weiterlernen gleich · Stand 20.12.2026
+- **Leiste:** Alle fünf Felder haben denselben feinen Rand (1 px, rgba(0,0,0,.08)), das weiße Feld #d6d6d2. Alle Zeichen sind Linien, keines ist gefüllt (auch Zitate).
+- **„Weiterlernen“ (PASSAGE), „Weiter geht’s“ & „Nochmal“ (DOCH!):** rechts derselbe lange Pfeil, 24 px; gespiegelter Zurück-Pfeil (`--pfeilvor`). Ganze Breite = eine Zeile, halbe Breite = zwei Zeilen.
+- Bausteine: PASSAGE `1470_einheit-leiste-pfeil.css`, DOCH! `2500_einheit-leiste-pfeil.css`.
+
+## Pfeile: ein Zeichen = eine Aktion · Stand 20.12.2026 (gilt vor älteren Angaben oben)
+- **Langer Pfeil →** (24 px, `--pfeilvor`): Übung starten (Weiterlernen, Weiter geht’s, Nochmal, Öffnen). Gespiegelt **←**: zurück.
+- **Pfeilspitze im weißen 26-px-Kreis:** nächste Seite, blättern, Karte öffnen („Mein Ziel“, „Was PASSAGE bietet“). Kein Neon, kein Blinken.
+- **Winkel nach unten / oben:** auf- & zuklappen auf derselben Seite, nie nach rechts. „Mehr …“ im Neonkreis, Kapitelzeilen in DOCH! ohne Kreis (24 px, 1,8). Nie „+“ oder „–“.
+- **↗** nur klein im Text hinter Links ins Internet, nie als Knopf. **PDF** behält sein eigenes Symbol.
+- „Was DOCH bietet“ gibt es seit 18.12. nicht mehr; dort steht „Mein Ziel“.
+
+## Eine linke Kante & zwei halbe Knöpfe · Stand 20.12.2026 (gilt vor älteren Angaben oben)
+- **Linke Kante 16 px:** Punkttitel, Zeichen, Kreise & Texte beginnen überall bei 16 px (8 px neben der Rahmenlinie), rechts genauso. Graue & grüne Flächen, Bilder & Zeitleisten gehen bis zur Linie (8 px).
+- **Punkttitel:** Größe so, dass der längste Titel zwischen 16 px links & rechts passt (Rechnung `(W-32)*1.01`).
+- **Unter dem ersten Titel zwei halbe Knöpfe**, 56 px hoch, Fuge 2 px: DOCH! „Weiter geht’s“ & „Nochmal“, PASSAGE „Weiterlernen“ & „Spielen“ (vor der ersten Aufgabe „Anfangen“ mit R1). Kein Erklärsatz darüber oder darunter.
+- **Markierung unten:** Beim Öffnen ist nichts markiert. Sobald der Banner oben ankommt, ist das erste Kapitel markiert, in beiden Apps.
+
+## Sehen (DOCH!) · Stand 20.12.2026
+- Die Tabelle „Alle Zeiten“ steht **still**: keine Bewegung, kein Pulsieren. Die Ringe von „Mein Ziel“ heißen nur noch `circle.zr`, weil die Zeilen der Tabelle auch `.zr` heißen.
+- Verb-Vorrat: `VZ` in `0650_app2-tname.js`, die 30 häufigsten Verben ohne Modalverben, dazu lernen & spielen; nach Gruppen (`gr`) sortiert. Neue Verben dort eintragen.
+
+## Notizen · Stand 20.12.2026 (Steuart)
+- Kleine Anmerkungen (Varianten, Ausnahmen, Österreich / Deutschland) stehen **in eckigen Klammern**, 12 px, grau #6e6e6a, **direkt hinter dem Wort, zu dem sie gehören** (8 px Abstand, gleiche Zeile). Nie als eigener Absatz darunter: das wirkt wie etwas Getrenntes. Nur das Nötigste, nicht kleiner als 12 px, nie rot, nie fett.
+- Beispiel: bin + gestanden [in Deutschland: habe]. Baustein DOCH!: Klasse `.notiz` (`2500_einheit-leiste-pfeil.css`).
+
+## Stand dasein-Phone-App gegenüber diesen Regeln · gemessen 20.12.2026
+- **Schon gleich:** Pfeile (nur kleines ↗ im Text, Chevrons bei „Mehr …“), untere Leiste (Zeichen 24 px, aktiver Reiter angehoben mit Schatten, andere blasser), Notizen in eckigen Klammern („[Impressum]“).
+- **Weicht ab, offen:** (1) Linke Kante uneinheitlich (Titel ca. 8 px, Text 18 px, Kacheln 15 px, Reiter „IT / Projekte / Können“ ab 0 px) – Ziel 16 px. (2) Untere Leiste ohne den feinen Rand der Felder (PASSAGE & DOCH! haben ihn) – Entscheidung offen.
+- **Gibt es dort nicht:** Banner, zwei halbe Knöpfe, Sehen.

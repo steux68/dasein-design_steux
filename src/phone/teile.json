@@ -374,6 +374,11 @@
   "datei": "0980_frisch.css"
  },
  {
+  "art": "script",
+  "tag": "<script id=\"titel-stups-js\">",
+  "datei": "0990_titel-stups.js"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

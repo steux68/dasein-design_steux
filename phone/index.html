@@ -608,7 +608,7 @@ html body .hb.on[data-i] b{padding-left:8px}
 <style id="legal-uni">.legal h4{margin:16px 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e30613;line-height:1.3}.legal p:not(.lab),.legal .lp{font-size:14px;line-height:1.4;color:#555}.legal .lab{color:#e30613;font-size:12px}.legal b{color:#222}.legal a{color:#1a5fd0}.legal .todo{color:#e30613}</style>
 <style id="menue-linien-css">.pbar.hb[data-pc]{background-image:none!important}.pbar.hb[data-pc]::before,.pbar.hb[data-pc]::after{display:none!important}</style>
 <style id="header-einheit-css">header{padding-top:8px!important;padding-bottom:0!important}.row1{height:54px!important}.logo{height:38px!important;gap:calc(2.41vw - .7px)!important}.logo img{width:calc(9.07vw - 2.6px)!important;height:calc(9.07vw - 2.6px)!important}.logo span{font-size:calc(8.16vw - 2.35px)!important}</style>
-<script src="common.js?v=20261222204536"></script>
+<script src="common.js?v=20261223000106"></script>
 <style id="audit-rest">#wpop{z-index:50}:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}</style>
 <style>/* photos are harder to copy (24 Oct): no dragging, no selecting, no long-press "save image" on phones */
 img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -967,6 +967,10 @@ html body .wtr .wsw:not(#z0):not(#z1){font-size:12px!important;gap:4px!important
 html body .wsw .tg:not(#z0):not(#z1){width:38px!important;height:20px!important;border-radius:10px!important}
 html body .wsw .tg b:not(#z0):not(#z1){width:15px!important;height:15px!important}
 html body .wsw[aria-pressed=true] .tg b:not(#z0):not(#z1){transform:translateX(17px)!important}
+/* 22.12.2026, Nacht (Steuart): Schalter in allen drei Apps gleich, Vorlage DOCH!: dünner weißer Schalter, gelber Knopf, in beiden Stellungen; kein Rot, kein gelber Grund */
+html body .wsw .tg:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:#fff!important;border:1px solid #3a3c37!important}
+html body .wsw .tg b:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:#cdff3e!important;box-shadow:0 0 0 1px #3a3c37!important}
+html body .wsw[aria-pressed=true] .wo:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){color:#222!important}
 </style>
 <style id="titelkarte">/* 17.12.2026 (Steuart): Titelseite wie in DOCH! & PASSAGE.
    Oben: die Karte beginnt direkt unter der Kopfzeile, kein Abstand, das Weiß geht nahtlos weiter.
@@ -1059,12 +1063,14 @@ html body .mapw:not(#z0):not(#z1):not(#z2){margin-left:-8px!important;margin-rig
 #us{--kf:#eda7b0}#services{--kf:#c3afe6}#projects{--kf:#bada7d}#downloads{--kf:#9ebeed}#contact{--kf:#ebb388}
 /* 1. zwischen den Kapiteln (Steuart 22.12., 16 h): nur die Punktlinie am Kapitelende (0950), ohne Schatten, ohne Farbstreifen */
 html body main>section.pg:not(#start):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20)::before{display:none!important}
-/* 2. Titel: innen grau wie in PASSAGE & DOCH! (Steuart 22.12., 18 h), Kontur wie bisher (0950) */
-html body main h2.secH>svg.umr text:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){fill:#b8b8b8}
+/* 2. Titel: innen grau wie in PASSAGE & DOCH! (Steuart 22.12., 18 h), Kontur wie bisher (0950); das Grau ist eine eigene Lage (.umf, 0990_titel-stups.js), damit es sich bewegen kann */
+html body main h2.secH>svg.umf text:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){fill:#b8b8b8}
 /* 3. Leistungen: die nicht gewählten Reiter im blassen Lila des Kapitels statt Grau */
 html body #services .lsr button[aria-selected=false]:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:color-mix(in srgb,var(--kf) 24%,#fff)!important}
 /* 4. Projekte: Band durchsichtig weiß mit dunkelgrauer Schrift */
 html body #projects .cap:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20),html body #projects .tile .cap:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:rgba(255,255,255,.78)!important;color:#3a3c37!important;text-shadow:none!important}
+h2.secH>svg.umf{position:absolute;top:0;left:16px;width:calc(100% - 32px);height:100%;overflow:visible;pointer-events:none}
+h2.secH>svg.umf text{font:inherit;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -1438,7 +1444,7 @@ function noMap(){ const w=document.querySelector('.mapw'); if(!w||w.classList.co
 (function(){ const ph=e=>{ const im=e.target.closest&&e.target.closest('img'); return im&&!im.closest('a[href^="http"]'); };
   document.addEventListener('contextmenu',e=>{ if(ph(e)) e.preventDefault(); },true);
   document.addEventListener('dragstart',e=>{ if(e.target.closest&&e.target.closest('img')) e.preventDefault(); },true); })();</script>
-<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261222204536"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
+<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261223000106"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
 <button type="button" id="toTop" aria-label="back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15L12 8L19 15"/></svg></button>
 <script id="totop-js">(function(){var b=document.getElementById('toTop');if(!b)return;
 function upd(){var y=innerHeight-10;document.querySelectorAll('.pbar').forEach(function(p){var r=p.getBoundingClientRect(),bt=parseFloat(getComputedStyle(p).bottom);if(!isNaN(bt)&&r.height&&r.bottom>=innerHeight-bt-3&&r.top<y)y=r.top;});
@@ -1491,7 +1497,7 @@ document.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(
 setTimeout(check,300);
 })();</script>
 <script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script>
-<script src="../lang.js?v=20261222204536"></script>
+<script src="../lang.js?v=20261223000106"></script>
 <script id="morebar-js">(function(){document.querySelectorAll('.more.mbar').forEach(function(b){var g=document.getElementById(b.dataset.g),n=b.querySelector('.mn');if(g&&n)n.textContent='('+g.children.length+')';});})();</script>
 <script id="look-js">(function(){var z=document.querySelector(".mz");if(!z||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){document.body.classList.toggle("mzv",e[0].isIntersecting);},{threshold:0}).observe(z);})();</script>
 <script>
@@ -1697,6 +1703,33 @@ on(0);})();
   /* bündig an der linken Linie: 0770_baender.js misst den leeren Rand des ersten Buchstabens (margin-left), + halbe Punktbreite */
   const x=()=>t.setAttribute('x',((parseFloat(b.style.marginLeft)||0)+.6).toFixed(2));x();new MutationObserver(x).observe(b,{attributes:true,attributeFilter:['style']});}
  document.querySelectorAll('h2.secH').forEach(h=>{um(h);new MutationObserver(()=>um(h)).observe(h,{childList:true});});
+})();
+</script>
+<script id="titel-stups-js">/* 22.12.2026, Nacht (Steuart): das Grau im Kapiteltitel sinkt einmal 5 px & kommt zurück, wie in DOCH! (2530) & PASSAGE (1490_kapitel-stand.js).
+   Hier scrollt das Fenster. Die gepunktete Hülle (.umr aus 0960) bleibt stehen, das Grau (.umf) liegt darunter. */
+(function(){
+ const nav=document.querySelector('nav.tabA'),hd=document.querySelector('header');if(!nav||!hd)return;
+ const H=[...document.querySelectorAll('main>section.pg h2.secH')],mq=matchMedia('(prefers-reduced-motion: reduce)');
+ function grau(h){const u=h.querySelector(':scope>svg.umr');if(!u)return null;let g=h.querySelector(':scope>svg.umf');
+  if(!g){g=u.cloneNode(true);g.setAttribute('class','umf');h.insertBefore(g,u);}
+  const a=u.querySelector('text'),b=g.querySelector('text');if(b.getAttribute('x')!==a.getAttribute('x'))b.setAttribute('x',a.getAttribute('x'));if(b.textContent!==a.textContent)b.textContent=a.textContent;return g;}
+ H.forEach(h=>{grau(h);new MutationObserver(()=>grau(h)).observe(h,{childList:true,subtree:true,attributes:true,attributeFilter:['x']});});
+ const scharf=new Set(),TIEF=5,ZEIT=420;let sprung=0,wart=0,ruhe=0;/* ruhe: nach einem Tipp rücken Bilder noch nach, nicht doppelt bewegen */
+ const oben=()=>hd.getBoundingClientRect().bottom,hoch=()=>nav.getBoundingClientRect().top-oben(),
+  /* Höhe, auf der es passiert; das letzte Kapitel kommt nie so weit hinauf & bewegt sich deshalb tiefer */
+  halt=h=>{const e=h.getBoundingClientRect().top-(document.documentElement.scrollHeight-innerHeight-scrollY);return Math.round(Math.min(oben()+hoch()-60,Math.max(oben()+hoch()*.41,e+hoch()*.2)));};
+ const aus=()=>{const w=document.getElementById('wonder');return nav.hidden||!!(w&&!w.hidden);};
+ function stups(h){const g=h&&grau(h);if(!g||!g.animate||mq.matches||aus())return;
+  g.animate([{transform:'translateY(0)',easing:'ease-out'},{transform:'translateY('+TIEF+'px)',offset:.35,easing:'ease-in-out'},{transform:'translateY(0)'}],{duration:ZEIT});}
+ function schau(){if(mq.matches||aus())return;
+  H.forEach(h=>{const y=h.getBoundingClientRect().top,P=halt(h);
+   if(y>P+4)scharf.add(h);
+   else if(scharf.has(h)){scharf.delete(h);if(!sprung&&Date.now()>ruhe&&y>P-hoch()*.33)stups(h);}});}
+ /* Tipp auf den Reiter: erst wenn die Seite angekommen ist */
+ nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||mq.matches)return;const s=sprung=Date.now();ruhe=s+1500;clearInterval(wart);let still=0,y0=-1;
+  wart=setInterval(()=>{const y=scrollY;still=y===y0?still+1:0;y0=y;const t=Date.now()-s;
+   if((t>250&&still>1)||t>1500){clearInterval(wart);sprung=0;stups(document.querySelector('#'+b.dataset.k+' h2.secH'));}},50);});
+ addEventListener('scroll',schau,{passive:true});schau();
 })();
 </script>
 </body>

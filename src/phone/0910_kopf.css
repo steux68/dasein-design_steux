@@ -6,3 +6,7 @@ html body .wtr .wsw:not(#z0):not(#z1){font-size:12px!important;gap:4px!important
 html body .wsw .tg:not(#z0):not(#z1){width:38px!important;height:20px!important;border-radius:10px!important}
 html body .wsw .tg b:not(#z0):not(#z1){width:15px!important;height:15px!important}
 html body .wsw[aria-pressed=true] .tg b:not(#z0):not(#z1){transform:translateX(17px)!important}
+/* 22.12.2026, Nacht (Steuart): Schalter in allen drei Apps gleich, Vorlage DOCH!: dünner weißer Schalter, gelber Knopf, in beiden Stellungen; kein Rot, kein gelber Grund */
+html body .wsw .tg:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:#fff!important;border:1px solid #3a3c37!important}
+html body .wsw .tg b:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:#cdff3e!important;box-shadow:0 0 0 1px #3a3c37!important}
+html body .wsw[aria-pressed=true] .wo:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){color:#222!important}

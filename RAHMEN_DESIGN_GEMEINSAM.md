@@ -2,6 +2,9 @@
 
 Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Aussehen.
 
+## Zwischen den Kapiteln · Stand 22.12.2026 (Steuart) – gilt für alle drei Apps, ersetzt Schatten F
+- Nur die Punktlinie (L2, 1,5 px #b8b8b8), volle Breite. Kein Schatten darunter, kein Farbstreifen, auch beim Banner nicht. Abstände unverändert.
+
 ## BANNER FEST · Stand 20.12.2026 (Steuart) – NICHT ÄNDERN, gilt vor allem anderen
 - „Was PASSAGE bietet“ (PASSAGE) & „Mein Ziel“ (DOCH!) sind **immer genau gleich groß**: Punktlinie bis Punktlinie **97,5 px** (1,5 Linie + 18 Weiß + 60 Inhalt + 18 Weiß). Symbol 44 × 46 px bei 16 px, Text bei 72 px, Titel 22 px, Pfeilspitze im weißen 26-px-Kreis.
 - **Allgemeine Abstandsregeln (37 px usw.) gelten für das Banner nicht.** Wer Abstände, Kapitel oder Ränder umbaut, lässt das Banner in Ruhe.

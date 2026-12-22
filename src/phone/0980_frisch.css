@@ -1,0 +1,12 @@
+/* 22.12.2026 (Steuart): „frisch“ wie DOCH! (dort 2540_frisch.css). Alles bleibt, wie es ist; neu ist nur Farbe in dem, was schon da ist, & eine scharfe Kante zwischen den Kapiteln.
+   --kf = Kapitelfarbe = dieselbe Farbe wie der aktive Reiter unten. (:not(#x1…#x20) ist nur Gewicht gegen alte Regeln.) */
+#us{--kf:#eda7b0}#services{--kf:#c3afe6}#projects{--kf:#bada7d}#downloads{--kf:#9ebeed}#contact{--kf:#ebb388}
+/* 1. zwischen den Kapiteln: glatter Farbstreifen, 4 px, in der Farbe des Kapitels, das beginnt (statt Punktlinie & Schatten) */
+html body main>section.pg:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:#fff!important}
+html body main>section.pg:not(#start):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20)::before{top:-20px;height:4px;background:var(--kf)!important}
+/* 2. Titel: dieselben gepunkteten Buchstaben, innen mit der Kapitelfarbe gefüllt, Punkte schärfer */
+html body main h2.secH>svg.umr text:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){fill:var(--kf);stroke:#3a3c37;stroke-width:1px}
+/* 3. Leistungen: die nicht gewählten Reiter im blassen Lila des Kapitels statt Grau */
+html body #services .lsr button[aria-selected=false]:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:color-mix(in srgb,var(--kf) 24%,#fff)!important}
+/* 4. Projekte: Band durchsichtig weiß mit dunkelgrauer Schrift */
+html body #projects .cap:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20),html body #projects .tile .cap:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:rgba(255,255,255,.78)!important;color:#3a3c37!important;text-shadow:none!important}

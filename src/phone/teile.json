@@ -369,6 +369,11 @@
   "datei": "0970_einheit-kante.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"frisch\">",
+  "datei": "0980_frisch.css"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

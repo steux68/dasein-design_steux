@@ -9,7 +9,7 @@ h2.secH>svg.umr text{font:inherit;letter-spacing:.04em;fill:none;stroke:#6e6e6a;
 html body main>section.pg:not(#z0):not(#z1):not(#z2):not(#z3){box-shadow:none!important;clip-path:none!important;margin-top:0!important;margin-bottom:18px!important;position:relative}
 html body main>section.pg:not(#z0):not(#z1):not(#z2):not(#z3){background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left bottom/100% 1.5px no-repeat,#fff!important}
 html body main>section.pg:not(#start):not(#z0):not(#z1):not(#z2):not(#z3){padding-bottom:12px!important}
-html body main>section.pg:last-of-type:not(#z0):not(#z1):not(#z2):not(#z3){margin-bottom:0!important}
+html body main>section.pg:last-of-type:not(#z0):not(#z1):not(#z2):not(#z3){margin-bottom:0!important;background:#fff!important}
 html body main>section.pg:not(#start)::before{content:"";position:absolute;left:0;right:0;top:-18.5px;height:11px;pointer-events:none;z-index:5;
  /* beginnt scharf an der Unterkante der Punktlinie und klingt in einer weichen Kurve aus (viele Stufen, kein Knick): am Ende genau 0 */
  background:linear-gradient(rgba(0,0,0,.13),rgba(0,0,0,.095) 18%,rgba(0,0,0,.06) 36%,rgba(0,0,0,.032) 54%,rgba(0,0,0,.013) 72%,rgba(0,0,0,.004) 88%,rgba(0,0,0,0))}
@@ -22,8 +22,9 @@ html body .tabA:not(#z0):not(#z1):not(#z2) button:not([aria-current=page]) svg{s
 html body #services .lsr-s{clip-path:inset(-12px 0 2px 0)}
 /* gleiche Abstände in jedem Kapitel (Steuart 19.12.): 33 px von der Linie bis zum Titel, 18 px unter dem Titel (Über uns & Kontakt hatten 12) */
 html body h2.secH:is([data-t=us],[data-t=contact],[data-t=services],[data-t=projects],[data-t=downloads]):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-bottom:18px!important}
-/* Weiß über der Linie überall gleich (gemessen: sichtbarer Inhalt → Linie = 37 px, wie Linie → Titel) */
-html body main>section#us.pg:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){padding-bottom:23px!important}
-html body main>section#services.pg:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){padding-bottom:37px!important}
-html body main>section#projects.pg:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9),html body main>section#downloads.pg:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){padding-bottom:23px!important}
+/* 22.12.2026, 21 h (Steuart): Weiß über der Linie = 18 px, die Hälfte von Linie → Titel (37 px); gemessen vom sichtbaren Inhalt. Am Seitenende keine Linie. */
+html body main>section#us.pg:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){padding-bottom:8px!important}
+html body main>section#services.pg:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){padding-bottom:1px!important}
+html body main>section#projects.pg:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){padding-bottom:8px!important}
+html body main>section#downloads.pg:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){padding-bottom:9px!important}
 html body main>section#contact.pg:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){padding-bottom:8px!important}

@@ -3,8 +3,8 @@
 #us{--kf:#eda7b0}#services{--kf:#c3afe6}#projects{--kf:#bada7d}#downloads{--kf:#9ebeed}#contact{--kf:#ebb388}
 /* 1. zwischen den Kapiteln (Steuart 22.12., 16 h): nur die Punktlinie am Kapitelende (0950), ohne Schatten, ohne Farbstreifen */
 html body main>section.pg:not(#start):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20)::before{display:none!important}
-/* 2. Titel: dieselben gepunkteten Buchstaben, innen mit der Kapitelfarbe gefüllt, Punkte schärfer */
-html body main h2.secH>svg.umr text:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){fill:var(--kf);stroke:#3a3c37;stroke-width:1px}
+/* 2. Titel: innen grau wie in PASSAGE & DOCH! (Steuart 22.12., 18 h), Kontur wie bisher (0950) */
+html body main h2.secH>svg.umr text:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){fill:#b8b8b8}
 /* 3. Leistungen: die nicht gewählten Reiter im blassen Lila des Kapitels statt Grau */
 html body #services .lsr button[aria-selected=false]:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:color-mix(in srgb,var(--kf) 24%,#fff)!important}
 /* 4. Projekte: Band durchsichtig weiß mit dunkelgrauer Schrift */

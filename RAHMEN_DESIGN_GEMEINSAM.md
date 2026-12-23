@@ -25,13 +25,14 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 ## 4 · Abstände & Kanten
 - Leiter: **0 / 4 / 8 / 12 / 18 / 24 px**. Gewollte Ausnahmen: 16 px (Textkante), 36 px (Platz neben Pfeilen), 48 px (Aktionszeile), 88 px (Spalte „Warum“), 92 px (Platz über der unteren Leiste).
 - **Eine linke Kante bei 16 px**, rechts genauso: Titel, Zeichen, Kreise, Texte. Flächen, Bilder & Zeitleisten gehen bis zur Rahmenlinie (8 px, PASSAGE & dasein-App 7 px).
-- Zwischen zwei Kapiteln: Inhalt → Linie **18 px**, Linie → Titelschrift **37 px**, Titel → Text 18 px.
+- Zwischen zwei Kapiteln: Inhalt → Linie **12 px**, Linie → Titelschrift **28–30 px**, Titel → Text **12 px** (23.12. abends). Die festen Banner behalten ihre 18 px.
+- Unter dem Kopf: **12 px** von der unteren Punktlinie bis zum Inhalt, auf jeder Seite; die Reiter stehen überall gleich hoch.
 - Zwei Spalten: `repeat(2,minmax(0,1fr))`; lange Wörter umbrechen.
 
 ## 5 · Linien
 | | Aussehen | Bedeutung |
 |---|---|---|
-| L1 | gestrichelt 4 / 3 | nur der Seitenrahmen & die Linie unter dem Kopf |
+| L1 | gestrichelt 4 / 3 | nur der Seitenrahmen & die Linie unter dem Kopf der Startseite |
 | L2 | gepunktet 1 / 2 (1,5 px zwischen Kapiteln) | trennt Inhalt |
 | L3 | 3 px unter einem Wort | Farbe von Fall oder Zeit |
 | L4 | Neon + Schatten `0 2px 6px rgba(0,0,0,.28), 0 0 0 1px rgba(0,0,0,.06)` | hier bist du / aktiv. Kein dunkler Strich mehr |
@@ -53,9 +54,9 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 
 ## 7 · Kopf
 - **Startseiten:** Logo links, Schalter rechts: 38 × 20 px, weiß, Rand 1 px #3a3c37, gelber Knopf, in beiden Stellungen gleich; aktives Wort fett. Studieren / Staunen · Wissen / Wunder · Werk / Wunder.
-- **Themenseiten & Seitenmenü:** 66 px weiß, Quadrat 32 px mit Schatten bei 8 / 12 px (← zurück, × schließen, links), roter Titel 14 px fett, Großbuchstaben, Sperrung .12em, gestrichelte Linie darunter.
+- **Alle anderen Seiten, Pop-ups, Seitenmenü & PASSAGE-Einzelseiten:** weißer Streifen 32 px (y 12–44) zwischen **zwei Punktlinien**, Quadrat 32 px mit Schatten bei 8 / 12 px (← zurück, × schließen, links), roter Titel bei x = 52, 14 px fett, Großbuchstaben, Sperrung .12em. In PASSAGE endet die obere Linie vor DE | EN. Teile: DOCH! `2570`, PASSAGE `1510`, dasein-App `1020`.
 - **Pop-ups:** 32-px-Leiste #ebebeb, eckiges × links, Titel 14 px fett, Großbuchstaben. Bausteine: dieselbe Leiste in Kapitelfarbe.
-- *Vorschlag 23.12., wartet auf Steuart:* der weiße Kopf auch für Bausteine, Pop-ups & die PASSAGE-Einzelseiten.
+- **PASSAGE-Einzelseiten** (Gangarten, Skala, Reitsprache, Rassen): `einzelseite.js` / `.css` sind gebaut. Nach Änderungen am Seitenmenü `python3 src/einzelseite_inhalt.py`, dann `python3 src/einzelseite_bauen.py`. `theorie.html` leitet nur weiter.
 
 ## 8 · Kapitel
 - **Titel:** gepunktete Umriss-Buchstaben (#6e6e6a, 1,2 px, 35 px, Großbuchstaben), innen Grau #b8b8b8. Kein Band, keine Kapitelfarbe. Der Umriss ist `aria-hidden`, der Lesetext bleibt echt.
@@ -69,7 +70,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - Beim Öffnen ist nichts markiert. Die rote Scroll-Anzeige gibt es nur noch in der Theorie.
 
 ## 10 · Seitenmenü „Übersicht“ (alle drei Apps)
-- **Lasche:** Neonstreifen vom Bildschirmrand bis zur Rahmenlinie, davor eine durchsichtig graue Spitze, 72 px hoch, Tippfläche 44 × 72. Antippen = auf. Kein Wischen am Rand. Lange drücken (0,45 s) = verschieben, Platz wird gemerkt. Nicht unter Pop-ups; rechts nicht auf der Titelseite.
+- **Lasche:** Neonstreifen vom Bildschirmrand bis zur Rahmenlinie, davor eine durchsichtig graue Spitze bis x = 16 px, 72 px hoch, Tippfläche 44 × 72. Antippen = auf. Kein Wischen am Rand. Lange drücken (0,45 s) = verschieben, Platz wird gemerkt. Nicht unter Pop-ups; rechts nicht auf der Titelseite.
 - **Menü:** Kopf wie Abschnitt 7, darunter das Logo („zur Titelseite“), dann die fünf Kapitel mit Punktlinien dazwischen. Keine Farben, kein Grau, kein Fortschritt. Kapitel 58 px, Zeilen 44 px, Textachse 54 px. Der erste Tipp klappt auf, immer nur ein Kapitel offen.
 - Teile: DOCH! `2560` / `2561`, PASSAGE `1119` / `1500`, dasein-App `0665` / `1010` (gleicher Motor, nur `…-inhalt.js` verschieden).
 
@@ -87,7 +88,8 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - **Feste Plätze:** 1 Titel & Schieber · 2 gepunkteter Kasten (was ist gewählt) · 3 Satz mit zwei Pfeilen · 4 rotes Etikett, rechts höchstens ein Knopf · 5 Inhalt, dann Erklärzeilen. Pfeilmitte DOCH! 211 px, PASSAGE 239 px (R1–R6 Spiel 401 px, weil das Bild oben steht).
 - **Vorbild ist DOCH! „Sehen“.** Dort steht die Tabelle still.
 - **Spiel:** Kasten Fragen · Modus · Punkte. Antworten als Punktlinien-Zeilen. Danach Warum (mit „Regel →“), Stand. Es heißt überall „Spiel“, nicht „Quiz“.
-- **Farbe erst nach der Antwort.** Der Farbschlüssel steht rechts neben „Antworten“ & zeigt nur die Farben dieses Satzes.
+- **Farbe erst nach der Antwort.** Der Farbschlüssel steht rechts neben „Antworten“ & zeigt nur die Farben dieses Satzes, mit den Wörtern aus dem Satz.
+- Keine Nullen, solange nichts geübt ist.
 - Lernen: kein „Spiel“-Knopf, der Schieber genügt.
 - Farbdaten DOCH!: `2371_farbdaten.js`. Unklare Sätze bekommen keinen Eintrag.
 - Mein Ziel: Schritte als Streifen auf einer Seite, mit Kreis 01 / 02 / 03; der spätere Schritt bleibt grau.

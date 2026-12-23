@@ -1,0 +1,7 @@
+/* 23.12.2026 (Steuart): der aktive Reiter füllt sich mit seiner Kapitelfarbe, soweit das Kapitel durchgescrollt ist (--p = 0–100), wie in DOCH! (2530) & PASSAGE (1490).
+   Die Kante ist dieselbe sehr feine gepunktete Linie; sie ersetzt die rote Scroll-Anzeige rechts. */
+html body .tabA:not(#z0):not(#z1):not(#z2) button[aria-current=page]{background:
+ repeating-linear-gradient(to bottom,#6e6e6a 0 1px,transparent 1px 3px) calc(var(--p,0)*1%) 0/1px 100% no-repeat,
+ linear-gradient(color-mix(in srgb,var(--d) 80%,#fff),color-mix(in srgb,var(--d) 80%,#fff)) 0 0/calc(var(--p,0)*1%) 100% no-repeat,
+ color-mix(in srgb,var(--c) 38%,#fff)!important}
+nav.tabA:not([hidden])~.scrR{display:none}

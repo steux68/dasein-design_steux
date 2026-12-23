@@ -379,6 +379,16 @@
   "datei": "0990_titel-stups.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"reiter-fuellung\">",
+  "datei": "1000_reiter-fuellung.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"reiter-fuellung-js\">",
+  "datei": "1000_reiter-fuellung.js"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

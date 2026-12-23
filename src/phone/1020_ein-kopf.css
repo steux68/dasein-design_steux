@@ -6,3 +6,5 @@ html body #impPop .iph:not(#z0):not(#z1):not(#z2) .ix{position:absolute!importan
 html body #impPop .iph:not(#z0):not(#z1):not(#z2) b{padding:0!important;color:#e30613!important}
 #bmP .bmq{display:none}
 #bmP .bmk{height:52px;background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) 8px 12px/calc(100% - 16px) 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) 8px 43px/calc(100% - 16px) 1px no-repeat}
+/* 23.12.2026, 19:11 (Steuart): Weiß unter dem Kopf überall gleich: 12 px von der unteren Punktlinie bis zum Inhalt */
+html body #impPop .iph+*:not(#z0):not(#z1):not(#z2) .ucr{margin-top:4px!important}

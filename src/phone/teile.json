@@ -409,6 +409,11 @@
   "datei": "1010_seitenmenue-inhalt.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"ein-kopf-css\">",
+  "datei": "1020_ein-kopf.css"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

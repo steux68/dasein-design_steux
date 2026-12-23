@@ -8,7 +8,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const PF='<svg class="bmw2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>';
 const Z=[];
 let h='<i class="bmr l"></i><i class="bmr r"></i><i class="bmq"></i><div class="bmk"><button type="button" id="bmX" aria-label="Schließen">×</button><span>Übersicht</span></div><div class="bmb"><button type="button" class="bmw" aria-label="'+esc(A.name)+' zur Titelseite" data-z="'+(Z.push(A.start)-1)+'"><span class="bmlogo">'+A.logo()+'</span><small>zur Titelseite</small></button><ol class="bma">';
-A.kapitel().forEach(([k,n,L])=>{const ic=NAV.querySelector('button[data-k="'+k+'"] svg').cloneNode(true);ic.removeAttribute("class");
+A.kapitel().forEach(([k,n,L])=>{const ic=A.zeichen?{outerHTML:A.zeichen(k)}:NAV.querySelector('button[data-k="'+k+'"] svg').cloneNode(true);if(!A.zeichen)ic.removeAttribute("class");
  h+='<li data-k="'+k+'"><button type="button" class="bmv" aria-expanded="false"><span class="bmic">'+ic.outerHTML+'</span><b>'+esc(n)+'</b>'+PF+'</button><div class="bmi" hidden>'+
   L.map(([t,f])=>'<button type="button" class="bmt" data-z="'+(Z.push(f)-1)+'">'+esc(t)+'</button>').join("")+'</div></li>';});
 h+='</ol></div>';
@@ -16,7 +16,7 @@ const S=document.createElement("div"),P=document.createElement("div"),G=document
 S.id="bmS";P.id="bmP";P.setAttribute("role","dialog");P.setAttribute("aria-modal","true");P.setAttribute("aria-label","Übersicht");P.innerHTML=h;
 G.id="bmG";G.type="button";G.className="weg";G.setAttribute("aria-label","Übersicht öffnen (lange drücken: verschieben)");
 /* Streifen 7 px: vom Bildschirmrand genau bis zur gestrichelten Rahmenlinie */
-G.innerHTML='<svg viewBox="0 0 30 72" aria-hidden="true"><path class="d" d="M7 .5L29 36L7 71.5"/><path class="s" d="M0 0H7V72H0Z"/></svg>';
+G.innerHTML='<svg viewBox="0 0 30 72" aria-hidden="true"><path class="d" d="M7 .5L16 36L7 71.5"/><path class="s" d="M0 0H7V72H0Z"/></svg>';
 document.body.append(G,S,P);
 const B=P.querySelector(".bmb"),ruhig=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ---------- Aufklappen: immer nur ein Kapitel ---------- */

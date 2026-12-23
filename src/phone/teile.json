@@ -145,15 +145,6 @@
   "tag": "<script>"
  },
  {
-  "art": "html",
-  "text": "<button type=\"button\" id=\"toTop\" aria-label=\"back to the top\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 15L12 8L19 15\"/></svg></button>"
- },
- {
-  "art": "script",
-  "datei": "0420_totop-js.js",
-  "tag": "<script id=\"totop-js\">"
- },
- {
   "art": "script",
   "datei": "0430_ticks-js.js",
   "tag": "<script id=\"ticks-js\">"

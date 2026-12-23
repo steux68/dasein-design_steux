@@ -1,6 +1,6 @@
 # Gemeinsamer Design-Standard · DOCH!, PASSAGE, dasein-App
 
-**Stand 23.12.2026.** Eine Datei, überall gleich: in den drei Repos & im Projekt „P97_DOCH!“. Wer etwas ändert, ändert alle vier Kopien. Hier steht nur, was **heute gilt**; Abgelöstes steht kurz ganz unten.
+**Stand 23.12.2026, abends.** Eine Datei, überall gleich: in den drei Repos & im Projekt „P97_DOCH!“. Wer etwas ändert, ändert alle vier Kopien. Hier steht nur, was **heute gilt**; Abgelöstes steht kurz ganz unten.
 
 Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Aussehen. Keine neue Farbe, Größe, Linie oder Abstand ohne Mock-up & Ja von Steuart.
 
@@ -55,7 +55,6 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 ## 7 · Kopf
 - **Startseiten:** Logo links, Schalter rechts: 38 × 20 px, weiß, Rand 1 px #3a3c37, gelber Knopf, in beiden Stellungen gleich; aktives Wort fett. Studieren / Staunen · Wissen / Wunder · Werk / Wunder.
 - **Alle anderen Seiten, Pop-ups, Seitenmenü & PASSAGE-Einzelseiten:** weißer Streifen 32 px (y 12–44) zwischen **zwei Punktlinien**, Quadrat 32 px mit Schatten bei 8 / 12 px (← zurück, × schließen, links), roter Titel bei x = 52, 14 px fett, Großbuchstaben, Sperrung .12em. In PASSAGE endet die obere Linie vor DE | EN. Teile: DOCH! `2570`, PASSAGE `1510`, dasein-App `1020`.
-- **Pop-ups:** 32-px-Leiste #ebebeb, eckiges × links, Titel 14 px fett, Großbuchstaben. Bausteine: dieselbe Leiste in Kapitelfarbe.
 - **PASSAGE-Einzelseiten** (Gangarten, Skala, Reitsprache, Rassen): `einzelseite.js` / `.css` sind gebaut. Nach Änderungen am Seitenmenü `python3 src/einzelseite_inhalt.py`, dann `python3 src/einzelseite_bauen.py`. `theorie.html` leitet nur weiter.
 
 ## 8 · Kapitel
@@ -116,7 +115,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - **Desktop-Website:** eigenes Figma-Layout; alte Linien, blasse Kapitelbänder & alter Schalter. Nur auf Wunsch angleichen.
 
 ## 16 · Zurückgehen
-Branches: `vor-seitenmenue` (alle drei), `vor-kapitelwechsel` (DOCH!, PASSAGE), `archiv-2026-12-22-vor-frisch`, `archiv-2026-12-15-vor-randlos`, `vor-ziel` (DOCH!). Feine Linien: `FILIGRAN = False`. Leichte Schrift: `LEICHT = false`. Sonst den Teil aus `teile.json` nehmen, Version erhöhen, neu bauen.
+Branches: `vor-ein-kopf`, `vor-seitenmenue` (alle drei), `vor-kapitelwechsel` (DOCH!, PASSAGE), `archiv-2026-12-22-vor-frisch`, `archiv-2026-12-15-vor-randlos`, `vor-ziel` (DOCH!). Feine Linien: `FILIGRAN = False`. Leichte Schrift: `LEICHT = false`. Sonst den Teil aus `teile.json` nehmen, Version erhöhen, neu bauen.
 
 ## 17 · Abgelöst (nicht mehr bauen)
-Kapitelband in Farbe (14.12.) · Kapitelkästen mit Schatten «Ohne Seiten» (14.12.) · Schatten F unter der Punktlinie (19.12.) · Abschlusskanten (16.12.) · Seitenrand 18 px · dunkler Strich unter Aktivem · roter Schalterknopf · „Was DOCH bietet“ · Seitenmenü mit Farbbalken.
+Kapitelband in Farbe (14.12.) · Kapitelkästen mit Schatten «Ohne Seiten» (14.12.) · Schatten F unter der Punktlinie (19.12.) · Abschlusskanten (16.12.) · Seitenrand 18 px · dunkler Strich unter Aktivem · roter Schalterknopf · „Was DOCH bietet“ · Seitenmenü mit Farbbalken · Kopf 66 px mit gestrichelter Linie · graue & farbige Pop-up-Leisten (23.12.).

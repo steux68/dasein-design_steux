@@ -1,0 +1,56 @@
+/* Seitenmenü „Übersicht“ (23.12.2026, Steuart), wie DOCH! 2560: verschiebbare Lasche am Rand, Punktlinien, keine Farben.
+   Neonstreifen der Lasche: bewusste Ausnahme von Steuart zu „Neon nur für aktiv“. */
+#bmG{position:fixed;left:0;top:60%;z-index:2147483040;width:44px;height:72px;margin:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transition:transform .25s,opacity .25s;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* Haus auf der Seite: schmaler Neonstreifen am Rand, durchsichtig graue Spitze zeigt, wohin sich der Baum öffnet */
+#bmG svg{position:absolute;right:0;top:0;width:30px;height:72px;transform:scaleX(-1)}
+#bmG.li svg{right:auto;left:0;transform:none}
+#bmG .d{fill:rgba(110,110,106,.2);stroke:rgba(110,110,106,.4);stroke-width:.75}
+/* Streifen 7 px: vom Bildschirmrand genau bis zur gestrichelten Rahmenlinie, die seine Kante ist (keine eigene Linie) */
+#bmG .s{fill:#cdff3e}
+#bmG.hoch .d{fill:#cdff3e}
+#bmG.li.weg{transform:translateX(-24px)}
+#bmG.weg:not(.li){transform:translateX(24px)}
+#bmG.weg{opacity:0;pointer-events:none;visibility:hidden}
+#bmG:focus-visible{outline:2px solid #1a1a1a}
+#bmS{position:fixed;inset:0;z-index:2147483050;background:rgba(0,0,0,.28);opacity:0;visibility:hidden;touch-action:none}
+#bmP{position:fixed;top:0;right:0;bottom:0;z-index:2147483060;width:min(85%,412px);background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);transform:translateX(105%);visibility:hidden;display:flex;flex-direction:column;touch-action:pan-y;color:#1a1a1a;font-size:16px;text-align:left}
+#bmP.li{right:auto;left:0}
+#bmP.an,#bmS.an{visibility:visible}
+#bmP.sanft,#bmS.sanft{transition:transform .25s ease-out,opacity .25s,visibility .25s}
+#bmP *{touch-action:pan-y}
+#bmP button{font-family:inherit;border:0;border-radius:0;margin:0;color:#1a1a1a;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+#bmP button:focus-visible{outline:2px solid #1a1a1a;outline-offset:-2px}
+/* Seite wie in der App: gestrichelter Rahmen, Kopf wie auf den Themenseiten */
+#bmP .bmr{position:absolute;top:0;bottom:0;width:1px;z-index:3;pointer-events:none;opacity:.35;background:repeating-linear-gradient(to bottom,#8a8a86 0 4px,transparent 4px 7px)}
+#bmP .bmr.l{left:7px}
+#bmP .bmr.r{right:7px}
+#bmP .bmq{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 66px);height:1px;z-index:3;pointer-events:none;opacity:.6;background:repeating-linear-gradient(to right,#8a8a86 0 4px,transparent 4px 7px)}
+#bmP .bmk{flex:none;display:flex;align-items:flex-start;height:66px;line-height:32px;margin-top:env(safe-area-inset-top,0px);padding:12px 8px 0;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+#bmP .bmk button{position:relative;z-index:4;flex:none;width:32px;height:32px;padding:0;margin-right:12px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);font-size:22px;font-weight:700;line-height:1;text-align:center;letter-spacing:0}
+#bmP .bmk button::after{content:"";position:absolute;inset:-6px}
+#bmP .bmb{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 8px calc(env(safe-area-inset-bottom,0px) + 24px)}
+#bmP .bmw{display:flex;align-items:center;width:100%;height:64px;padding:0 8px;background:none}
+#bmP .bmlogo svg{display:block;height:32px;width:auto}
+#bmP .bmw small{margin-left:auto;font-size:14px;color:#6e6e6a}
+#bmP ol{list-style:none;margin:0;padding:0}
+#bmP [hidden]{display:none}
+#bmP .bmw2{flex:none;width:24px;height:24px;fill:none;stroke:#1a1a1a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#bmP [aria-expanded="true"]>.bmw2{transform:rotate(180deg)}
+/* Eine Textachse: Rahmen 8 + Rand 8 + Zeichenspalte 30 + 8 = 54 */
+#bmP .bmv{display:flex;align-items:center;width:100%;height:58px;padding:0 4px 0 8px;background:none;font-size:16px}
+#bmP .bmt::before{content:"";flex:none;width:38px}
+#bmP .bmv b{flex:1;font-size:1.22em;font-weight:700}
+#bmP .bmic{flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:8px}
+#bmP .bmic svg{width:20px;height:20px;fill:none;stroke:#1a1a1a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#bmP .bmt{display:flex;align-items:center;width:100%;min-height:44px;padding:8px;background:none;font-size:16px;line-height:1.2}
+/* Keine Farben, nur feine Punktlinien zwischen den Kapiteln, von Rahmenlinie zu Rahmenlinie; neon nur „hier bist du“ */
+#bmP .bma>li{background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) 0 0/100% 1px no-repeat}
+#bmP .bma>li:last-child{background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) 0 0/100% 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) 0 100%/100% 1px no-repeat}
+#bmP .bmi{padding-bottom:12px}
+#bmP .bma .bmt.on.on{background:#cdff3e;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
+@media (prefers-reduced-motion:reduce){#bmG,#bmP.sanft,#bmS.sanft,#bmP .bmw2{transition:none}}
+/* Logo im Menü: Zeichen & Wortmarke wie im Kopf */
+#bmP .bmdd{display:flex;align-items:center;gap:8px;color:var(--red);font-size:22px;line-height:1;letter-spacing:-.01em}
+#bmP .bmdd img{width:30px;height:30px}
+#bmP .bmdd,#bmP .bmdd span,#bmP .bmdd b{font-family:Carlito,Calibri,sans-serif!important}
+#bmP .bmdd b{font-weight:700}

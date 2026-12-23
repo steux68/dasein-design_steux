@@ -225,6 +225,11 @@
  },
  {
   "art": "script",
+  "tag": "<script id=\"seitenmenue-ebene-js\">",
+  "datei": "0665_seitenmenue-ebene.js"
+ },
+ {
+  "art": "script",
   "datei": "0670_tableiste.js",
   "tag": "<script>"
  },
@@ -387,6 +392,21 @@
   "art": "script",
   "tag": "<script id=\"reiter-fuellung-js\">",
   "datei": "1000_reiter-fuellung.js"
+ },
+ {
+  "art": "style",
+  "tag": "<style id=\"seitenmenue-css\">",
+  "datei": "1010_seitenmenue.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"seitenmenue-js\">",
+  "datei": "1010_seitenmenue.js"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"seitenmenue-inhalt-js\">",
+  "datei": "1010_seitenmenue-inhalt.js"
  },
  {
   "art": "html",

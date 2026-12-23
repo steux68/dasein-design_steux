@@ -106,3 +106,12 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - **Gleich in allen drei Apps:** Pfeile (nur kleines ↗ im Text, Chevrons bei „Mehr …“), untere Leiste (Zeichen 24 px, aktiver Reiter angehoben mit Schatten, feiner Rand um jedes Feld wie in PASSAGE & DOCH!), eine linke Kante bei 16 px (Titel, Text, Überschriften, Link-Karten; Flächen & Fotos laufen weiter bis zur Linie), Notizen in eckigen Klammern.
 - **Rand an der unteren Leiste:** bleibt in allen drei Apps (Entscheidung 20.12.2026).
 - **Gibt es dort nicht:** Banner, zwei halbe Knöpfe, Sehen.
+
+## Seitenmenü „Übersicht“ · Stand 23.12.2026 (Steuart), gleich in DOCH!, PASSAGE & dasein-App
+- **Lasche = Haus auf der Seite:** Neonstreifen vom Bildschirmrand genau bis zur gestrichelten Rahmenlinie (DOCH! 8 px, PASSAGE & dasein-App 7 px), dann durchsichtig graue Spitze, 72 px hoch, Tippfläche 44 × 72. Der Neonstreifen ist eine bewusste Ausnahme zu „Neon nur für aktiv“.
+- Antippen = auf. **Kein Wischen am Rand.** Lange drücken (0,45 s) = verschieben; springt an den näheren Rand, Seite & Höhe gemerkt. Immer da, nur nicht unter Pop-ups; rechts nicht auf der Titelseite (Impressum).
+- **Menü sieht aus wie eine Themenseite:** gestrichelter Rahmen, weißes ×, roter Titel, gestrichelte Linie, Logo («zur Titelseite»). Keine Kapitelfarben, keine grauen Zeilen: feine Punktlinien nur zwischen den fünf Kapiteln. Neon mit weichem Schatten = hier bist du.
+- Kapitel 58 px mit Zeichen aus der unteren Leiste, Zeilen 44 px, Textachse 54 px. **Der erste Tipp klappt immer auf.** Immer nur ein Kapitel offen. Kein Fortschritt im Menü.
+- Teile: DOCH! `2560`/`2561`, PASSAGE `1119`/`1500`, dasein-App `0665`/`1010`. PASSAGE & dasein-App haben denselben Motor (`…_seitenmenue.js`), nur `…_seitenmenue-inhalt.js` ist verschieden. Die Ebene für die Zurück-Taste steht vor allen anderen.
+- Zurück: Branch `vor-seitenmenue` in jedem Repo.
+- Noch ohne Menü: die Einzelseiten von PASSAGE (Gangarten, Skala, Reitsprache, Rassen, Theorie) & die Desktop-Website.

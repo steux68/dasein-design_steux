@@ -50,6 +50,15 @@ try:
    must(pg.evaluate("document.querySelector('main').innerText.trim().length") > 50, 'Tab zeigt Inhalt ' + k)
    chk('tab-' + k)
    pg.evaluate("scrollTo(0,document.documentElement.scrollHeight)"); pg.wait_for_timeout(400); chk('tab-' + k + '-ende')
+  # Seitenmenü: Lasche öffnet, erster Tipp klappt auf, Zurück schließt nur das Menü
+  pg.wait_for_function("window.bmAuf&&!document.getElementById('bmG').classList.contains('weg')", timeout=8000)
+  pg.click('#bmG'); pg.wait_for_timeout(500)
+  must(pg.evaluate("bmAuf()&&document.querySelectorAll('#bmP .bmv').length===5"), 'Seitenmenü geht auf')
+  if not pg.evaluate("document.querySelectorAll('#bmP .bmv')[2].getAttribute('aria-expanded')==='true'"): pg.click('#bmP .bma>li:nth-child(3)>.bmv')
+  pg.wait_for_timeout(300); chk('seitenmenue')
+  must(pg.evaluate("bmAuf()"), 'Seitenmenü bleibt beim Aufklappen offen')
+  pg.evaluate("history.back()"); pg.wait_for_timeout(700)
+  must(not pg.evaluate("bmAuf()"), 'Zurück schließt das Seitenmenü')
   # Lebensläufe
   pg.click('.tabA button[data-k="us"]'); pg.wait_for_timeout(400)
   n = pg.evaluate("document.querySelectorAll('#us .cvb:not(.more)').length")

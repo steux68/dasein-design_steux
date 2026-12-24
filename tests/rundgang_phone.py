@@ -6,7 +6,7 @@ Schlägt fehl bei
   - JavaScript-Fehlern
   - sichtbaren Platzhaltern (Lorem, smaller text example, Demo …)
   - kaputten Abläufen (Pop-up geht nicht auf, Tab zeigt nichts …)
-Bekannte offene Stellen (Projekttexte noch Lorem ipsum, Impressum: ATU, Ministerium) werden nur gemeldet.
+Bekannte offene Stellen (Impressum: ATU, Ministerium) werden nur gemeldet.
 Aufruf im Repo-Ordner:  python3 tests/rundgang_phone.py [--bilder ORDNER]
   --bilder ORDNER  speichert von jeder Ansicht ein Bildschirmfoto (zum Vorher/Nachher-Vergleich)
 Braucht:  pip install playwright && python3 -m playwright install chromium
@@ -14,8 +14,8 @@ Braucht:  pip install playwright && python3 -m playwright install chromium
 import os, sys, re, subprocess, time
 from playwright.sync_api import sync_playwright
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-bad = re.compile(r'(?i)smaller text example|\bdemo\b|PDF folgt|PDF follows|coming soon|undefined|NaN')
-offen = re.compile(r'Lorem ipsum|bitte ergänzen|bitte bestätigen|bitte prüfen|rechtlich zu prüfen')
+bad = re.compile(r'(?i)lorem|smaller text example|\bdemo\b|PDF folgt|PDF follows|coming soon|undefined|NaN')
+offen = re.compile(r'bitte ergänzen|bitte bestätigen|bitte prüfen|rechtlich zu prüfen')
 bilder = sys.argv[sys.argv.index('--bilder') + 1] if '--bilder' in sys.argv else None
 if bilder: os.makedirs(bilder, exist_ok=True)
 PORT = 8766
@@ -66,6 +66,8 @@ try:
    el = pg.query_selector_all('#us .cvb:not(.more)')[i]
    if el.is_visible():
     el.scroll_into_view_if_needed(); el.click(); pg.wait_for_timeout(400); chk('lebenslauf-%d' % i)
+  # 24.12.: deutsche Fassung muss deutsch sein (Text geändert, aber lang.js vergessen?)
+  must(pg.evaluate("""![...document.querySelectorAll('#g-bio p,#us .intro,#downloads .intro,#services p')].some(p=>/\\b(the|and|with|we)\\b/i.test(p.textContent))"""), 'englischer Text in der deutschen Fassung')
   # Projekt-Pop-ups
   pg.click('.tabA button[data-k="projects"]'); pg.wait_for_timeout(500)
   for b2 in pg.query_selector_all('#projects .more'):

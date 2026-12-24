@@ -116,6 +116,11 @@
  },
  {
   "art": "script",
+  "datei": "0295_bildtexte.js",
+  "tag": "<script>"
+ },
+ {
+  "art": "script",
   "datei": "0300_app.js",
   "tag": "<script>"
  },

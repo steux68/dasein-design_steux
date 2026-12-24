@@ -80,7 +80,7 @@
   /* the pop-up: a square card, the photo whole, date and one sentence; previous / next; a click beside it goes back */
   const vis=()=>tiles.filter(t=>!t.hidden);
   function show(t){ const v=vis(); cur=v.indexOf(t); const d=t.dataset;
-    body.innerHTML='<img src="'+d.img+'" alt=""><p class="d">'+d.when+'</p><p class="l">'+d.line+'</p>';
+    body.innerHTML='<img src="'+d.img+'" alt=""><p class="d">'+d.when+'</p><p class="l">'+d.line+'</p>'+'<p class="dwt">'+bildtext(d.img)+'</p>';
     document.getElementById('dwk').innerHTML='wonder <b>'+String(cur+1).padStart(2,'0')+'</b> / '+v.length; pop.hidden=false; }
   const step=k=>{ const v=vis(); show(v[(cur+k+v.length)%v.length]); };
   tiles.forEach(t=>t.addEventListener('click',()=>show(t)));

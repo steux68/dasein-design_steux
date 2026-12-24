@@ -215,9 +215,9 @@ dialog.lb[open] .lbp{animation:lbin .3s ease-out both}
 /* beside the photo: title, text, then the project details */
 .lbc{position:absolute;left:580px;top:75px;width:310px;height:390px;overflow-y:auto;scrollbar-width:thin}
 .lbt{margin:0;font:700 20px/1.15 Carlito,Calibri,sans-serif;color:#e30613}
-.lbtx{margin:12px 0 0;font:400 14px/1.4 Carlito,Calibri,sans-serif;color:#222;display:flex;flex-direction:column;gap:8px}
+.lbtx{margin:12px 0 0;min-height:80px;font:400 14px/1.4 Carlito,Calibri,sans-serif;color:#222;display:flex;flex-direction:column;gap:8px}
 .lbtx p{margin:0}
-.lbdt{margin:18px 0 0;padding-top:12px;border-top:calc(1px / (var(--s,1) * var(--dpr,1))) dotted #b8b8b8;display:grid;grid-template-columns:62px 1fr;gap:4px 10px;font:400 13px/1.4 Carlito,Calibri,sans-serif}
+.lbdt{margin:18px 0 0;padding-top:12px;border-top:calc(1px / (var(--s,1) * var(--dpr,1))) dotted #b8b8b8;display:grid;grid-template-columns:78px 1fr;gap:4px 8px;font:400 13px/1.4 Carlito,Calibri,sans-serif}
 .lbdt dt{color:#8a8a86;letter-spacing:.04em}
 .lbdt dd{margin:0;color:#222}
 /* photo strip of this project, for quick navigation */

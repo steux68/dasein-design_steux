@@ -28,14 +28,14 @@ var DE={
 "Archicad, AutoCAD, Revit & more":"Archicad, AutoCAD, Revit & mehr",
 "App & design © Steuart JM HARRISON (steux)":"App & Gestaltung © Steuart JM HARRISON (steux)",
 /* about us */
-"is a small architecture and design practice in Vienna, run as a partnership since 2003. We design homes, courtyards and interiors – and the furniture, exhibitions and graphics that go with them. We listen first, keep things simple and build for the people who will live with the result.":
-"ist ein kleines Architektur- und Designbüro in Wien, seit 2003 als Partnerschaft geführt. Wir planen Wohnungen, Höfe und Innenräume – und die Möbel, Ausstellungen und Grafik, die dazugehören. Wir hören zuerst zu, halten die Dinge einfach und bauen für die Menschen, die mit dem Ergebnis leben.",
-"Both partners studied at the Mackintosh School of Architecture in Glasgow and are registered architects in Austria (Ziviltechniker) and in the United Kingdom (ARB). Between them they have worked for practices in Vienna, London and Glasgow on everything from small conversions to large city buildings.":
-"Beide Partner haben an der Mackintosh School of Architecture in Glasgow studiert und sind als Architekten in Österreich (Ziviltechniker) und im Vereinigten Königreich (ARB) eingetragen. Gemeinsam haben sie in Büros in Wien, London und Glasgow gearbeitet – vom kleinen Umbau bis zum großen Stadtgebäude.",
-"Cuong Tran-Viet also studied at TU Wien and at the Bartlett in London, spent ten years with Aedas in London and nine with BEHF Architects in Vienna. Steuart Harrison taught design for fifteen years at TU Wien and for several years at New Design University St. Pölten.":
-"Cuong Tran-Viet hat außerdem an der TU Wien und an der Bartlett in London studiert und war zehn Jahre bei Aedas in London und neun Jahre bei BEHF Architects in Wien. Steuart Harrison hat fünfzehn Jahre lang Entwerfen an der TU Wien und mehrere Jahre an der New Design University St. Pölten unterrichtet.",
-"We work in German and English. The partners run every project themselves, from the first sketch to the last detail on site – for private clients, small businesses, communities and cultural institutions.":
-"Wir arbeiten auf Deutsch und Englisch. Die Partner betreuen jedes Projekt selbst, von der ersten Skizze bis zum letzten Detail auf der Baustelle – für private Bauherren, kleine Unternehmen, Gemeinden und Kulturinstitutionen.",
+"is an architecture and design practice in Vienna, run by Cuong Tran-Viet and Steuart J Mackenzie Harrison since 2003. We design homes, houses, courtyards and interiors, and furniture, exhibitions and graphics.":
+"ist ein Architektur- & Designbüro in Wien. Cuong Tran-Viet & Steuart J Mackenzie Harrison führen es seit 2003. Wir planen Wohnungen, Häuser, Höfe & Innenräume, dazu Möbel, Ausstellungen & Grafik.",
+"Both studied at the Mackintosh School of Architecture in Glasgow. Both are registered architects in Austria [Ziviltechniker] and in the United Kingdom [ARB].":
+"Beide haben an der Mackintosh School of Architecture in Glasgow studiert. Beide sind als Architekten eingetragen: in Österreich [Ziviltechniker] & in Großbritannien [ARB].",
+"Cuong Tran-Viet also studied at TU Wien and at the Bartlett in London. From 1999 to 2010 he worked for practices in London, among them Aedas, then until 2019 for BEHF Architects in Vienna. Steuart Harrison taught design at TU Wien from 2002 to 2017, and for several years at New Design University St. Pölten.":
+"Cuong Tran-Viet studierte auch an der TU Wien & an der Bartlett in London. Von 1999 bis 2010 arbeitete er in Londoner Büros, darunter Aedas, danach bis 2019 bei BEHF Architects in Wien. Steuart Harrison unterrichtete von 2002 bis 2017 Entwerfen an der TU Wien, dazu mehrere Jahre an der New Design University in St. Pölten.",
+"We work in German and English. We look after every project ourselves, from preliminary design to site supervision.":
+"Wir arbeiten auf Deutsch & Englisch. Jedes Projekt betreuen wir selbst, vom Vorentwurf bis zur Bauaufsicht.",
 "» Architect":"» Architekt",
 /* project titles */
 "dd - NEW LOGO & IDENTITY":"dd - NEUES LOGO & ERSCHEINUNGSBILD","SKI SLOPES IN SUMMER":"SKIPISTEN IM SOMMER",
@@ -60,10 +60,10 @@ var DE={
 "studio note":"Atelier-Notiz","DETAIL":"DETAIL",
 /* downloads & links */
 "INFORMATION FOR CLIENTS":"INFORMATION FÜR BAUHERREN","LINKS FOR CLIENTS":"LINKS FÜR BAUHERREN",
-"Building is a big step, and it helps to know what to expect. These short guides explain why it pays to work with an architect, how a project runs from first idea to finished building, what it costs and who takes part along the way. Have a look – then simply get in touch.":
-"Bauen ist ein großer Schritt, und es hilft zu wissen, was einen erwartet. Diese kurzen Leitfäden erklären, warum sich ein Architekt lohnt, wie ein Projekt von der ersten Idee bis zum fertigen Gebäude abläuft, was es kostet und wer dabei mitwirkt. Schauen Sie hinein – und melden Sie sich einfach.",
-"Useful addresses for anyone planning to build in Vienna or Austria: the chambers that register architects, the city offices for permits and building rules, and good places to see and learn more about architecture.":
-"Nützliche Adressen für alle, die in Wien oder Österreich bauen wollen: die Kammern, bei denen Architekten eingetragen sind, die städtischen Ämter für Genehmigungen und Bauvorschriften und gute Orte, um mehr über Architektur zu sehen und zu erfahren.",
+"Four short guides: why an architect, how a project runs, what building costs and who takes part.":
+"Vier kurze Leitfäden: warum ein Architekt, wie ein Projekt abläuft, was Bauen kostet & wer daran mitarbeitet.",
+"Addresses for anyone building in Vienna or Austria: chambers, authorities, standards and funding. Also places to see architecture.":
+"Adressen für alle, die in Wien oder Österreich bauen: Kammern, Behörden, Normen & Förderung. Dazu Orte, an denen man Architektur sehen kann.",
 "dd - Why use an Architect.pdf":"dd - Warum ein Architekt.pdf","dd - From Idea to Finish.pdf":"dd - Von der Idee zum Bau.pdf",
 "dd - Costs of Building.pdf":"dd - Was Bauen kostet.pdf","dd - Partners in the Process.pdf":"dd - Wer mitwirkt.pdf",
 "dd – Why use an Architect":"dd – Warum ein Architekt","dd – From Idea to Finish":"dd – Von der Idee zum Bau",

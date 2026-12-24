@@ -1,6 +1,6 @@
 # Gemeinsamer Design-Standard · DOCH!, PASSAGE, dasein-App
 
-**Stand 23.12.2026, abends.** Eine Datei, überall gleich: in den drei Repos & im Projekt „P97_DOCH!“. Wer etwas ändert, ändert alle vier Kopien. Hier steht nur, was **heute gilt**; Abgelöstes steht kurz ganz unten.
+**Stand 24.12.2026, abends.** Eine Datei, überall gleich: in den drei Repos & im Projekt „P97_DOCH!“. Wer etwas ändert, ändert alle vier Kopien. Hier steht nur, was **heute gilt**; Abgelöstes steht kurz ganz unten.
 
 Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Aussehen. Keine neue Farbe, Größe, Linie oder Abstand ohne Mock-up & Ja von Steuart.
 
@@ -69,9 +69,11 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - Beim Öffnen ist nichts markiert. Die rote Scroll-Anzeige gibt es nur noch in der Theorie.
 
 ## 10 · Seitenmenü „Übersicht“ (alle drei Apps)
-- **Lasche:** Neonstreifen vom Bildschirmrand bis zur Rahmenlinie, davor eine durchsichtig graue Spitze bis x = 16 px, 72 px hoch, Tippfläche 44 × 72. Antippen = auf. Kein Wischen am Rand. Lange drücken (0,45 s) = verschieben, Platz wird gemerkt. Nicht unter Pop-ups; rechts nicht auf der Titelseite.
-- **Menü:** Kopf wie Abschnitt 7, darunter das Logo („zur Titelseite“), dann die fünf Kapitel mit Punktlinien dazwischen. Keine Farben, kein Grau, kein Fortschritt. Kapitel 58 px, Zeilen 44 px, Textachse 54 px. Der erste Tipp klappt auf, immer nur ein Kapitel offen.
-- Teile: DOCH! `2560` / `2561`, PASSAGE `1119` / `1500`, dasein-App `0665` / `1010` (gleicher Motor, nur `…-inhalt.js` verschieden).
+- **Lasche:** Neonstreifen vom Bildschirmrand bis zur Rahmenlinie, davor eine durchsichtig graue Spitze bis x = 16 px, 72 px hoch, Tippfläche 44 × 72. Antippen = auf. Kein Wischen am Rand. Lange drücken (0,45 s) = verschieben, Platz wird gemerkt. Nicht unter Pop-ups; rechts nicht auf der Titelseite. DOCH!: auf der Titelseite steht daneben [Übersicht], mit den Farben von [Impressum].
+- **Menü DOCH! (seit 24.12.), ein kleines Nachschlagewerk:** Suchfeld & drei Reiter Inhalt · A–Z · Fragen. Fett = Name, grau = was darin steckt; jeder Name im Inhalt ist antippbar. Überall dieselbe Zeile: Name, darunter Beispielwörter, rechts ein Zeichen. Der erste Tipp klappt auf, nur eines offen, nur das Offene ist eine Karte. Verweise bleiben im Menü, Knöpfe & lange Pfeile führen auf die Seite. Farbe nur für Fall, Zeit & Artikel, kein Fortschritt. Eigenes Haus (Shadow DOM): Die Stile der App gelten dort nicht.
+- **Alphabet in A–Z (24.12.):** Buchstaben 22 px leicht (unter 720 px Bildschirmhöhe 16 px), Leiste 36 px breit bis unter die Reiter. Neonkreis 30 px (24 px) mit L4-Schatten um den Buchstaben, den man gerade liest (Leselinie: ein Drittel der Liste); er wandert beim Scrollen mit. Antippen oder mit dem Daumen fahren springt hin.
+- **Menü PASSAGE & dasein-App:** Kopf wie Abschnitt 7, darunter das Logo („zur Titelseite“), dann die fünf Kapitel mit Punktlinien dazwischen. Keine Farben, kein Grau, kein Fortschritt. Kapitel 58 px, Zeilen 44 px, Textachse 54 px. Der erste Tipp klappt auf, immer nur ein Kapitel offen.
+- Teile: DOCH! `2560` / `2561` (Daten) & `2610` / `2611`; dieselben Beispielwörter auf der Grammatik-Seite `2612` / `2613`, PASSAGE `1119` / `1500`, dasein-App `0665` / `1010` (gleicher Motor, nur `…-inhalt.js` verschieden).
 
 ## 11 · Knöpfe, Reiter, Pfeile
 - **Reiter & Auswahl:** 32 px, #ebebeb, 14 px, aktiv L4. Reiter sind Schieber: antippen oder ziehen. Darunter immer 12 px, nichts springt.
@@ -84,7 +86,8 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - Tippfläche mindestens 44 × 44 px; eine unsichtbare Fläche wächst nur in leeren Platz.
 
 ## 12 · Übungsseiten
-- **Feste Plätze:** 1 Titel & Schieber · 2 gepunkteter Kasten (was ist gewählt) · 3 Satz mit zwei Pfeilen · 4 rotes Etikett, rechts höchstens ein Knopf · 5 Inhalt, dann Erklärzeilen. Pfeilmitte DOCH! 211 px, PASSAGE 239 px (R1–R6 Spiel 401 px, weil das Bild oben steht).
+- **Feste Plätze:** 1 Titel & Schieber · 2 gepunkteter Kasten (was ist gewählt) · 3 Satz mit zwei Pfeilen · 4 rotes Etikett, rechts höchstens ein Knopf · 5 Inhalt, dann Erklärzeilen. Pfeilmitte DOCH! 211 px, PASSAGE 239 px (Ausnahme Viereck, nächster Punkt).
+- **Viereck (PASSAGE, 24.12.):** steht in Lernen, Spiel, Figuren & Figuren-Spiel immer **oben**, Oberkante überall auf derselben Linie (y 152). Es ist **so groß, wie der längste Text darunter es zulässt**, nie unter 160 px, & ändert sich beim Blättern nicht. Lernen & Spiel sind gleich groß, Figuren & Figuren-Spiel auch. Buchstaben 14 px, X 12 px. Teile `1390_bild-oben.css`, `1391_viereck-mass.js`; `tests/rundgang.py` misst nach.
 - **Vorbild ist DOCH! „Sehen“.** Dort steht die Tabelle still.
 - **Spiel:** Kasten Fragen · Modus · Punkte. Antworten als Punktlinien-Zeilen. Danach Warum (mit „Regel →“), Stand. Es heißt überall „Spiel“, nicht „Quiz“.
 - **Farbe erst nach der Antwort.** Der Farbschlüssel steht rechts neben „Antworten“ & zeigt nur die Farben dieses Satzes, mit den Wörtern aus dem Satz.
@@ -115,7 +118,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - **Desktop-Website:** eigenes Figma-Layout; alte Linien, blasse Kapitelbänder & alter Schalter. Nur auf Wunsch angleichen.
 
 ## 16 · Zurückgehen
-Branches: `vor-ein-kopf`, `vor-seitenmenue` (alle drei), `vor-kapitelwechsel` (DOCH!, PASSAGE), `archiv-2026-12-22-vor-frisch`, `archiv-2026-12-15-vor-randlos`, `vor-ziel` (DOCH!). Feine Linien: `FILIGRAN = False`. Leichte Schrift: `LEICHT = false`. Sonst den Teil aus `teile.json` nehmen, Version erhöhen, neu bauen.
+Branches: `vor-ein-kopf`, `vor-seitenmenue` (alle drei), `vor-kapitelwechsel` (DOCH!, PASSAGE), `vor-viereck-oben` (PASSAGE), `archiv-2026-12-22-vor-frisch`, `archiv-2026-12-15-vor-randlos`, `vor-ziel` (DOCH!). Feine Linien: `FILIGRAN = False`. Leichte Schrift: `LEICHT = false`. Sonst den Teil aus `teile.json` nehmen, Version erhöhen, neu bauen.
 
 ## 17 · Abgelöst (nicht mehr bauen)
-Kapitelband in Farbe (14.12.) · Kapitelkästen mit Schatten «Ohne Seiten» (14.12.) · Schatten F unter der Punktlinie (19.12.) · Abschlusskanten (16.12.) · Seitenrand 18 px · dunkler Strich unter Aktivem · roter Schalterknopf · „Was DOCH bietet“ · Seitenmenü mit Farbbalken · Kopf 66 px mit gestrichelter Linie · graue & farbige Pop-up-Leisten (23.12.).
+Kapitelband in Farbe (14.12.) · Kapitelkästen mit Schatten «Ohne Seiten» (14.12.) · Schatten F unter der Punktlinie (19.12.) · Abschlusskanten (16.12.) · Seitenrand 18 px · dunkler Strich unter Aktivem · roter Schalterknopf · „Was DOCH bietet“ · Seitenmenü mit Farbbalken · Kopf 66 px mit gestrichelter Linie · graue & farbige Pop-up-Leisten (23.12.) · Viereck in Lernen unten, im Spiel fest 230 px (24.12.).

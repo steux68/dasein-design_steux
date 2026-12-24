@@ -87,7 +87,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 
 ## 12 · Übungsseiten
 - **Feste Plätze:** 1 Titel & Schieber · 2 gepunkteter Kasten (was ist gewählt) · 3 Satz mit zwei Pfeilen · 4 rotes Etikett, rechts höchstens ein Knopf · 5 Inhalt, dann Erklärzeilen. Pfeilmitte DOCH! 211 px, PASSAGE 239 px (Ausnahme Viereck, nächster Punkt).
-- **Viereck (PASSAGE, 24.12.):** steht in Lernen, Spiel, Figuren & Figuren-Spiel immer **oben**, Oberkante überall auf derselben Linie (y 152). Es ist **so groß, wie der längste Text darunter es zulässt**, nie unter 160 px, & ändert sich beim Blättern nicht. Lernen & Spiel sind gleich groß, Figuren & Figuren-Spiel auch. Buchstaben 14 px, X 12 px. Teile `1390_bild-oben.css`, `1391_viereck-mass.js`; `tests/rundgang.py` misst nach.
+- **Viereck (PASSAGE, 24.12.):** steht in Lernen, Spiel, Figuren & Figuren-Spiel immer **oben** (Oberkante y 152) & ist in allen vier **genau gleich groß**. Der Text richtet sich nach dem Viereck, nicht umgekehrt: Er hat überall denselben Platz (293 px, `--vtxt`), auch der längste muss hineinpassen. Passt er nicht, wird er gekürzt; Bedingungen („nur, wenn …“) bleiben ganz stehen. Nummer, Knöpfe, Antworten & Stand haben auf jeder Karte denselben Platz. Figuren-Spiel: Nach der Antwort steht die Erklärung am Platz der Frage. Buchstaben 14 px, X 12 px. Teile `1390_bild-oben.css`, `1391_viereck-mass.js`; `tests/rundgang.py` misst nach.
 - **Vorbild ist DOCH! „Sehen“.** Dort steht die Tabelle still.
 - **Spiel:** Kasten Fragen · Modus · Punkte. Antworten als Punktlinien-Zeilen. Danach Warum (mit „Regel →“), Stand. Es heißt überall „Spiel“, nicht „Quiz“.
 - **Farbe erst nach der Antwort.** Der Farbschlüssel steht rechts neben „Antworten“ & zeigt nur die Farben dieses Satzes, mit den Wörtern aus dem Satz.
@@ -118,7 +118,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - **Desktop-Website:** eigenes Figma-Layout; alte Linien, blasse Kapitelbänder & alter Schalter. Nur auf Wunsch angleichen.
 
 ## 16 · Zurückgehen
-Branches: `vor-ein-kopf`, `vor-seitenmenue` (alle drei), `vor-kapitelwechsel` (DOCH!, PASSAGE), `vor-viereck-oben` (PASSAGE), `archiv-2026-12-22-vor-frisch`, `archiv-2026-12-15-vor-randlos`, `vor-ziel` (DOCH!). Feine Linien: `FILIGRAN = False`. Leichte Schrift: `LEICHT = false`. Sonst den Teil aus `teile.json` nehmen, Version erhöhen, neu bauen.
+Branches: `vor-ein-kopf`, `vor-seitenmenue` (alle drei), `vor-kapitelwechsel` (DOCH!, PASSAGE), `vor-viereck-oben` & `vor-viereck-gleich` (PASSAGE), `archiv-2026-12-22-vor-frisch`, `archiv-2026-12-15-vor-randlos`, `vor-ziel` (DOCH!). Feine Linien: `FILIGRAN = False`. Leichte Schrift: `LEICHT = false`. Sonst den Teil aus `teile.json` nehmen, Version erhöhen, neu bauen.
 
 ## 17 · Abgelöst (nicht mehr bauen)
-Kapitelband in Farbe (14.12.) · Kapitelkästen mit Schatten «Ohne Seiten» (14.12.) · Schatten F unter der Punktlinie (19.12.) · Abschlusskanten (16.12.) · Seitenrand 18 px · dunkler Strich unter Aktivem · roter Schalterknopf · „Was DOCH bietet“ · Seitenmenü mit Farbbalken · Kopf 66 px mit gestrichelter Linie · graue & farbige Pop-up-Leisten (23.12.) · Viereck in Lernen unten, im Spiel fest 230 px (24.12.).
+Kapitelband in Farbe (14.12.) · Kapitelkästen mit Schatten «Ohne Seiten» (14.12.) · Schatten F unter der Punktlinie (19.12.) · Abschlusskanten (16.12.) · Seitenrand 18 px · dunkler Strich unter Aktivem · roter Schalterknopf · „Was DOCH bietet“ · Seitenmenü mit Farbbalken · Kopf 66 px mit gestrichelter Linie · graue & farbige Pop-up-Leisten (23.12.) · Viereck in Lernen unten, im Spiel fest 230 px, in Theorie kleiner (24.12.).

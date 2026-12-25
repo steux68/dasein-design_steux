@@ -12,3 +12,6 @@ html body .wsw .tg b:not(#z0):not(#z1)::after{inset:-7px!important;border:1.5px 
 html.gseen body .wsw .tg b:not(#z0):not(#z1)::after{animation:none!important;opacity:0!important}
 /* Leistungen: die Zeichen-Fläche beginnt so tief unter dem Titel wie die Schrift der anderen Kapitel */
 html body h2.secH[data-t=services]:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23){margin-bottom:18px!important}
+
+/* 25.12.: mit der Tab-Leiste gibt es keine halben Balken; ihr weißer Untergrund blieb beim Start stehen & verdeckte „kontakt“ auf niedrigen Bildschirmen */
+html body.tabs .sback{display:none!important}

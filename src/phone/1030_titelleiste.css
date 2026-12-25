@@ -1,0 +1,14 @@
+/* 25.12.2026 (Steuart): Titelleiste der Startseite, ein Maß für alle drei Apps: Logo ab x 16, Linie y 65, Schalter x 281 / y 34. */
+html body.tabs header:not(#z0):not(#z1):not(#z2):not(#z3){padding-left:16px!important;padding-right:16px!important;border-bottom:1px solid transparent!important;border-image:none!important;background:#fff!important}
+html body.tabs header:not(#z0):not(#z1):not(#z2):not(#z3)::after{display:block!important;content:""!important;left:0!important;right:0!important;top:auto!important;bottom:.25px!important;height:.75px!important;opacity:.35!important;background:repeating-linear-gradient(to right,#8a8a86 0 4px,transparent 4px 7px)!important}
+html body #wsw .wo:not(#z0):not(#z1){box-sizing:border-box;width:45px}
+html body header #ddlang:not(#z0):not(#z1){right:12px!important}
+html body header #ddlang button[data-l="en"]:not(#z0)::after{right:-12px!important}
+/* Wunder-Seite: gleiche Kante wie das Logo */
+html body .wonder:not(#z0):not(#z1){padding-left:16px!important;padding-right:16px!important}
+@keyframes dsRing{0%{transform:scale(.55);opacity:.95}100%{transform:scale(1.7);opacity:0}}
+html body .wsw .tg b:not(#z0):not(#z1)::after{inset:-7px!important;border:1.5px solid rgba(227,6,19,.5)!important;animation:dsRing 2.4s ease-out infinite}
+@media (prefers-reduced-motion:reduce){html body .wsw .tg b:not(#z0):not(#z1)::after{animation:none;opacity:.5}}
+html.gseen body .wsw .tg b:not(#z0):not(#z1)::after{animation:none!important;opacity:0!important}
+/* Leistungen: die Zeichen-Fläche beginnt so tief unter dem Titel wie die Schrift der anderen Kapitel */
+html body h2.secH[data-t=services]:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23){margin-bottom:18px!important}

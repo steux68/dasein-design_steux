@@ -2,7 +2,7 @@
 (function(){
  try{
   if(window.top!==window.self){document.addEventListener('DOMContentLoaded',function(){var a=document.querySelector('a.todesk[href*="index.html"]');if(a)a.target='_top';});return;}
-  if(Math.min(innerWidth,innerHeight)<=600)return;
+  if(Math.min(innerWidth,innerHeight)<=600||Math.min(screen.width,screen.height)<=600)return;
   document.documentElement.style.visibility='hidden';
   location.replace('rahmen.html'+location.search+location.hash);
  }catch(e){}

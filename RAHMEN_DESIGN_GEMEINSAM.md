@@ -1,6 +1,6 @@
 # Gemeinsamer Design-Standard · DOCH!, PASSAGE, dasein-App
 
-**Stand 24.12.2026, abends.** Eine Datei, überall gleich: in den drei Repos & im Projekt „P97_DOCH!“. Wer etwas ändert, ändert alle vier Kopien. Hier steht nur, was **heute gilt**; Abgelöstes steht kurz ganz unten.
+**Stand 25.12.2026, nachts.** Eine Datei, überall gleich: in den drei Repos & im Projekt „P97_DOCH!“. Wer etwas ändert, ändert alle vier Kopien. Hier steht nur, was **heute gilt**; Abgelöstes steht kurz ganz unten.
 
 Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Aussehen. Keine neue Farbe, Größe, Linie oder Abstand ohne Mock-up & Ja von Steuart.
 
@@ -28,6 +28,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - Zwischen zwei Kapiteln: Inhalt → Linie **12 px**, Linie → Titelschrift **28–30 px**, Titel → Text **12 px** (23.12. abends). Die festen Banner behalten ihre 18 px.
 - Unter dem Kopf: **12 px** von der unteren Punktlinie bis zum Inhalt, auf jeder Seite; die Reiter stehen überall gleich hoch.
 - Zwei Spalten: `repeat(2,minmax(0,1fr))`; lange Wörter umbrechen.
+- PASSAGE Link-Kacheln (25.12.2026): flach, 2 Spalten, mind. 72 px; Zeichen 36 px links, Name 14 px & Zusatz 12 px rechts. Ersetzt die Quadrate. Teil `1570_links-flach.css`.
 
 ## 5 · Linien
 | | Aussehen | Bedeutung |
@@ -53,6 +54,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - Startkarte DOCH!: das wandernde Rot ist eine gewollte Ausnahme (`2460_rot-wandert.css`).
 
 ## 7 · Kopf
+- **Startseiten, ein Maß (25.12.):** Logo beginnt bei x 16, Linie unter dem Kopf y 65 (0,75 px gestrichelt), Schalter x 281 / y 34 bei 384 px, rechtes Wort 45 px breit (kein Springen), DE | EN auf derselben Kante. Der Ring um den gelben Knopf ist klein & hört nach dem ersten Tipp auf. DOCH!-Logo 40,75 px hoch. Teile: DOCH! `2620` / `2621`, PASSAGE `1580`, dasein-App `1030` / `1031`.
 - **Startseiten:** Logo links, Schalter rechts: 38 × 20 px, weiß, Rand 1 px #3a3c37, gelber Knopf, in beiden Stellungen gleich; aktives Wort fett. Studieren / Staunen · Wissen / Wunder · Werk / Wunder.
 - **Alle anderen Seiten, Pop-ups, Seitenmenü & PASSAGE-Einzelseiten:** weißer Streifen 32 px (y 12–44) zwischen **zwei Punktlinien**, Quadrat 32 px mit Schatten bei 8 / 12 px (← zurück, × schließen, links), roter Titel bei x = 52, 14 px fett, Großbuchstaben, Sperrung .12em. In PASSAGE endet die obere Linie vor DE | EN. Teile: DOCH! `2570`, PASSAGE `1510`, dasein-App `1020`.
 - **PASSAGE-Einzelseiten** (Gangarten, Skala, Reitsprache, Rassen): `einzelseite.js` / `.css` sind gebaut. Nach Änderungen am Seitenmenü `python3 src/einzelseite_inhalt.py`, dann `python3 src/einzelseite_bauen.py`. `theorie.html` leitet nur weiter.
@@ -118,7 +120,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - **Desktop-Website:** eigenes Figma-Layout; alte Linien, blasse Kapitelbänder & alter Schalter. Nur auf Wunsch angleichen.
 
 ## 16 · Zurückgehen
-Branches: `vor-ein-kopf`, `vor-seitenmenue` (alle drei), `vor-kapitelwechsel` (DOCH!, PASSAGE), `vor-viereck-oben` & `vor-viereck-gleich` (PASSAGE), `archiv-2026-12-22-vor-frisch`, `archiv-2026-12-15-vor-randlos`, `vor-ziel` (DOCH!). Feine Linien: `FILIGRAN = False`. Leichte Schrift: `LEICHT = false`. Sonst den Teil aus `teile.json` nehmen, Version erhöhen, neu bauen.
+Branches: `vor-angleich-25-12` (alle drei), `vor-ein-kopf`, `vor-seitenmenue` (alle drei), `vor-kapitelwechsel` (DOCH!, PASSAGE), `vor-viereck-oben` & `vor-viereck-gleich` (PASSAGE), `archiv-2026-12-22-vor-frisch`, `archiv-2026-12-15-vor-randlos`, `vor-ziel` (DOCH!). Feine Linien: `FILIGRAN = False`. Leichte Schrift: `LEICHT = false`. Sonst den Teil aus `teile.json` nehmen, Version erhöhen, neu bauen.
 
 ## 17 · Abgelöst (nicht mehr bauen)
 Kapitelband in Farbe (14.12.) · Kapitelkästen mit Schatten «Ohne Seiten» (14.12.) · Schatten F unter der Punktlinie (19.12.) · Abschlusskanten (16.12.) · Seitenrand 18 px · dunkler Strich unter Aktivem · roter Schalterknopf · „Was DOCH bietet“ · Seitenmenü mit Farbbalken · Kopf 66 px mit gestrichelter Linie · graue & farbige Pop-up-Leisten (23.12.) · Viereck in Lernen unten, im Spiel fest 230 px, in Theorie kleiner (24.12.).

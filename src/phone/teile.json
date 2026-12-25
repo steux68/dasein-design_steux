@@ -410,6 +410,16 @@
   "datei": "1020_ein-kopf.css"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"titelleiste-css\">",
+  "datei": "1030_titelleiste.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"titelleiste-js\">",
+  "datei": "1031_titelleiste.js"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

@@ -608,7 +608,7 @@ html body .hb.on[data-i] b{padding-left:8px}
 <style id="legal-uni">.legal h4{margin:16px 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e30613;line-height:1.3}.legal p:not(.lab),.legal .lp{font-size:14px;line-height:1.4;color:#555}.legal .lab{color:#e30613;font-size:12px}.legal b{color:#222}.legal a{color:#1a5fd0}.legal .todo{color:#e30613}</style>
 <style id="menue-linien-css">.pbar.hb[data-pc]{background-image:none!important}.pbar.hb[data-pc]::before,.pbar.hb[data-pc]::after{display:none!important}</style>
 <style id="header-einheit-css">header{padding-top:8px!important;padding-bottom:0!important}.row1{height:54px!important}.logo{height:38px!important;gap:calc(2.41vw - .7px)!important}.logo img{width:calc(9.07vw - 2.6px)!important;height:calc(9.07vw - 2.6px)!important}.logo span{font-size:calc(8.16vw - 2.35px)!important}</style>
-<script src="common.js?v=20261225201152"></script>
+<script src="common.js?v=20261227000128"></script>
 <style id="audit-rest">#wpop{z-index:50}:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}</style>
 <style>/* photos are harder to copy (24 Oct): no dragging, no selecting, no long-press "save image" on phones */
 img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -1173,6 +1173,18 @@ html body h2.secH[data-t=services]:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):
 /* 25.12.: mit der Tab-Leiste gibt es keine halben Balken; ihr weißer Untergrund blieb beim Start stehen & verdeckte „kontakt“ auf niedrigen Bildschirmen */
 html body.tabs .sback{display:none!important}
 </style>
+<style id="menue-knopf-css">/* 26.12.2026 (Steuart): runder, durchsichtiger Menü-Knopf statt Lasche. Die Titelseite bleibt wie sie ist. Gleich in DOCH!, PASSAGE & dasein-App. */
+#bmG:not(.titel){width:44px!important;height:44px!important;border-radius:50%!important;background:rgba(205,255,62,.55)!important;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.14)!important;transition:top .3s ease,left .3s ease,opacity .25s,transform .25s!important}
+#bmG:not(.titel) svg{left:0!important;right:auto!important;top:0!important;width:44px!important;height:44px!important;transform:none!important}
+#bmG:not(.titel):not(.rechts) svg{transform:scaleX(-1)!important}
+#bmG:not(.titel) svg,#bmG:not(.titel) .bmn{opacity:1}
+#bmG:not(.titel) .bmn{display:none}
+#bmG svg.kn path{fill:none;stroke:#1a1a1a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#bmG.titel svg.kn,#bmG:not(.titel) svg:not(.kn){display:none}
+#bmG.voll{opacity:.5}
+#bmG.hoch{background:#cdff3e!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){#bmG:not(.titel){transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -1214,8 +1226,8 @@ window.BT={
 "p-paper-shreds.webp":["Papierschnitzel auf einer Unterlage voll alter Farbe. Der Abfall einer Arbeit, vielleicht der Anfang der nächsten.", "Paper shreds on a mat covered in old paint. The waste of one work, perhaps the start of the next."],
 "p-straw-drawing.webp":["Halme, Späne, lose Enden. Auf dem weißen Blatt verlieren sie ihr Gewicht. Unten schiebt sich ein Rand ins Bild.", "Straws, slivers, loose ends. On the white sheet they lose their weight. Below, an edge slides into view."],
 "p-coffee-stain.webp":["Verschütteter Kaffee, getrocknet. An den Rändern ist er am dunkelsten. Aus der Nähe eine Küste.", "Spilled coffee, dried. It is darkest at the edges. Up close, a coastline."],
-"p-coffee-stain-paper.webp":["Derselbe Fleck, gedreht. Alles um ihn ist nur Umriss: ein Koffer, ein Knie. Das Zufällige ist hier das Genaueste.", "The same stain, turned. Everything around it is outline: a case, a knee. The accident is the most precise thing here."],
-"p-spiky-drawing.webp":["Schwarze Splitter, dicht gepackt, nach außen spitz. Die Löcher in der Mitte sind das Ruhigste daran.", "Black splinters, tightly packed, sharp towards the outside. The holes in the middle are the calmest part."],
+"p-coffee-stain-paper.webp":["Derselbe Fleck, gedreht. Alles um ihn ist nur Umriss: ein Koffer, ein Knie. Das Zufällige ist hier das Genaueste. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "The same stain, turned. Everything around it is outline: a case, a knee. The accident is the most precise thing here. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
+"p-spiky-drawing.webp":["Schwarze Splitter, dicht gepackt, nach außen spitz. Die Löcher in der Mitte sind das Ruhigste daran. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "Black splinters, tightly packed, sharp towards the outside. The holes in the middle are the calmest part. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
 "p-tower-drawing-frame.webp":["Viele Linien, ein Turm. Die dicke unten ist der Boden. Oben wird das Blatt zu klein.", "Many lines, one tower. The thick one below is the ground. At the top, the sheet runs out."],
 "p-tower-drawing-up.webp":["Links oben steht „up“, mit einem Pfeil. Bei diesem Turm ist der Hinweis nützlich.", "Top left it says “up”, with an arrow. With this tower the advice is useful."],
 "p-tower-drawing-grey.webp":["Derselbe Turm, ins Graue gezogen. Je dunkler der Rand, desto heller die Mitte.", "The same tower, drawn into grey. The darker the edge, the brighter the middle."],
@@ -1241,25 +1253,25 @@ window.BT={
 "p-plan-vertical.webp":["Ein Grundriss wie ein Wirbeltier. In der Mitte die Treppe, an den Seiten die Glieder.", "A plan like a vertebrate. The stair in the middle, the limbs at the sides."],
 "p-plan-horizontal.webp":["Ein Tier, auf die Seite gelegt. Es hat zwei Köpfe oder keinen.", "An animal laid on its side. It has two heads, or none."],
 "p-overlay-drawing-render.webp":["Eine Zeichnung liegt auf einem fertigen Bild. Man sieht, was das Bild verstanden hat & was nicht.", "A drawing lies over a finished image. One sees what the image understood, and what it did not."],
-"p-map-decon-cluster.webp":["Rechts das Raster, in der Mitte die Unruhe, ringsum der Fluss. In jeder Stadt gibt es beides.", "The grid on the right, unrest in the middle, the river around both. Every city has the two."],
+"p-map-decon-cluster.webp":["Rechts das Raster, in der Mitte die Unruhe, ringsum der Fluss. In jeder Stadt gibt es beides. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "The grid on the right, unrest in the middle, the river around both. Every city has the two. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
 "p-map-river-grid.webp":["Waagrechte Linien wie auf einem Notenblatt. Eine Figur geht quer hindurch, einen Fuß im See.", "Horizontal lines, as on sheet music. A figure crosses them, one foot in the lake."],
 "p-map-river-blocks.webp":["Der Fluss macht eine Schleife, die Häuser bleiben, wo sie sind. Unten liegt etwas in einem Rahmen, als wäre es angekommen.", "The river makes a loop, the houses stay where they are. At the bottom something lies in a frame, as if it had arrived."],
 "p-folded-houses.webp":["Kleine Häuser, im Kreis gestellt. Ihre Schatten zeigen alle in eine Richtung. Im Modell ist es später Nachmittag.", "Small houses, set in a circle. Their shadows all point one way. In the model it is late afternoon."],
 "p-drawing-cranes.webp":["Zwei Lagen, dazwischen ein Netz aus Linien. Oben zwei Arme wie Kräne, im Gleichgewicht.", "Two layers with a net of lines between them. Above, two arms like cranes, in balance."],
-"p-render-concrete-tower.webp":["Beton, Rost, ein Schlepper im Hafen. Nichts an diesem Turm ist neu. Darum glaubt man ihm.", "Concrete, rust, a tug in the harbour. Nothing about this tower is new. That is why one believes it."],
-"p-render-crystal-street.webp":["Eine Gasse aus gefaltetem Glas. Am Ende ein grüner Hügel, sehr klein. Auf ihn geht alles zu.", "A street of folded glass. At its end a green hill, very small. Everything moves towards it."],
+"p-render-concrete-tower.webp":["Beton, Rost, ein Schlepper im Hafen. Nichts an diesem Turm ist neu. Darum glaubt man ihm. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "Concrete, rust, a tug in the harbour. Nothing about this tower is new. That is why one believes it. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
+"p-render-crystal-street.webp":["Eine Gasse aus gefaltetem Glas. Am Ende ein grüner Hügel, sehr klein. Auf ihn geht alles zu. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "A street of folded glass. At its end a green hill, very small. Everything moves towards it. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
 "p-render-glass-dock.webp":["Eine Blüte aus Glas, am Wasser aufgeschnitten. Die Stufen führen bis hinein.", "A flower of glass, cut open at the water. The steps lead all the way in."],
-"p-render-spiky-tower.webp":["Ein Turm aus Splittern zwischen alten Zinshäusern. Sie waren zuerst da.", "A tower of splinters among old tenements. They were there first."],
-"p-render-twin-towers.webp":["Türme unter einer Autobahn. Der Schatten der Straße legt einen Bogen auf den Boden, die ruhigste Form im Bild.", "Towers beneath a motorway. The road’s shadow lays a curve on the ground, the calmest form in the picture."],
-"p-render-crystal.webp":["Zwischen zwei Ruinen ein Kristall. Er wirkt, als könnte er jederzeit weiterziehen.", "A crystal between two ruins. It looks as though it could move on at any time."],
-"p-render-three-towers.webp":["Drei Türme am Fluss. Zwei tragen Stacheln, der mittlere hat es aufgegeben.", "Three towers by the river. Two wear spikes, the middle one has given it up."],
-"p-render-x-towers.webp":["Drei Häuser auf je zwei Beinen. Der Kopf ist schwerer als der Fuß.", "Three houses, each on two legs. The head is heavier than the foot."],
-"p-render-towers-blue.webp":["Vier Türme über dem Hafen. Sie tragen ihre Köpfe weit vorne, wie Leute, die zuhören.", "Four towers above the port. They carry their heads well forward, like people listening."],
-"p-render-spiky-harbour.webp":["Dämmerung. Im stachligen Haus brennt Licht, hinter jedem Fenster ein gewöhnlicher Abend.", "Dusk. There are lights on in the spiked house, behind each window an ordinary evening."],
-"p-render-three-pink.webp":["Der Himmel wird rosa, die Häuser werden grau. In einigen Geschossen ist noch jemand.", "The sky turns pink, the houses turn grey. On a few floors someone is still there."],
-"p-render-three-hazy.webp":["Dieselben Häuser bei Tag. Ohne das Abendlicht müssen sie für sich selbst stehen.", "The same houses by day. Without the evening light they have to stand for themselves."],
-"p-render-motorway-loop.webp":["Ein Haus wie ein Flugzeug, das bleibt. Die Straße biegt um es herum.", "A house like an aircraft that stays. The road bends around it."],
-"p-render-harbour-bridge.webp":["Container, Kräne, eine Brücke, dahinter die Stadt. Von hier ist das Fremde nur ein Umriss unter vielen.", "Containers, cranes, a bridge, the city behind. From here the strange thing is one outline among many."],
+"p-render-spiky-tower.webp":["Ein Turm aus Splittern zwischen alten Zinshäusern. Sie waren zuerst da. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "A tower of splinters among old tenements. They were there first. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
+"p-render-twin-towers.webp":["Türme unter einer Autobahn. Der Schatten der Straße legt einen Bogen auf den Boden, die ruhigste Form im Bild. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "Towers beneath a motorway. The road’s shadow lays a curve on the ground, the calmest form in the picture. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
+"p-render-crystal.webp":["Zwischen zwei Ruinen ein Kristall. Er wirkt, als könnte er jederzeit weiterziehen. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "A crystal between two ruins. It looks as though it could move on at any time. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
+"p-render-three-towers.webp":["Drei Türme am Fluss. Zwei tragen Stacheln, der mittlere hat es aufgegeben. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "Three towers by the river. Two wear spikes, the middle one has given it up. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
+"p-render-x-towers.webp":["Drei Häuser auf je zwei Beinen. Der Kopf ist schwerer als der Fuß. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "Three houses, each on two legs. The head is heavier than the foot. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
+"p-render-towers-blue.webp":["Vier Türme über dem Hafen. Sie tragen ihre Köpfe weit vorne, wie Leute, die zuhören. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "Four towers above the port. They carry their heads well forward, like people listening. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
+"p-render-spiky-harbour.webp":["Dämmerung. Im stachligen Haus brennt Licht, hinter jedem Fenster ein gewöhnlicher Abend. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "Dusk. There are lights on in the spiked house, behind each window an ordinary evening. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
+"p-render-three-pink.webp":["Der Himmel wird rosa, die Häuser werden grau. In einigen Geschossen ist noch jemand. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "The sky turns pink, the houses turn grey. On a few floors someone is still there. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
+"p-render-three-hazy.webp":["Dieselben Häuser bei Tag. Ohne das Abendlicht müssen sie für sich selbst stehen. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "The same houses by day. Without the evening light they have to stand for themselves. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
+"p-render-motorway-loop.webp":["Ein Haus wie ein Flugzeug, das bleibt. Die Straße biegt um es herum. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "A house like an aircraft that stays. The road bends around it. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
+"p-render-harbour-bridge.webp":["Container, Kräne, eine Brücke, dahinter die Stadt. Von hier ist das Fremde nur ein Umriss unter vielen. Bild nach Handskizzen von Steuart J. Mackenzie Harrison, mit KI bearbeitet.", "Containers, cranes, a bridge, the city behind. From here the strange thing is one outline among many. Image created from hand-drawn sketches by Steuart J. Mackenzie Harrison & manipulated with AI."],
 "p-streaks-white-blue.webp":["Zwei Lichter ziehen senkrecht nach oben, gegen die Straße. Eine Hand hat sich bewegt, mehr war es nicht.", "Two lights rise upright, against the road. A hand moved, nothing more."],
 "p-streaks-green-yellow.webp":["Grün & Gelb brechen aus einem Punkt. Das Auto fährt, der Himmel hält still.", "Green and yellow break from a single point. The car moves, the sky holds still."],
 "p-streaks-orange.webp":["Lichter, die beinahe Buchstaben sind. Man fährt darauf zu & kann sie nicht lesen.", "Lights that are almost letters. One drives towards them and cannot read them."],
@@ -1645,7 +1657,7 @@ function noMap(){ const w=document.querySelector('.mapw'); if(!w||w.classList.co
 (function(){ const ph=e=>{ const im=e.target.closest&&e.target.closest('img'); return im&&!im.closest('a[href^="http"]'); };
   document.addEventListener('contextmenu',e=>{ if(ph(e)) e.preventDefault(); },true);
   document.addEventListener('dragstart',e=>{ if(e.target.closest&&e.target.closest('img')) e.preventDefault(); },true); })();</script>
-<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261225201152"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
+<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261227000128"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
 <script id="ticks-js">(function(){var q=function(s){return document.querySelector(s)};
 function vis(e){return e&&e.offsetParent!==null&&e.getBoundingClientRect().height>0;}
 function place(){var t=q('.tk.t'),b=q('.tk.b'),m=q('.tk.m');if(!t||!b||document.body.classList.contains('tabs'))return;
@@ -1693,7 +1705,7 @@ document.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(
 setTimeout(check,300);
 })();</script>
 <script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script>
-<script src="../lang.js?v=20261225201152"></script>
+<script src="../lang.js?v=20261227000128"></script>
 <script id="morebar-js">(function(){document.querySelectorAll('.more.mbar').forEach(function(b){var g=document.getElementById(b.dataset.g),n=b.querySelector('.mn');if(g&&n)n.textContent='('+g.children.length+')';});})();</script>
 <script id="look-js">(function(){var z=document.querySelector(".mz");if(!z||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){document.body.classList.toggle("mzv",e[0].isIntersecting);},{threshold:0}).observe(z);})();</script>
 <script id="seitenmenue-ebene-js">/* Seitenmenü: oberste Ebene der Zurück-Taste. Muss vor allen anderen AppBack.add() stehen. */
@@ -2026,7 +2038,7 @@ let kl=0,kl2=0;
  G.addEventListener("keydown",e=>{const d={ArrowUp:-.05,ArrowDown:.05}[e.key];if(d)ort.y=Math.min(1,Math.max(0,ort.y+d));else if(e.key==="ArrowLeft")ort.s="l";else if(e.key==="ArrowRight")ort.s="r";else return;e.preventDefault();platz();merken();});}
 G.addEventListener("click",()=>{if(Date.now()-kl2>350)oeffne();});
 /* ---------- Lasche immer da, nur nicht unter Pop-ups; rechts auch nicht auf der Titelseite (Impressum) ---------- */
-function griff(){G.classList.toggle("weg",auf||A.popup()||(ort.s==="r"&&A.titel()));}
+function griff(){G.classList.toggle("titel",!!A.titel());G.classList.toggle("weg",auf||A.popup()||(ort.s==="r"&&A.titel()));}
 platz();addEventListener("resize",platz);griff();setInterval(griff,300);
 };
 </script>
@@ -2057,6 +2069,45 @@ seitenMenue({name:"dasein-design",merk:"dd_menue_ort",start:()=>document.querySe
 </script>
 <script id="titelleiste-js">try{if(localStorage.getItem("dd_gal"))document.documentElement.classList.add("gseen")}catch(e){}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#wsw")){try{localStorage.setItem("dd_gal","1")}catch(x){}document.documentElement.classList.add("gseen")}},true);
+</script>
+<script id="menue-knopf-js">/* 26.12.2026 (Steuart): Der Menü-Knopf weicht Knöpfen & Text aus; Ziehen nach innen öffnet. Auf der Titelseite bleibt die Lasche. */
+(function start(k){
+ const G=document.getElementById('bmG');if(!G){if((k||0)<100)setTimeout(()=>start((k||0)+1),100);return;}
+ /* eigener Pfeil: die alte Lasche bleibt unberührt und ist auf der Titelseite weiter zu sehen */
+ const NS='http://www.w3.org/2000/svg',k2=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');
+ k2.setAttribute('class','kn');k2.setAttribute('viewBox','0 0 44 44');k2.setAttribute('aria-hidden','true');p.setAttribute('d','M26 13L17 22L26 31');k2.appendChild(p);G.appendChild(k2);
+ const TIPP='button,a,input,select,textarea,label,summary,[role=button],[role=tab],[data-t],[onclick]';
+ function last(x,y){let n=0;const seen=new Set();
+  for(const [dx,dy] of [[22,22],[6,22],[38,22],[22,6],[22,38],[9,9],[35,9],[9,35],[35,35]]){
+   const e=document.elementsFromPoint(x+dx,y+dy).find(e=>e!==G&&!G.contains(e));if(!e||seen.has(e))continue;seen.add(e);
+   if(e.closest(TIPP)||getComputedStyle(e).cursor==='pointer'){n+=100;continue;}
+   for(const t of e.childNodes){if(t.nodeType!==3||!t.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(t);
+    if([...r.getClientRects()].some(c=>c.right>x&&c.left<x+44&&c.bottom>y&&c.top<y+44)){n+=1;break;}}}
+  return n;}
+ let wunsch=null,finger=false,uhr=0;
+ let war=false;
+ function platz(){if(finger||G.classList.contains('weg'))return;
+  if(G.classList.contains('titel')){if(war){war=false;G.style.left=G.classList.contains('li')?'0px':(document.documentElement.clientWidth-44)+'px';if(wunsch!==null)G.style.top=wunsch+'px';}return;}
+  if(!war){war=true;wunsch=null;}
+  const li=G.classList.contains('li'),W=document.documentElement.clientWidth,xs=li?[4,W-48]:[W-48,4],oben=68,unten=innerHeight-84-48;
+  if(wunsch===null)wunsch=parseFloat(G.style.top)||innerHeight*.6;
+  const w=Math.min(unten,Math.max(oben,wunsch));let best=null;
+  /* erst der eigene Rand; nur wenn dort alles belegt ist, der andere */
+  for(let s=0;s<2&&!(best&&best.n<1);s++){const x=xs[s];for(let a=0;a<=unten-oben;a+=12){for(const y of a?[w+a,w-a]:[w]){if(y<oben||y>unten)continue;const n=last(x,y)+a/10000+s/2;if(!best||n<best.n)best={n,x,y};}if(best&&best.n<1+s/2)break;}}
+  const re=best.x>W/2;if(G.classList.contains('rechts')!==re)G.classList.toggle('rechts');G.style.left=best.x+'px';G.style.top=Math.round(best.y)+'px';if(G.classList.contains('voll')!==(best.n>=1.5))G.classList.toggle('voll');}
+ const bald=()=>{if(!uhr)uhr=setTimeout(()=>{uhr=0;platz();},250);};
+ addEventListener('scroll',bald,{capture:true,passive:true});addEventListener('resize',()=>{wunsch=null;bald();});
+ addEventListener('click',bald,true);
+ new MutationObserver(bald).observe(document.querySelector('.app')||document.body,{childList:true,subtree:true});
+ new MutationObserver(bald).observe(G,{attributes:true,attributeFilter:['class']});
+ let x0=null,y0=0,t0=0;
+ G.addEventListener('pointerdown',e=>{finger=true;x0=e.clientX;y0=e.clientY;t0=Date.now();});
+ G.addEventListener('pointermove',e=>{if(x0===null||G.classList.contains('hoch'))return;const dx=(e.clientX-x0)*(G.getBoundingClientRect().left<innerWidth/2?1:-1);if(dx>28&&Math.abs(e.clientY-y0)<40&&Date.now()-t0<400){x0=null;finger=false;G.click();}});
+ const los=()=>{if(G.classList.contains('hoch'))setTimeout(()=>{wunsch=parseFloat(G.style.top);bald();},60);finger=false;x0=null;bald();};
+ G.addEventListener('keydown',()=>setTimeout(()=>{if(!G.classList.contains('titel')){wunsch=parseFloat(G.style.top);bald();}},0));
+ G.addEventListener('pointerup',los,true);G.addEventListener('pointercancel',los);
+ bald();
+})();
 </script>
 </body>
 </html>

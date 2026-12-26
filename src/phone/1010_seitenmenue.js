@@ -74,6 +74,6 @@ let kl=0,kl2=0;
  G.addEventListener("keydown",e=>{const d={ArrowUp:-.05,ArrowDown:.05}[e.key];if(d)ort.y=Math.min(1,Math.max(0,ort.y+d));else if(e.key==="ArrowLeft")ort.s="l";else if(e.key==="ArrowRight")ort.s="r";else return;e.preventDefault();platz();merken();});}
 G.addEventListener("click",()=>{if(Date.now()-kl2>350)oeffne();});
 /* ---------- Lasche immer da, nur nicht unter Pop-ups; rechts auch nicht auf der Titelseite (Impressum) ---------- */
-function griff(){G.classList.toggle("weg",auf||A.popup()||(ort.s==="r"&&A.titel()));}
+function griff(){G.classList.toggle("titel",!!A.titel());G.classList.toggle("weg",auf||A.popup()||(ort.s==="r"&&A.titel()));}
 platz();addEventListener("resize",platz);griff();setInterval(griff,300);
 };

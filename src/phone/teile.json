@@ -420,6 +420,16 @@
   "datei": "1031_titelleiste.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"menue-knopf-css\">",
+  "datei": "1040_menue-knopf.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"menue-knopf-js\">",
+  "datei": "1040_menue-knopf.js"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

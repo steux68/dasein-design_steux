@@ -1,0 +1,11 @@
+/* 26.12.2026 (Steuart): runder, durchsichtiger Menü-Knopf statt Lasche. Die Titelseite bleibt wie sie ist. Gleich in DOCH!, PASSAGE & dasein-App. */
+#bmG:not(.titel){width:44px!important;height:44px!important;border-radius:50%!important;background:rgba(205,255,62,.55)!important;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.14)!important;transition:top .3s ease,left .3s ease,opacity .25s,transform .25s!important}
+#bmG:not(.titel) svg{left:0!important;right:auto!important;top:0!important;width:44px!important;height:44px!important;transform:none!important}
+#bmG:not(.titel):not(.rechts) svg{transform:scaleX(-1)!important}
+#bmG:not(.titel) svg,#bmG:not(.titel) .bmn{opacity:1}
+#bmG:not(.titel) .bmn{display:none}
+#bmG svg.kn path{fill:none;stroke:#1a1a1a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#bmG.titel svg.kn,#bmG:not(.titel) svg:not(.kn){display:none}
+#bmG.voll{opacity:.5}
+#bmG.hoch{background:#cdff3e!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){#bmG:not(.titel){transition:none!important}}

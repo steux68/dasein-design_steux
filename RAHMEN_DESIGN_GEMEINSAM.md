@@ -46,7 +46,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 
 ## 6 · Farben
 - Vier Rollen: **Grau & Weiß** = Ordnung · **Rot** #e30613 = Marke, Etikett, Fehler · **Neon** #cdff3e = hier bist du · **Farbe** = nur Inhalt (Fälle, Zeiten, Artikel, Kapitel).
-- Gewollte Neon-Ausnahmen: „Mehr …“-Kreis, Streifen der Lasche, Hauptknopf „Weiter geht’s / Weiterlernen“.
+- Gewollte Neon-Ausnahmen: „Mehr …“-Kreis, Menü-Knopf, Hauptknopf „Weiter geht’s / Weiterlernen“.
 - Text #1a1a1a / #222 / #3a3c37 / #6e6e6a · Flächen #ebebeb / #f4f4f2 / #fff · Linien #8a8a86 / #b8b8b8.
 - Fälle: Nom #ededeb · Akk #f0be83 · Dat #c3ccfc · Gen #a98ae0.
 - Kapitel DOCH! (`--kf`): Grammatik #b2cff1 · Tests #f3dd72 · Wörter #a5d9c3 · Geschichte #c9bae6 · Hilfsmittel #dededb. PASSAGE & dasein-App haben eigene fünf.
@@ -71,8 +71,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - Beim Öffnen ist nichts markiert. Die rote Scroll-Anzeige gibt es nur noch in der Theorie.
 
 ## 10 · Seitenmenü „Übersicht“ (alle drei Apps)
-- **Menü-Knopf (seit 26.12.2026):** Auf der Titelseite bleibt die Lasche (unten beschrieben). Überall sonst ein runder Knopf, 44 px, Neon zu 55 % durchsichtig mit Schatten & Pfeil. Er sucht sich am Rand eine freie Stelle (nicht auf Knöpfen & Text), notfalls am anderen Rand; ist nichts frei, wird er blasser. Antippen oder nach innen ziehen = auf. Lange drücken = verschieben.
-- **Lasche:** Neonstreifen vom Bildschirmrand bis zur Rahmenlinie, davor eine durchsichtig graue Spitze bis x = 16 px, 72 px hoch, Tippfläche 44 × 72. Antippen = auf. Kein Wischen am Rand. Lange drücken (0,45 s) = verschieben, Platz wird gemerkt. Nicht unter Pop-ups; rechts nicht auf der Titelseite. DOCH!: auf der Titelseite steht daneben [Übersicht], mit den Farben von [Impressum].
+- **Menü-Knopf (seit 26.12., ab 27.12. auf allen Seiten):** runder Knopf, 44 px, Neon zu 55 % durchsichtig mit Schatten & Pfeil; ersetzt die Lasche. Titelseite: fester Platz, DOCH! mit [Wischen] in den Farben von [Impressum]. Sonst bewegt er sich erst, wenn das Scrollen steht, möglichst oben, & bleibt, wenn sein Platz frei ist; nicht auf Knöpfen & Text, sonst blasser. Antippen oder nach innen wischen = auf. Lange drücken (0,45 s) = verschieben, Platz wird gemerkt. Nicht unter Pop-ups; rechts nicht auf der Titelseite.
 - **Menü DOCH! (seit 24.12.), ein kleines Nachschlagewerk:** Suchfeld & drei Reiter Inhalt · A–Z · Fragen. Fett = Name, grau = was darin steckt; jeder Name im Inhalt ist antippbar. Überall dieselbe Zeile: Name, darunter Beispielwörter, rechts ein Zeichen. Der erste Tipp klappt auf, nur eines offen, nur das Offene ist eine Karte. Verweise bleiben im Menü, Knöpfe & lange Pfeile führen auf die Seite. Farbe nur für Fall, Zeit & Artikel, kein Fortschritt. Eigenes Haus (Shadow DOM): Die Stile der App gelten dort nicht.
 - **Alphabet in A–Z (24.12.):** Buchstaben 22 px leicht (unter 720 px Bildschirmhöhe 16 px), Leiste 36 px breit bis unter die Reiter. Neonkreis 30 px (24 px) mit L4-Schatten um den Buchstaben, den man gerade liest (Leselinie: ein Drittel der Liste); er wandert beim Scrollen mit. Antippen oder mit dem Daumen fahren springt hin.
 - **Menü PASSAGE & dasein-App:** Kopf wie Abschnitt 7, darunter das Logo („zur Titelseite“), dann die fünf Kapitel mit Punktlinien dazwischen. Keine Farben, kein Grau, kein Fortschritt. Kapitel 58 px, Zeilen 44 px, Textachse 54 px. Der erste Tipp klappt auf, immer nur ein Kapitel offen.

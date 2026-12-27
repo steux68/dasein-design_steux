@@ -1,4 +1,4 @@
-/* 26.12.2026 (Steuart): Der Menü-Knopf weicht Knöpfen & Text aus; Ziehen nach innen öffnet. Auf der Titelseite bleibt die Lasche.
+/* 26.12.2026 (Steuart): Der Menü-Knopf weicht Knöpfen & Text aus; Ziehen nach innen öffnet. Auch auf der Titelseite (seit 27.12.), dort am festen Platz der früheren Lasche.
    27.12.: ruhiger. Er bewegt sich erst, wenn das Scrollen steht, möglichst oben; sitzt er oben frei, bleibt er. */
 (function start(k){
  const G=document.getElementById('bmG');if(!G){if((k||0)<100)setTimeout(()=>start((k||0)+1),100);return;}
@@ -16,9 +16,10 @@
  let wunsch=null,finger=false,uhr=0,neu=true,zuletzt=0;
  const RUHE=700,MERK='menue_knopf_y';
  try{const v=+localStorage.getItem(MERK);if(v>0)wunsch=v;}catch(e){}
- let war=false;
+ let war=false,heim=(parseFloat(G.style.top)||innerHeight*.45)+14;
  function platz(){if(finger||G.classList.contains('weg'))return;
-  if(G.classList.contains('titel')){if(war){war=false;G.style.left=G.classList.contains('li')?'0px':(document.documentElement.clientWidth-44)+'px';if(wunsch!==null)G.style.top=wunsch+'px';}return;}
+  if(G.classList.contains('titel')){war=false;const li=G.classList.contains('li'),re=!li;if(G.classList.contains('rechts')!==re)G.classList.toggle('rechts');
+   G.style.left=(li?4:document.documentElement.clientWidth-48)+'px';G.style.top=(wunsch===null?heim:wunsch)+'px';if(G.classList.contains('voll'))G.classList.remove('voll');return;}
   if(!war){war=true;neu=true;}
   const li=G.classList.contains('li'),W=document.documentElement.clientWidth,xs=li?[4,W-48]:[W-48,4],oben=68,unten=innerHeight-84-48;
   const w=Math.min(unten,Math.max(oben,wunsch===null?oben:wunsch));let best=null;
@@ -36,16 +37,16 @@
  addEventListener('scroll',e=>{const t=e.target;if(t===document||t.clientHeight>innerHeight*.5){zuletzt=Date.now();neu=true;}bald();},{capture:true,passive:true});
  addEventListener('touchstart',e=>{if(!G.contains(e.target))tipp=e.touches.length;},{capture:true,passive:true});
  ['touchend','touchcancel'].forEach(n=>addEventListener(n,e=>{tipp=e.touches.length;bald();},{capture:true,passive:true}));
- addEventListener('resize',()=>{neu=true;bald();});
+ addEventListener('resize',()=>{heim=(parseFloat(G.style.top)||innerHeight*.45)+14;neu=true;bald();});
  addEventListener('click',e=>{if(!G.contains(e.target))neu=true;bald();},true);
  new MutationObserver(bald).observe(document.querySelector('.app')||document.body,{childList:true,subtree:true});
  new MutationObserver(bald).observe(G,{attributes:true,attributeFilter:['class']});
- const selbst=()=>{wunsch=parseFloat(G.style.top);try{localStorage.setItem(MERK,wunsch);}catch(e){}neu=false;bald();};
+ const selbst=()=>{if(G.classList.contains('titel'))G.style.left=(G.classList.contains('li')?4:document.documentElement.clientWidth-48)+'px';wunsch=parseFloat(G.style.top);try{localStorage.setItem(MERK,wunsch);}catch(e){}neu=false;bald();};
  let x0=null,y0=0,t0=0;
  G.addEventListener('pointerdown',e=>{finger=true;x0=e.clientX;y0=e.clientY;t0=Date.now();});
  G.addEventListener('pointermove',e=>{if(x0===null||G.classList.contains('hoch'))return;const dx=(e.clientX-x0)*(G.getBoundingClientRect().left<innerWidth/2?1:-1);if(dx>28&&Math.abs(e.clientY-y0)<40&&Date.now()-t0<400){x0=null;finger=false;G.click();}});
  const los=()=>{if(G.classList.contains('hoch'))setTimeout(selbst,60);finger=false;x0=null;bald();};
- G.addEventListener('keydown',e=>{if(/^Arrow/.test(e.key))setTimeout(()=>{if(!G.classList.contains('titel'))selbst();},0);});
+ G.addEventListener('keydown',e=>{if(/^Arrow/.test(e.key))setTimeout(selbst,0);});
  G.addEventListener('pointerup',los,true);G.addEventListener('pointercancel',los);
  bald();
 })();

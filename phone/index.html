@@ -608,7 +608,7 @@ html body .hb.on[data-i] b{padding-left:8px}
 <style id="legal-uni">.legal h4{margin:16px 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e30613;line-height:1.3}.legal p:not(.lab),.legal .lp{font-size:14px;line-height:1.4;color:#555}.legal .lab{color:#e30613;font-size:12px}.legal b{color:#222}.legal a{color:#1a5fd0}.legal .todo{color:#e30613}</style>
 <style id="menue-linien-css">.pbar.hb[data-pc]{background-image:none!important}.pbar.hb[data-pc]::before,.pbar.hb[data-pc]::after{display:none!important}</style>
 <style id="header-einheit-css">header{padding-top:8px!important;padding-bottom:0!important}.row1{height:54px!important}.logo{height:38px!important;gap:calc(2.41vw - .7px)!important}.logo img{width:calc(9.07vw - 2.6px)!important;height:calc(9.07vw - 2.6px)!important}.logo span{font-size:calc(8.16vw - 2.35px)!important}</style>
-<script src="common.js?v=20261227003347"></script>
+<script src="common.js?v=20261227011544"></script>
 <style id="audit-rest">#wpop{z-index:50}:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}</style>
 <style>/* photos are harder to copy (24 Oct): no dragging, no selecting, no long-press "save image" on phones */
 img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -1173,17 +1173,18 @@ html body h2.secH[data-t=services]:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):
 /* 25.12.: mit der Tab-Leiste gibt es keine halben Balken; ihr weißer Untergrund blieb beim Start stehen & verdeckte „kontakt“ auf niedrigen Bildschirmen */
 html body.tabs .sback{display:none!important}
 </style>
-<style id="menue-knopf-css">/* 26.12.2026 (Steuart): runder, durchsichtiger Menü-Knopf statt Lasche. Die Titelseite bleibt wie sie ist. Gleich in DOCH!, PASSAGE & dasein-App. */
-#bmG:not(.titel){width:44px!important;height:44px!important;border-radius:50%!important;background:rgba(205,255,62,.55)!important;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.14)!important;transition:top .5s ease,left .5s ease,opacity .25s,transform .25s!important}
-#bmG:not(.titel) svg{left:0!important;right:auto!important;top:0!important;width:44px!important;height:44px!important;transform:none!important}
-#bmG:not(.titel):not(.rechts) svg{transform:scaleX(-1)!important}
-#bmG:not(.titel) svg,#bmG:not(.titel) .bmn{opacity:1}
-#bmG:not(.titel) .bmn{display:none}
+<style id="menue-knopf-css">/* 26.12.2026 (Steuart): runder, durchsichtiger Menü-Knopf statt Lasche. Seit 27.12. auch auf der Titelseite. Gleich in DOCH!, PASSAGE & dasein-App. */
+#bmG{width:44px!important;height:44px!important;border-radius:50%!important;background:rgba(205,255,62,.55)!important;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.14)!important;transition:top .5s ease,left .5s ease,opacity .25s,transform .25s!important}
+#bmG svg{left:0!important;right:auto!important;top:0!important;width:44px!important;height:44px!important;transform:none!important}
+#bmG:not(.rechts) svg{transform:scaleX(-1)!important}
+#bmG svg{opacity:1}
 #bmG svg.kn path{fill:none;stroke:#1a1a1a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-#bmG.titel svg.kn,#bmG:not(.titel) svg:not(.kn){display:none}
+#bmG svg:not(.kn){display:none}
+#bmG .bmn{left:48px}
+#bmG:not(.titel) .bmn{display:none}
 #bmG.voll{opacity:.5}
 #bmG.hoch{background:#cdff3e!important;transition:none!important}
-@media (prefers-reduced-motion:reduce){#bmG:not(.titel){transition:none!important}}
+@media (prefers-reduced-motion:reduce){#bmG{transition:none!important}}
 </style>
 </head>
 <body>
@@ -1657,7 +1658,7 @@ function noMap(){ const w=document.querySelector('.mapw'); if(!w||w.classList.co
 (function(){ const ph=e=>{ const im=e.target.closest&&e.target.closest('img'); return im&&!im.closest('a[href^="http"]'); };
   document.addEventListener('contextmenu',e=>{ if(ph(e)) e.preventDefault(); },true);
   document.addEventListener('dragstart',e=>{ if(e.target.closest&&e.target.closest('img')) e.preventDefault(); },true); })();</script>
-<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261227003347"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
+<script>/* automatic update check (25 Oct): reload once when a newer build is on the server */ (function(){ const V="20261227011544"; function check(){ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.v||j.v===V) return; try{ if(sessionStorage.getItem("dd-upd")===j.v) return; sessionStorage.setItem("dd-upd",j.v); }catch(e){} const q=new URLSearchParams(location.search); q.set("v",j.v); location.replace(location.pathname+"?"+q.toString()); }).catch(()=>{}); } addEventListener("load",check); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); }); })();</script>
 <script id="ticks-js">(function(){var q=function(s){return document.querySelector(s)};
 function vis(e){return e&&e.offsetParent!==null&&e.getBoundingClientRect().height>0;}
 function place(){var t=q('.tk.t'),b=q('.tk.b'),m=q('.tk.m');if(!t||!b||document.body.classList.contains('tabs'))return;
@@ -1705,7 +1706,7 @@ document.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(
 setTimeout(check,300);
 })();</script>
 <script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script>
-<script src="../lang.js?v=20261227003347"></script>
+<script src="../lang.js?v=20261227011544"></script>
 <script id="morebar-js">(function(){document.querySelectorAll('.more.mbar').forEach(function(b){var g=document.getElementById(b.dataset.g),n=b.querySelector('.mn');if(g&&n)n.textContent='('+g.children.length+')';});})();</script>
 <script id="look-js">(function(){var z=document.querySelector(".mz");if(!z||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){document.body.classList.toggle("mzv",e[0].isIntersecting);},{threshold:0}).observe(z);})();</script>
 <script id="seitenmenue-ebene-js">/* Seitenmenü: oberste Ebene der Zurück-Taste. Muss vor allen anderen AppBack.add() stehen. */
@@ -2070,7 +2071,7 @@ seitenMenue({name:"dasein-design",merk:"dd_menue_ort",start:()=>document.querySe
 <script id="titelleiste-js">try{if(localStorage.getItem("dd_gal"))document.documentElement.classList.add("gseen")}catch(e){}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#wsw")){try{localStorage.setItem("dd_gal","1")}catch(x){}document.documentElement.classList.add("gseen")}},true);
 </script>
-<script id="menue-knopf-js">/* 26.12.2026 (Steuart): Der Menü-Knopf weicht Knöpfen & Text aus; Ziehen nach innen öffnet. Auf der Titelseite bleibt die Lasche.
+<script id="menue-knopf-js">/* 26.12.2026 (Steuart): Der Menü-Knopf weicht Knöpfen & Text aus; Ziehen nach innen öffnet. Auch auf der Titelseite (seit 27.12.), dort am festen Platz der früheren Lasche.
    27.12.: ruhiger. Er bewegt sich erst, wenn das Scrollen steht, möglichst oben; sitzt er oben frei, bleibt er. */
 (function start(k){
  const G=document.getElementById('bmG');if(!G){if((k||0)<100)setTimeout(()=>start((k||0)+1),100);return;}
@@ -2088,9 +2089,10 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
  let wunsch=null,finger=false,uhr=0,neu=true,zuletzt=0;
  const RUHE=700,MERK='menue_knopf_y';
  try{const v=+localStorage.getItem(MERK);if(v>0)wunsch=v;}catch(e){}
- let war=false;
+ let war=false,heim=(parseFloat(G.style.top)||innerHeight*.45)+14;
  function platz(){if(finger||G.classList.contains('weg'))return;
-  if(G.classList.contains('titel')){if(war){war=false;G.style.left=G.classList.contains('li')?'0px':(document.documentElement.clientWidth-44)+'px';if(wunsch!==null)G.style.top=wunsch+'px';}return;}
+  if(G.classList.contains('titel')){war=false;const li=G.classList.contains('li'),re=!li;if(G.classList.contains('rechts')!==re)G.classList.toggle('rechts');
+   G.style.left=(li?4:document.documentElement.clientWidth-48)+'px';G.style.top=(wunsch===null?heim:wunsch)+'px';if(G.classList.contains('voll'))G.classList.remove('voll');return;}
   if(!war){war=true;neu=true;}
   const li=G.classList.contains('li'),W=document.documentElement.clientWidth,xs=li?[4,W-48]:[W-48,4],oben=68,unten=innerHeight-84-48;
   const w=Math.min(unten,Math.max(oben,wunsch===null?oben:wunsch));let best=null;
@@ -2108,16 +2110,16 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
  addEventListener('scroll',e=>{const t=e.target;if(t===document||t.clientHeight>innerHeight*.5){zuletzt=Date.now();neu=true;}bald();},{capture:true,passive:true});
  addEventListener('touchstart',e=>{if(!G.contains(e.target))tipp=e.touches.length;},{capture:true,passive:true});
  ['touchend','touchcancel'].forEach(n=>addEventListener(n,e=>{tipp=e.touches.length;bald();},{capture:true,passive:true}));
- addEventListener('resize',()=>{neu=true;bald();});
+ addEventListener('resize',()=>{heim=(parseFloat(G.style.top)||innerHeight*.45)+14;neu=true;bald();});
  addEventListener('click',e=>{if(!G.contains(e.target))neu=true;bald();},true);
  new MutationObserver(bald).observe(document.querySelector('.app')||document.body,{childList:true,subtree:true});
  new MutationObserver(bald).observe(G,{attributes:true,attributeFilter:['class']});
- const selbst=()=>{wunsch=parseFloat(G.style.top);try{localStorage.setItem(MERK,wunsch);}catch(e){}neu=false;bald();};
+ const selbst=()=>{if(G.classList.contains('titel'))G.style.left=(G.classList.contains('li')?4:document.documentElement.clientWidth-48)+'px';wunsch=parseFloat(G.style.top);try{localStorage.setItem(MERK,wunsch);}catch(e){}neu=false;bald();};
  let x0=null,y0=0,t0=0;
  G.addEventListener('pointerdown',e=>{finger=true;x0=e.clientX;y0=e.clientY;t0=Date.now();});
  G.addEventListener('pointermove',e=>{if(x0===null||G.classList.contains('hoch'))return;const dx=(e.clientX-x0)*(G.getBoundingClientRect().left<innerWidth/2?1:-1);if(dx>28&&Math.abs(e.clientY-y0)<40&&Date.now()-t0<400){x0=null;finger=false;G.click();}});
  const los=()=>{if(G.classList.contains('hoch'))setTimeout(selbst,60);finger=false;x0=null;bald();};
- G.addEventListener('keydown',e=>{if(/^Arrow/.test(e.key))setTimeout(()=>{if(!G.classList.contains('titel'))selbst();},0);});
+ G.addEventListener('keydown',e=>{if(/^Arrow/.test(e.key))setTimeout(selbst,0);});
  G.addEventListener('pointerup',los,true);G.addEventListener('pointercancel',los);
  bald();
 })();

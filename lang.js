@@ -28,8 +28,8 @@ var DE={
 "Archicad, AutoCAD, Revit & more":"Archicad, AutoCAD, Revit & mehr",
 "App & design © Steuart JM HARRISON (steux)":"App & Gestaltung © Steuart JM HARRISON (steux)",
 /* about us */
-"is an architecture and design practice in Vienna, run by Cuong Tran-Viet and Steuart J Mackenzie Harrison since 2003. We design homes, houses, courtyards and interiors, and furniture, exhibitions and graphics.":
-"ist ein Architektur- & Designbüro in Wien. Cuong Tran-Viet & Steuart J Mackenzie Harrison führen es seit 2003. Wir planen Wohnungen, Häuser, Höfe & Innenräume, dazu Möbel, Ausstellungen & Grafik.",
+"is an architecture and design practice in Vienna, owned since 2003 by Cuong Tran-Viet. Steuart J Mackenzie Harrison, architect, works with him. We design homes, houses, courtyards and interiors, and furniture, exhibitions and graphics.":
+"ist ein Architektur- & Designbüro in Wien. Inhaber ist seit 2003 Cuong Tran-Viet; Steuart J Mackenzie Harrison, Architekt, arbeitet mit. Wir planen Wohnungen, Häuser, Höfe & Innenräume, dazu Möbel, Ausstellungen & Grafik.",
 "Both studied at the Mackintosh School of Architecture in Glasgow. Both are registered architects in Austria [Ziviltechniker] and in the United Kingdom [ARB].":
 "Beide haben an der Mackintosh School of Architecture in Glasgow studiert. Beide sind als Architekten eingetragen: in Österreich [Ziviltechniker] & in Großbritannien [ARB].",
 "Cuong Tran-Viet also studied at TU Wien and at the Bartlett in London. From 1999 to 2010 he worked for practices in London, among them Aedas, then until 2019 for BEHF Architects in Vienna. Steuart Harrison taught design at TU Wien from 2002 to 2017, and for several years at New Design University St. Pölten.":

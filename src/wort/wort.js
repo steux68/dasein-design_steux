@@ -1,0 +1,102 @@
+(function(){
+const D=window.WD, main=document.querySelector('main'), dlg=document.querySelector('dialog'), innen=dlg.querySelector('.innen'), titel=dlg.querySelector('h2'), zur=dlg.querySelector('.kopf button');
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- Wörter ---------- */
+const MENU={name:['dasein-design','o'],projekte:['Projekte','p'],buero:['Büro','o'],wunder:['Wunder','w'],kontakt:['Kontakt','k'],leistungen:['Leistungen','o'],links:['Links','o'],impressum:['Impressum','o']};
+const texte=[].concat(D.saetze,D.wunder.map(w=>w.text),D.projekte.flatMap(p=>p.bilder.map(b=>b.text)));
+const zahl=new Map(),form=new Map();
+texte.forEach(t=>(t.replace(/Bild nach Handskizzen[^.]*J\.[^.]*\./,'').match(/[A-Za-zÄÖÜäöüß]{2,}/g)||[]).forEach(w=>{const k=w.toLowerCase();zahl.set(k,(zahl.get(k)||0)+1);if(!form.has(k)||w===k)form.set(k,w);}));
+['dasein','design','steuart','mackenzie','harrison','ki'].concat(Object.keys(MENU).map(k=>MENU[k][0].toLowerCase())).forEach(k=>zahl.delete(k));
+const klein=[...zahl].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([k,n])=>({t:form.get(k),n,typ:'wort',k:'o'}));
+const proj=D.projekte.map((p,i)=>({t:p.titel.toLowerCase().replace(/^dd - /,''),typ:'projekt',i,k:'p'}));
+const menu=id=>({t:MENU[id][0].toLowerCase(),typ:'menu',id,k:MENU[id][1],h:1});
+let zufall=7;const rnd=()=>(zufall=(zufall*16807)%2147483647)/2147483647;
+const mess=document.createElement('canvas').getContext('2d');
+function zelle(o,x,y,w,h){
+  if(w<=0||h<=0)return;
+  const el=document.createElement(o&&(o.h||o.typ==='projekt'||(w>=24&&h>=24))?'button':'div');
+  el.className='z k-'+(o?o.k:'o')+(o&&o.h?' h':'')+(o&&o.id==='name'?' name':'')+(o?'':' l');
+  el.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
+  if(o){
+    mess.font=(o.h?600:500)+' 100px BSC';
+    const b=mess.measureText(o.t).width/100;
+    let s=Math.min((w-6)/b,h*(o.h?.82:.68)), hoch=false;
+    const s2=Math.min((h-6)/b,w*(o.h?.82:.68)); if(s2>s*1.5){s=s2;hoch=true;}
+    s=Math.max(s,3);
+    el.innerHTML='<span style="font-size:'+s.toFixed(1)+'px'+(hoch?';writing-mode:vertical-rl;transform:rotate(180deg)':'')+'">'+E(o.t)+'</span>';
+    if(el.tagName==='BUTTON'){el.type='button';el.setAttribute('aria-label',o.t);}else el.setAttribute('aria-hidden','true');
+    el.onclick=()=>auf(o);
+  }else el.setAttribute('aria-hidden','true');
+  main.appendChild(el);
+}
+/* Streifen (wie das erste Bild): waagrechte Bänder; große Wörter, daneben Kleines & feine Striche */
+function band(liste,y,h,W,gross){
+  const fest=liste.reduce((a,c)=>a+c[1],0), rest=Math.max(0,1-fest);
+  const teile=liste.map(c=>({o:c[0],w:c[1]*W}));
+  let r=rest*W;
+  while(r>0.5){const strich=rnd()<(gross?.82:.3); const w=Math.min(r,strich?2+rnd()*5:(h<30?22+rnd()*46:14+rnd()*30));
+    teile.splice(Math.floor(rnd()*(teile.length+1)),0,{o:strich?null:klein[Math.floor(rnd()*klein.length)],w});r-=w;}
+  let x=0;teile.forEach(t=>{zelle(t.o,x,y,t.w,h);x+=t.w;});
+}
+function reihe(os,y,h,W){const l=os.map(o=>({o,g:o.t.length+4}));const s=l.reduce((a,c)=>a+c.g,0);let x=0;l.forEach(c=>{const w=W*c.g/s;zelle(c.o,x,y,w,h);x+=w;});}
+function streifen(W,H){
+  const hoch=H>W, B=[];
+  const s=(n)=>({a:n,l:[]}), g=(a,l)=>({a,l,gross:1}), z=(a,os)=>({a,os});
+  if(!hoch) B.push(s(3.2),g(15,[[menu('name'),.6]]),s(3),g(20,[[menu('projekte'),.66]]),z(7,proj.slice(0,6)),z(7,proj.slice(6)),s(3),
+     g(17,[[menu('buero'),.34],[menu('wunder'),.36]]),s(3),g(16,[[menu('kontakt'),.52]]),s(3),g(12,[[menu('leistungen'),.3],[menu('links'),.18],[menu('impressum'),.26]]),s(3));
+  else B.push(s(2.5),g(10,[[menu('name'),.84]]),s(2.5),g(14,[[menu('projekte'),.86]]),z(5,proj.slice(0,2)),z(5,proj.slice(2,4)),z(5,proj.slice(4,6)),z(5,proj.slice(6,8)),z(5,proj.slice(8)),s(2.5),
+     g(10,[[menu('buero'),.66]]),s(2.5),g(11,[[menu('wunder'),.78]]),s(2.5),g(11,[[menu('kontakt'),.8]]),s(2.5),g(8,[[menu('leistungen'),.76]]),g(7,[[menu('links'),.3],[menu('impressum'),.54]]),s(2.5));
+  const sum=B.reduce((a,b)=>a+b.a,0);let y=0;
+  B.forEach(b=>{const h=H*b.a/sum; b.os?reihe(b.os,y,h,W):band(b.l,y,h,W,b.gross); y+=h;});
+}
+/* Felder (wie das zweite Bild): jedes Wort ein Rechteck, so groß wie sein Gewicht */
+function felder(W,H){
+  const gew={name:24,projekte:30,buero:17,wunder:19,kontakt:21,leistungen:15,links:9,impressum:11};
+  const liste=[].concat(Object.keys(MENU).map(id=>({o:menu(id),a:gew[id]})),proj.map(o=>({o,a:2.6})),klein.slice(0,Math.min(klein.length,W<700?150:380)).map(w=>({o:w,a:.12+Math.min(w.n,30)*.035})));
+  const groß=liste.slice(0,8), rest=liste.slice(8); rest.sort(()=>rnd()-.5);
+  const reihenfolge=['name','projekte','wunder','buero','kontakt','leistungen','links','impressum'].map(id=>groß.find(g=>g.o.id===id));
+  const schritt=Math.floor(rest.length/8), ord=[];
+  reihenfolge.forEach((g,i)=>{const teil=rest.slice(i*schritt,i===7?rest.length:(i+1)*schritt);const m=Math.floor(teil.length/2);ord.push(...teil.slice(0,m),g,...teil.slice(m));});
+  (function teile(l,x,y,w,h){
+    if(!l.length)return; if(l.length===1){zelle(l[0].o,x,y,w,h);return;}
+    const s=l.reduce((a,c)=>a+c.a,0);let t=0,i=0,best=1e9,bi=1;
+    for(i=0;i<l.length-1;i++){t+=l[i].a;const d=Math.abs(s/2-t);if(d<best){best=d;bi=i+1;}}
+    const a=l.slice(0,bi),b=l.slice(bi),q=a.reduce((c,e)=>c+e.a,0)/s;
+    if(w>=h){teile(a,x,y,w*q,h);teile(b,x+w*q,y,w*(1-q),h);}else{teile(a,x,y,w,h*q);teile(b,x,y+h*q,w,h*(1-q));}
+  })(ord,0,0,W,H);
+}
+let art='streifen';
+function zeichnen(){zufall=7;main.textContent='';const W=main.clientWidth,H=main.clientHeight;art==='streifen'?streifen(W,H):felder(W,H);}
+/* ---------- Fenster ---------- */
+let weg=[];
+function zeig(t,html,nach){titel.textContent=t;innen.innerHTML=html;innen.scrollTop=0;if(!dlg.open)dlg.showModal();zur.textContent=weg.length>1?'←':'×';zur.setAttribute('aria-label',weg.length>1?'Zurück':'Schließen');if(nach)nach();}
+function geh(f){weg.push(f);f();}
+zur.onclick=()=>{weg.pop();weg.length?weg[weg.length-1]():dlg.close();};
+dlg.addEventListener('close',()=>{weg=[];});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+const bild=b=>'<figure><img src="'+b.src+'" alt="" loading="lazy"><figcaption>'+E(b.text)+'</figcaption></figure>';
+const klick=(sel,f)=>innen.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(+b.dataset.i));
+function projekt(i){const p=D.projekte[i];geh(()=>{zeig(p.titel.replace(/^dd - /,''),'<div class="bilder">'+p.bilder.map(bild).join('')+'</div>'+(i<D.projekte.length-1?'<form><button type="button" class="senden" data-n>Nächstes Projekt →</button></form>':''));
+  const n=innen.querySelector('[data-n]');if(n)n.onclick=()=>{weg.pop();projekt(i+1);};});}
+const SEITEN={
+ name:()=>SEITEN.buero(),
+ projekte:()=>zeig('Projekte','<div class="raster">'+D.projekte.map((p,i)=>'<button type="button" data-i="'+i+'"'+(i%5===0?' class="gr"':'')+'><img src="'+p.bilder[0].src+'" alt="" loading="lazy"><span>'+E(p.titel.replace(/^dd - /,''))+'</span></button>').join('')+'</div>',()=>klick('.raster button',projekt)),
+ buero:()=>zeig('Büro',D.buero),
+ leistungen:()=>zeig('Leistungen',D.leistungen),
+ wunder:()=>zeig('Wunder','<div class="wand">'+D.wunder.map((w,i)=>'<button type="button" data-i="'+i+'" aria-label="'+E(w.titel)+'"><img src="'+w.src+'" alt="" loading="lazy"></button>').join('')+'</div>',()=>klick('.wand button',i=>geh(()=>zeig(D.wunder[i].titel,'<div class="bilder">'+bild(D.wunder[i])+'</div>')))),
+ links:()=>zeig('Links','<div class="zeilen">'+D.links.map(l=>'<a href="'+E(l.url)+'" target="_blank" rel="noopener"><b>'+E(l.name)+'</b><span>'+E(l.text)+'</span></a>').join('')+'</div>'),
+ impressum:()=>zeig('Impressum','<div class="legal">'+D.impressum+'</div>'),
+ kontakt:()=>zeig('Kontakt','<p><b>Cuong Tran-Viet</b>, Inhaber<br>dasein-design · Neulerchenfelderstrasse 42/6 · 1160 Wien<br><a href="tel:+436764822464">+43 676 4822 464</a></p><form><div class="wahl" role="group" aria-label="Worum geht es?">'+['Neubau','Umbau','Möbel','Etwas anderes'].map((x,i)=>'<button type="button" aria-pressed="'+(i===0)+'">'+x+'</button>').join('')+'</div><label>Name<input name="n" autocomplete="name"></label><label>Nachricht<textarea name="t" rows="5"></textarea></label><button class="senden">E-Mail an Cuong öffnen</button></form>',()=>{
+   const f=innen.querySelector('form'),w=[...f.querySelectorAll('.wahl button')];w.forEach(b=>b.onclick=()=>w.forEach(x=>x.setAttribute('aria-pressed',x===b)));
+   f.onsubmit=e=>{e.preventDefault();const a=w.find(x=>x.getAttribute('aria-pressed')==='true').textContent;location.href='mailto:cuong@dasein-design.net?subject='+encodeURIComponent('Anfrage: '+a)+'&body='+encodeURIComponent(f.t.value+'\n\n'+f.n.value);};})
+};
+function wort(w){const k=w.toLowerCase(),re=new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+k+')(?![A-Za-zÄÖÜäöüß])','i');
+  const alle=[].concat(D.wunder.map(x=>({src:x.src,text:x.text})),D.projekte.flatMap(p=>p.bilder),D.saetze.map(t=>({text:t})));
+  const da=new Set();const t=alle.filter(x=>re.test(x.text)&&!da.has(x.text)&&da.add(x.text)).slice(0,8);
+  geh(()=>zeig(w,'<div class="bilder">'+t.map(x=>{const m=E(x.text).replace(new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+k+')(?![A-Za-zÄÖÜäöüß])','gi'),'$1<mark>$2</mark>');return x.src?'<figure><img src="'+x.src+'" alt="" loading="lazy"><figcaption>'+m+'</figcaption></figure>':'<p>'+m+'</p>';}).join('')+'</div>'));}
+function auf(o){weg=[];o.typ==='menu'?geh(SEITEN[o.id]):o.typ==='projekt'?projekt(o.i):wort(o.t);}
+document.querySelectorAll('nav [data-art]').forEach(b=>b.onclick=()=>{art=b.dataset.art;document.querySelectorAll('nav [data-art]').forEach(x=>x.setAttribute('aria-pressed',x===b));zeichnen();});
+const fb=document.querySelector('nav [data-farbe]');fb.onclick=()=>{const a=document.body.classList.toggle('farbe');fb.setAttribute('aria-pressed',a);};
+let tm,W0=innerWidth,H0=innerHeight;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(innerWidth!==W0||Math.abs(innerHeight-H0)>80){W0=innerWidth;H0=innerHeight;zeichnen();}},150);});
+(document.fonts?Promise.all([document.fonts.load('500 20px BSC'),document.fonts.load('600 20px BSC')]):Promise.resolve()).then(zeichnen,zeichnen);
+})();

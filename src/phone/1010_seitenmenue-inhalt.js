@@ -9,7 +9,7 @@ const leist=i=>()=>{tab("services")();$("lsr-t"+i).click();},T=()=>alle("#projec
 seitenMenue({name:"dasein-design",merk:"dd_menue_ort",start:()=>document.querySelector("header a.logo").click(),
  logo:()=>'<span class="bmdd"><img src="../img/m-mark.png" alt="" width="200" height="200"><span>dasein<b>-design</b></span></span>',
  kapitel:()=>[
-  ["us","Über uns",[["Partnerschaft",tab("us")],["Bio & Lebenslauf",roll(BIO)]]],
+  ["us","Über uns",[["Büro",tab("us")],["Bio & Lebenslauf",roll(BIO)]]],
   ["services","Leistungen",[["IT",leist(1)],["Projekte",leist(2)],["Können",leist(3)]]],
   ["projects","Projekte",[["Kapitel ansehen",tab("projects")],...T().map((e,i)=>[e.querySelector(".cap").textContent.replace(/\s+/g," ").trim(),()=>T()[i].click()])]],
   ["downloads","Links",[["Links für Bauherren",tab("downloads")]]],

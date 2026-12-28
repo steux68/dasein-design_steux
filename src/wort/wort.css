@@ -56,3 +56,11 @@ input,textarea{font:500 18px/1.3 BSC,sans-serif;border:1px solid #141414;padding
 @media (max-width:640px){.raster{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}.raster>button{grid-column:span 1}.raster>button.gr{grid-column:span 2;grid-row:span 1}.wand{columns:2}dialog{width:100vw;height:100dvh;border:0}}
 .z.name{color:#e30613}
 body.farbe .z.name{color:#d7261e}
+body[data-art=collage]{background:#fff}
+body[data-art=collage] .z{font-weight:600;border-color:#141414}
+.f{position:absolute;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 3px 4px rgba(0,0,0,.32));color:#d7261e;font-family:BSC,sans-serif;font-weight:600;line-height:1;white-space:nowrap}
+.f span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:rgba(255,253,247,.86);clip-path:polygon(0 6%,31% 0,68% 4%,100% 1%,98.5% 48%,100% 96%,62% 100%,27% 95%,1% 99%,2% 52%)}
+.f.foto span{padding:6px}
+.f img{width:100%;height:100%;object-fit:cover;display:block}
+.f:hover span,.f:focus-visible span{background:#d7261e;color:#fff}
+.f:focus-visible{outline:0}

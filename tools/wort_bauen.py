@@ -47,6 +47,6 @@ out = ('<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name=
   '<script>window.WD=' + daten + '</script><script>' + lies('src/wort/wort.js') + '</script></body></html>\n')
 open(os.path.join(r, 'wort.html'), 'w', encoding='utf8').write(out)
 c = out.replace('<body>', '<body data-art="collage">').replace('Wortseite (Test)', 'Collage (Test)')
-c = re.sub(r'<nav aria-label="Ansicht">.*?</nav>', '<nav aria-label="Ansicht"><button type="button" data-bilder aria-pressed="true">Bilder</button></nav>', c, count=1)
+c = re.sub(r'<nav aria-label="Ansicht">.*?</nav>', '<nav aria-label="Ansicht"><button type="button" data-bilder aria-pressed="true">Bilder</button><button type="button" data-kaefer>Käfer</button></nav>', c, count=1)
 open(os.path.join(r, 'collage.html'), 'w', encoding='utf8').write(c)
 print('wort.html', len(out) // 1024, 'KB ·', len(projekte), 'Projekte ·', len(wunder), 'Wunder ·', len(links), 'Links')

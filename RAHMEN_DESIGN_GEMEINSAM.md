@@ -20,6 +20,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - **Carlito** (Regular, Bold) & **Lato Light** als `CarlitoLeicht` (`size-adjust:89%`). Größen: **35 / 22 / 16 / 14 / 12 / 11 px**.
 - Leicht ab 15 px (Lauftext, Antworten, große Beschriftungen), darunter Regular. Fettes bleibt fett.
 - Nie leicht: Logo, Wortmarke **dasein-design**, Kapiteltitel, alte Serifenwörter.
+- **Kursiv (DOCH!, 29.12.):** Deutsche Wörter, über die ein Erklärtext spricht, stehen kursiv (Lato Light Italic als Schnitt von `CarlitoLeicht`). Von Hand markiert, keine Automatik; nur in Erklärungen (Lernen & Theorie), nicht in Übungssätzen, Überschriften, Beispielzeilen oder schon Fettem. Teile `2694_kursiv`, Prüfung `tests/kursiv_check.py`.
 - Übungssatz & Ergebnis 22 px leicht, Artikel-Nomen 22 px fett. PASSAGE-Fragen 16 px fett.
 
 ## 4 · Abstände & Kanten
@@ -130,7 +131,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - **Desktop-Website:** eigenes Figma-Layout; alte Linien, blasse Kapitelbänder & alter Schalter. Nur auf Wunsch angleichen.
 
 ## 16 · Zurückgehen
-Branches: `vor-fehler`, `vor-reparaturen`, `vor-kartenliste`, `vor-zuletzt`, `vor-gemerkt`, `vor-fokus`, `vor-suche`, `vor-lebende-tabelle`, `vor-kasten-farbe` (DOCH!), `vor-angleich-25-12` (alle drei), `vor-ein-kopf`, `vor-seitenmenue` (alle drei), `vor-kapitelwechsel` (DOCH!, PASSAGE), `vor-viereck-oben` & `vor-viereck-gleich` (PASSAGE), `archiv-2026-12-22-vor-frisch`, `archiv-2026-12-15-vor-randlos`, `vor-ziel` (DOCH!). Feine Linien: `FILIGRAN = False`. Leichte Schrift: `LEICHT = false`. Sonst den Teil aus `teile.json` nehmen, Version erhöhen, neu bauen.
+Branches: `vor-fehler`, `vor-reparaturen`, `vor-kartenliste`, `vor-kursiv`, `vor-zuletzt`, `vor-gemerkt`, `vor-fokus`, `vor-suche`, `vor-lebende-tabelle`, `vor-kasten-farbe` (DOCH!), `vor-angleich-25-12` (alle drei), `vor-ein-kopf`, `vor-seitenmenue` (alle drei), `vor-kapitelwechsel` (DOCH!, PASSAGE), `vor-viereck-oben` & `vor-viereck-gleich` (PASSAGE), `archiv-2026-12-22-vor-frisch`, `archiv-2026-12-15-vor-randlos`, `vor-ziel` (DOCH!). Feine Linien: `FILIGRAN = False`. Leichte Schrift: `LEICHT = false`. Sonst den Teil aus `teile.json` nehmen, Version erhöhen, neu bauen.
 
 ## 17 · Abgelöst (nicht mehr bauen)
 Kapitelband in Farbe (14.12.) · Kapitelkästen mit Schatten «Ohne Seiten» (14.12.) · Schatten F unter der Punktlinie (19.12.) · Abschlusskanten (16.12.) · Seitenrand 18 px · dunkler Strich unter Aktivem · roter Schalterknopf · „Was DOCH bietet“ · Seitenmenü mit Farbbalken · Kopf 66 px mit gestrichelter Linie · graue & farbige Pop-up-Leisten (23.12.) · Viereck in Lernen unten, im Spiel fest 230 px, in Theorie kleiner (24.12.).

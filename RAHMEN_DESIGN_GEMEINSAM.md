@@ -105,6 +105,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - Mein Ziel: Schritte als Streifen auf einer Seite, mit Kreis 01 / 02 / 03; der spätere Schritt bleibt grau.
 - **Beispiele in „Lernen“ (DOCH!, 29.12.):** eine Liste, Zeilen abwechselnd #f4f4f2 / weiß, keine grauen Kästchen, die wie Knöpfe aussehen. Teil `2691_liste-lernen`.
 - **Alle Karten (DOCH!, 29.12.):** Der Kasten „Thema“ in Lernen (auf Karten ohne Kasten „Karte 1 / 20“) trägt einen Winkel ⌄ & öffnet die Liste aller Karten: 44-px-Zeilen abwechselnd, Nummer, Name fett, Beispiel grau, aktuelle Karte L4. Antippen springt & schließt, Zurück schließt zuerst die Liste. Teile `2692_kartenliste`.
+- **Gemerkt üben (DOCH!, 29.12.):** Zeile „04 Gemerkt üben“ in Tests (dazu im Seitenmenü). Was ein ♡ hat, wird zur Runde im Spiel, keine eigene Grafik; unter der Antwort „Beispiel“ statt „Warum“. Nichts davon zählt für Fehlerliste, Bestwerte oder Weitermachen.
 
 ## 13 · Pop-ups, Impressum, Notizen
 - Pop-up: Kopf siehe Abschnitt 7, eckig, × links, ohne runde Knöpfe oder Karten.
@@ -128,7 +129,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - **Desktop-Website:** eigenes Figma-Layout; alte Linien, blasse Kapitelbänder & alter Schalter. Nur auf Wunsch angleichen.
 
 ## 16 · Zurückgehen
-Branches: `vor-fehler`, `vor-reparaturen`, `vor-kartenliste`, `vor-fokus`, `vor-suche`, `vor-lebende-tabelle`, `vor-kasten-farbe` (DOCH!), `vor-angleich-25-12` (alle drei), `vor-ein-kopf`, `vor-seitenmenue` (alle drei), `vor-kapitelwechsel` (DOCH!, PASSAGE), `vor-viereck-oben` & `vor-viereck-gleich` (PASSAGE), `archiv-2026-12-22-vor-frisch`, `archiv-2026-12-15-vor-randlos`, `vor-ziel` (DOCH!). Feine Linien: `FILIGRAN = False`. Leichte Schrift: `LEICHT = false`. Sonst den Teil aus `teile.json` nehmen, Version erhöhen, neu bauen.
+Branches: `vor-fehler`, `vor-reparaturen`, `vor-kartenliste`, `vor-gemerkt`, `vor-fokus`, `vor-suche`, `vor-lebende-tabelle`, `vor-kasten-farbe` (DOCH!), `vor-angleich-25-12` (alle drei), `vor-ein-kopf`, `vor-seitenmenue` (alle drei), `vor-kapitelwechsel` (DOCH!, PASSAGE), `vor-viereck-oben` & `vor-viereck-gleich` (PASSAGE), `archiv-2026-12-22-vor-frisch`, `archiv-2026-12-15-vor-randlos`, `vor-ziel` (DOCH!). Feine Linien: `FILIGRAN = False`. Leichte Schrift: `LEICHT = false`. Sonst den Teil aus `teile.json` nehmen, Version erhöhen, neu bauen.
 
 ## 17 · Abgelöst (nicht mehr bauen)
 Kapitelband in Farbe (14.12.) · Kapitelkästen mit Schatten «Ohne Seiten» (14.12.) · Schatten F unter der Punktlinie (19.12.) · Abschlusskanten (16.12.) · Seitenrand 18 px · dunkler Strich unter Aktivem · roter Schalterknopf · „Was DOCH bietet“ · Seitenmenü mit Farbbalken · Kopf 66 px mit gestrichelter Linie · graue & farbige Pop-up-Leisten (23.12.) · Viereck in Lernen unten, im Spiel fest 230 px, in Theorie kleiner (24.12.).

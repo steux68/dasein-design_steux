@@ -55,9 +55,14 @@ What dasein-design can truthfully say about itself. The combination matters, not
 
 **Roles, always stated this way:** Arch. DI Cuong Tran-Viet is the owner (Inhaber) since 2003 and the legally responsible publisher. Steuart J Mackenzie Harrison is an architect who works with him (Mitarbeit) and designed the site. Never call the practice a partnership or say both run it.
 
+**Decided by Steuart (30 Dec 2026), do not raise again**
+
+- "Architect" in Steuart's Impressum entry stays in English: it is the title he was given.
+- The PDF names (guides, CVs, portfolio) stay visible, although the files do not exist yet.
+- The photo titles in Wunder stay in English.
+
 **Undecided**
 
-- Whether the client guides stay visible before their PDFs exist.
 - Final dasein-design logo for the phone title page.
 - When English goes live; tablet layout; one responsive site instead of two builds.
 

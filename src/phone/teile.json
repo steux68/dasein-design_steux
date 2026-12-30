@@ -430,6 +430,16 @@
   "datei": "1040_menue-knopf.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"feinschliff-css\">",
+  "datei": "1050_feinschliff.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"feinschliff-js\">",
+  "datei": "1050_feinschliff.js"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

@@ -60,12 +60,15 @@ try:
   pg.evaluate("history.back()"); pg.wait_for_timeout(700)
   must(not pg.evaluate("bmAuf()"), 'Zurück schließt das Seitenmenü')
   # Lebensläufe
-  pg.click('.tabA button[data-k="us"]'); pg.wait_for_timeout(400)
+  pg.click('.tabA button[data-k="us"]'); pg.wait_for_timeout(1800)
   n = pg.evaluate("document.querySelectorAll('#us .cvb:not(.more)').length")
   for i in range(n):
    el = pg.query_selector_all('#us .cvb:not(.more)')[i]
    if el.is_visible():
-    el.scroll_into_view_if_needed(); el.click(); pg.wait_for_timeout(400); chk('lebenslauf-%d' % i)
+    el.scroll_into_view_if_needed(); pg.wait_for_timeout(500); el.click(); pg.wait_for_timeout(900)   # gleich nach dem Scrollen zählt ein Tipp nicht; Knopf 0 & 1 öffnen, 2 & 3 schließen
+    must(i > 1 or el.get_attribute('aria-expanded') == 'true', 'Lebenslauf %d geht auf' % i)
+    must(pg.evaluate("e=>getComputedStyle(e.querySelector('.cvt'),'::after').content", el) == 'none', 'fremdes Wort im Knopf Lebenslauf %d' % i)
+    chk('lebenslauf-%d' % i)
   # 24.12.: deutsche Fassung muss deutsch sein (Text geändert, aber lang.js vergessen?)
   must(pg.evaluate("""![...document.querySelectorAll('#g-bio p,#us .intro,#downloads .intro,#services p')].some(p=>/\\b(the|and|with|we)\\b/i.test(p.textContent))"""), 'englischer Text in der deutschen Fassung')
   # Projekt-Pop-ups

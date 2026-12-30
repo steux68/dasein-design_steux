@@ -378,7 +378,7 @@ summary b,.cvb b{color:var(--red);font-weight:700;font-size:14px;margin-left:-3p
 .cvx .r2{animation-delay:.9s}
 @keyframes cvp{0%{transform:scale(1);opacity:.95}100%{transform:scale(1.9);opacity:0}}
 details[open] > summary .cvx .v,[aria-expanded=true] .cvx .v{display:none} details[open] > summary .cvx .r1,details[open] > summary .cvx .r2,[aria-expanded=true] .cvx .r1,[aria-expanded=true] .cvx .r2{display:none}
-details[open] > summary .cvt,[aria-expanded=true] .cvt{font-size:0} details[open] > summary .cvt::after,[aria-expanded=true] .cvt::after{content:"close";font-size:14px}
+details[open] > summary .cvt,[aria-expanded=true] .cvt{font-size:0}
 @media (prefers-reduced-motion:reduce){.cvx .r1,.cvx .r2{display:none}}
 details h4{margin:12px 0 2px;font-size:14px;color:var(--red);font-weight:700}
 details ul{margin:0;padding:0 0 0 14px;font-size:14px;line-height:1.4;color:#222} details li{margin:2px 0}

@@ -29,7 +29,7 @@
   if(steht&&last(jx,jy)<1&&(!oft||(wunsch===null?jy<=innerHeight/3:Math.abs(jy-w)<13))){if(G.classList.contains('voll'))G.classList.remove('voll');return;}
   /* erst der eigene Rand; nur wenn dort alles belegt ist, der andere */
   for(let s=0;s<2&&!(best&&best.n<1);s++){const x=xs[s];for(let a=0;a<=unten-oben;a+=12){for(const y of a?[w+a,w-a]:[w]){if(y<oben||y>unten)continue;const n=last(x,y)+a/10000+s/2;if(!best||n<best.n)best={n,x,y};}if(best&&best.n<1+s/2)break;}}
-  const re=best.x>W/2;if(G.classList.contains('rechts')!==re)G.classList.toggle('rechts');G.style.left=best.x+'px';G.style.top=Math.round(best.y)+'px';if(G.classList.contains('voll')!==(best.n>=1.5))G.classList.toggle('voll');}
+  const re=best.x>W/2;if(G.classList.contains('rechts')!==re)G.classList.toggle('rechts');G.style.left=best.x+'px';G.style.top=Math.round(best.y)+'px';if(G.classList.contains('voll')!==(best.n>=1))G.classList.toggle('voll');}
  /* erst schauen, wenn seit dem letzten Scrollen Ruhe ist & kein Finger auf der Seite liegt */
  let tipp=0;
  const lauf=()=>{uhr=0;const t=RUHE-(Date.now()-zuletzt);if(tipp>0||t>0){uhr=setTimeout(lauf,Math.max(t,200));return;}platz();};

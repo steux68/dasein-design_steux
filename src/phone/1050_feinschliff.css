@@ -1,0 +1,14 @@
+/* Feinschliff (30.12.2026): nur angleichen, nichts Neues */
+/* 1 Leistungen: Text ab x 16 wie überall; die drei Namen stehen gleich hoch, auch wenn darunter eine Zeile fehlt */
+html body main>section#services .lsr .lsr-f:not(#z0):not(#z1){padding-left:8px;padding-right:8px}
+html body #services .lsr-k button:not(#z0){display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+/* 2 Wunder-Pop-up: × links wie in allen Pop-ups */
+html body #wpop .wcard .top:not(#z0){flex-direction:row-reverse;justify-content:flex-end;gap:12px}
+html body #wpop button#wback:not(#z0):not(#z1):not(#z2):not(#z3){transform:none}
+/* 3 schmale Handys: Logo & Schalter berühren sich nicht (unter 360 px), die Impressum-Leiste verdeckt keine Beschriftung */
+@media (max-width:359px){
+html body header .logo span:not(#z0):not(#z1):not(#z2){font-size:calc(13.75vw - 21.3px)!important}
+}
+@media (max-width:374px){
+html body #start .pin:is([href="#services"],[href="#projects"]) span:not(#z0){translate:-8px 0}
+}

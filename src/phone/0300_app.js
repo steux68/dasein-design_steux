@@ -27,7 +27,7 @@
   addEventListener('resize',()=>cuts.forEach(g=>setCut(g,!g.classList.contains('shut'))));
   let lastScroll=0, tap=null; addEventListener('scroll',()=>{ lastScroll=performance.now(); },{passive:true});
   addEventListener('pointerdown',e=>{ tap={x:e.clientX,y:e.clientY,t:performance.now(),moving:performance.now()-lastScroll<300}; },{passive:true,capture:true});
-  const realTap=e=>{ if(!tap) return e.detail===0; return !tap.moving && Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<12 && performance.now()-tap.t<800; };
+  const realTap=e=>{ if(e.detail===0) return true; /* Tastatur & Vorleseprogramm, auch nach einer Berührung */ if(!tap) return false; return !tap.moving && Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<12 && performance.now()-tap.t<800; };
   const reCut=()=>cuts.forEach(g=>{ if(g.classList.contains('shut')) setCut(g,false); });
   if(document.fonts) document.fonts.ready.then(reCut); addEventListener('load',reCut);
   document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',e=>{ if(!realTap(e)) return; const g=document.getElementById(b.dataset.g), op=g.classList.contains('shut');
@@ -41,11 +41,13 @@
       sw.setAttribute('aria-pressed',String(on)); wd.hidden=!on; if(!on) wp.hidden=true; document.documentElement.classList.toggle('dlg',on); if(on) wd.scrollTop=0; };
     sw.addEventListener('click',()=>set(sw.getAttribute('aria-pressed')!=='true'));
     const vis=()=>[...grid.querySelectorAll('.wg:not(.again)')];
+    /* Datum im Pop-up auf Deutsch (30.12.2026): Thu 22 Oct · 19:40 → Do 22. Okt · 19:40 */
+    const wann=s=>document.documentElement.lang==='en'?s:s.replace(/^(\w+) (\d+) Oct/,(m,t,n)=>({Mon:'Mo',Tue:'Di',Wed:'Mi',Thu:'Do',Fri:'Fr',Sat:'Sa',Sun:'So'}[t]||t)+' '+n+'. Okt');
     function pop(t){ const v=vis(); cur=v.indexOf(t); const d=t.dataset; let h='';
       const note=t.classList.contains('wnote');
-      if(d.img) h='<div class="wph"><img class="wpi" src="'+d.img+'" alt="">'+document.getElementById('wparr').innerHTML+'</div><p class="wpd">'+d.when+'</p><p class="wpl">'+d.line+'</p><p class="wpt">'+bildtext(d.img)+'</p>';
+      if(d.img) h='<div class="wph"><img class="wpi" src="'+d.img+'" alt="">'+document.getElementById('wparr').innerHTML+'</div><p class="wpd">'+wann(d.when)+'</p><p class="wpl">'+d.line+'</p><p class="wpt">'+bildtext(d.img)+'</p>';
       else h='<div class="wsq'+(note?' n':'')+'">'+(note?'<i class="wpq">“</i>':'<small>'+d.src+'</small>')+'<p class="wpl'+(note?' q':'')+'">'+d.line+'</p>'
-        +(d.url?'<a href="'+d.url+'" target="_blank" rel="noopener">read the article ↗</a>':'')+'</div><p class="wpd">'+d.when+'</p>';
+        +(d.url?'<a href="'+d.url+'" target="_blank" rel="noopener">read the article ↗</a>':'')+'</div><p class="wpd">'+wann(d.when)+'</p>';
       wb.innerHTML=h; wb.scrollTop=0; document.getElementById('wpk').innerHTML='wonder <b>'+String(cur+1).padStart(2,'0')+'</b> / '+v.length; wp.hidden=false; }
     tiles.forEach(t=>t.addEventListener('click',()=>pop(t)));
     /* with a category chosen, a tap anywhere outside the photos and labels brings all photos back */

@@ -7,12 +7,13 @@
   addEventListener('wheel',e=>{ if(wo.hidden||!pop.hidden&&false) return; if(!e.target.closest||!e.target.closest('#dwon')) return; e.stopImmediatePropagation(); e.preventDefault(); sc.scrollTop+=e.deltaY; },{passive:false,capture:true});
   /* the scroll arrow at the foot works on wonder too: a screen further down, at the end "top" */
   const nx=document.getElementById('nextp');
-  const nxl=()=>{ if(!nx||wo.hidden) return; const end=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4; nx.classList.toggle('up',end); nx.classList.remove('hint'); nx.style.width='90px'; nx.lastChild.textContent=end?'top':'scroll'; };
+  const nxl=()=>{ if(!nx||wo.hidden) return; const end=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4; nx.classList.toggle('up',end); nx.classList.remove('hint'); nx.style.width='110px'; if(end) nx.removeAttribute('aria-label'); else nx.setAttribute('aria-label','next page'); nx.lastChild.textContent=end?'back to the top':'scroll'; };
   sc.addEventListener('scroll',nxl,{passive:true});
   if(nx) addEventListener('click',e=>{ if(wo.hidden||!e.target.closest||!e.target.closest('#nextp')) return; e.preventDefault(); e.stopImmediatePropagation();
     const end=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4; sc.scrollTo({top:end?0:sc.scrollTop+sc.clientHeight-95,behavior:'smooth'}); },true);
   addEventListener('keydown',e=>{ if(wo.hidden) return; if(e.key==='Escape'){ if(!pop.hidden) pop.hidden=true; else set(false); e.stopImmediatePropagation(); }
-    else if(!pop.hidden&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){ step(e.key==='ArrowLeft'?-1:1); e.stopImmediatePropagation(); } else e.stopImmediatePropagation(); },true);
+    else if(!pop.hidden&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){ step(e.key==='ArrowLeft'?-1:1); e.stopImmediatePropagation(); }
+    else if(!pop.hidden&&e.key==='Tab'){ /* Tab bleibt im Pop-up (30.12.2026) */ const b=[...pop.querySelectorAll('button')], i=b.indexOf(document.activeElement); e.preventDefault(); b[(i+(e.shiftKey?-1:1)+b.length)%b.length].focus(); e.stopImmediatePropagation(); } else e.stopImmediatePropagation(); },true);
   function lay(items,W){ const out=[]; let y=0, row=[];
     const worst=(r,h)=>Math.max(...r.map(o=>{ const w=o.a/h; return Math.max(w/h,h/w); }));
     const flush=()=>{ const sa=row.reduce((a,o)=>a+o.a,0), h=sa/W; let x=0; row.forEach(o=>{ const w=o.a/h; out.push({...o,x,y,w,h}); x+=w; }); y+=h; row=[]; };
@@ -79,8 +80,10 @@
     fla=requestAnimationFrame(drift); }
   /* the pop-up: a square card, the photo whole, date and one sentence; previous / next; a click beside it goes back */
   const vis=()=>tiles.filter(t=>!t.hidden);
+  /* Datum auf Deutsch, wie in der Handy-App (30.12.2026): Thu 22 Oct → Do 22. Okt */
+  const wann=s=>document.documentElement.lang==='en'?s:s.replace(/^(\w+) (\d+) Oct/,(m,t,n)=>({Mon:'Mo',Tue:'Di',Wed:'Mi',Thu:'Do',Fri:'Fr',Sat:'Sa',Sun:'So'}[t]||t)+' '+n+'. Okt');
   function show(t){ const v=vis(); cur=v.indexOf(t); const d=t.dataset;
-    body.innerHTML='<img src="'+d.img+'" alt=""><p class="d">'+d.when+'</p><p class="l">'+d.line+'</p>'+'<p class="dwt">'+bildtext(d.img)+'</p>';
+    body.innerHTML='<img src="'+d.img+'" alt=""><p class="d">'+wann(d.when)+'</p><p class="l">'+d.line+'</p>'+'<p class="dwt">'+bildtext(d.img)+'</p>';
     document.getElementById('dwk').innerHTML='wonder <b>'+String(cur+1).padStart(2,'0')+'</b> / '+v.length; pop.hidden=false; }
   const step=k=>{ const v=vis(); show(v[(cur+k+v.length)%v.length]); };
   tiles.forEach(t=>t.addEventListener('click',()=>show(t)));

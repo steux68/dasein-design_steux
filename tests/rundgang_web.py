@@ -85,6 +85,9 @@ try:
   if w:
    w[0].click(); pg.wait_for_timeout(700)
    must(pg.evaluate("!document.getElementById('dwpop').hidden"), 'Wunder-Pop-up geht auf'); chk('wunder-popup')
+   must(not pg.evaluate("/\\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\b/.test(document.querySelector('.dwbody .d').textContent)"), 'Wunder-Datum auf Deutsch')
+   for _ in range(4): pg.keyboard.press('Tab')
+   must(pg.evaluate("document.getElementById('dwpop').contains(document.activeElement)"), 'Tab bleibt im Wunder-Pop-up')
    pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
   pg.click('#dwsw'); pg.wait_for_timeout(1000)
   must(pg.evaluate("document.getElementById('dwsw').getAttribute('aria-pressed')") == 'false', 'Wunder geht zu')

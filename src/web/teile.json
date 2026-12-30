@@ -225,6 +225,16 @@
   "datei": "0350_titel-umriss.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"feinschliff\">",
+  "datei": "0360_feinschliff.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script>",
+  "datei": "0360_feinschliff.js"
+ },
+ {
   "art": "html",
   "text": "\n</body>\n</html>\n"
  }

@@ -1,0 +1,7 @@
+/* Feinschliff (30.12.2026): nur angleichen, nichts Neues */
+/* 1 Lebenslauf: Überschrift & Punktreihe bleiben in einer Zeile */
+.cvmore .pkt{display:flex;white-space:nowrap}
+.cvmore .pkt span+span{flex:1;min-width:0;display:flex;justify-content:flex-end;overflow:hidden}
+/* 2 Pfeil unten (scrollen, nach oben): weißer Grund, damit er auf Text & Bildern lesbar bleibt */
+.nextp svg{background:#fff;border-radius:50%}
+.nextp span{background:#fff;white-space:nowrap}

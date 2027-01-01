@@ -16,10 +16,14 @@
 })(0);
 /* Kante über der unteren Leiste (01.01.2027): liegt dort gerade die Lücke zwischen zwei Karten, verschwindet sie; --kl & --kr sind die Kartenränder, von der Leiste aus gemessen */
 (function(){const n=document.querySelector("nav.tabA"),r=e=>e.getBoundingClientRect();if(!n)return;let w=0;
- const karten=()=>{return [...document.querySelectorAll("main>section.pg")].filter(s=>s.offsetHeight).map(s=>{const b=r(s);return [b.top+(s.id==="start"?12:0),b.bottom,b.left+7,b.right-7];});};
- const pruef=()=>{w=0;if(n.hidden||!(document.body.classList.contains("kheim")))return;const N=r(n),K=karten(),y=N.top-4;if(!N.height||!K.length)return;
+ /* Wunder: eine Karte hinter allem. Sie beginnt 12 px unter dem Kopf & endet am Seitenende genau an der Kante; gemessen vom Bilderfeld aus */
+ const wunder=(S,g,y)=>{const o=r(g).top-r(S).top+S.scrollTop,e=S.scrollHeight-(r(S).bottom-y);g.style.setProperty("--wo",o-12+"px");g.style.setProperty("--wu",e-o-g.offsetHeight+"px");};
+ const karten=()=>{const S=document.getElementById("wonder"),g=document.getElementById("wgrid");if(!document.body.classList.contains("kheim")){if(!g||!S.offsetHeight)return [];const b=r(g);wunder(S,g,r(n).top-4);return [[-1e6,1e6,b.left-9,b.right+9]];}
+  return [...document.querySelectorAll("main>section.pg")].filter(s=>s.offsetHeight).map(s=>{const b=r(s);return [b.top+(s.id==="start"?12:0),b.bottom,b.left+7,b.right-7];});};
+ const pruef=()=>{w=0;if(n.hidden)return;const N=r(n),K=karten(),y=N.top-4;if(!N.height||!K.length)return;
   n.style.setProperty("--kl",K[0][2]-N.left+"px");n.style.setProperty("--kr",N.right-K[0][3]+"px");n.classList.toggle("luecke",!K.some(k=>y>k[0]&&y<=k[1]+1));};
  const bald=()=>{if(!w)w=requestAnimationFrame(pruef);};
  window.addEventListener("scroll",bald,{passive:true});addEventListener("resize",bald);new MutationObserver(bald).observe(n,{attributes:true,attributeFilter:["hidden"]});new MutationObserver(bald).observe(document.body,{attributes:true,attributeFilter:["class"]});
+ {const g=document.getElementById("wgrid");if(g&&window.ResizeObserver)new ResizeObserver(bald).observe(g);}
  [0,400,1500].forEach(t=>setTimeout(bald,t));
 })();

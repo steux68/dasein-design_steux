@@ -1,4 +1,4 @@
-/* 01.01.2027 Karten: merkt am body, ob „Werk“ offen ist (grauer Grund, weiße Karten; Stil in 1060_karten.css); im Wunder bleibt alles weiß */
+/* 01.01.2027 Karten: merkt am body, ob „Werk“ offen ist (weiße Karten mit Schatten; Stil in 1060_karten.css); im Wunder bleibt alles weiß */
 (function(){const w=document.getElementById("wonder"),m=()=>document.body.classList.toggle("kheim",!(w&&!w.hidden));
  if(w)new MutationObserver(m).observe(w,{attributes:true,attributeFilter:["hidden"]});
  m();

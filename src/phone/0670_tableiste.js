@@ -28,7 +28,8 @@
  let tab='us',frei=true;/* frei: beim Öffnen ist noch kein Tab markiert */
  function mark(){nav.querySelectorAll('button').forEach(b=>{if(!frei&&b.dataset.k===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
  const head=()=>{const h=document.querySelector('header');return h?h.getBoundingClientRect().bottom:0;};
- const toEl=(el,sm)=>{if(!el)return;scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-head()),behavior:sm?'smooth':'auto'});};
+ const oben=el=>el.getBoundingClientRect().top-head()-(document.body.classList.contains('kheim')&&el.matches('main>section.pg')?12:0);/* 12 px Lücke zwischen Kopf & Karte (01.01.2027) */
+ const toEl=(el,sm)=>{if(!el)return;scrollTo({top:Math.max(0,oben(el)+scrollY),behavior:sm?'smooth':'auto'});};
  function wonderOff(){const w=$('wonder');if(w&&!w.hidden){const s=$('wsw');if(s)s.click();}}
  function setTab(k){setTimeout(()=>{try{crail()}catch(e){}},0);const ch=k!==document.body.dataset.tab;tab=k;document.body.dataset.tab=k;mark();if(window.AppBack)AppBack.sync();req();
   /* eingeklappte Raster (.cut) messen sich bei resize neu; versteckte Seiten hatten Höhe 0 */
@@ -37,7 +38,7 @@
  function go(k,target,sm){frei=false;wonderOff();setTab(k);lock=Date.now()+1200;
   requestAnimationFrame(()=>{const el=target==='start'?null:($(target)||$(k));if(!el){scrollTo({top:0,behavior:sm?'smooth':'auto'});return;}toEl(el,sm);
    /* Bilder darüber können beim Scrollen noch nachladen: am Ende genau nachrücken */
-   const fix=()=>{if(Date.now()<lock+200&&Math.abs(el.getBoundingClientRect().top-head())>3)toEl(el,false);};setTimeout(fix,650);setTimeout(fix,1100);});}
+   const fix=()=>{if(Date.now()<lock+200&&Math.abs(oben(el))>3)toEl(el,false);};setTimeout(fix,650);setTimeout(fix,1100);});}
  /* beim Scrollen zeigt die Leiste, wo man ist (wie auf der Website) */
  const ORD=['start','us','services','projects','downloads','contact','legal'];let lock=0,spyR=0;
  function spy(){spyR=0;if(Date.now()<lock)return;const y=head()+90;let cur='start';ORD.forEach(id=>{const e=$(id);if(e&&e.getBoundingClientRect().top<=y)cur=id;});

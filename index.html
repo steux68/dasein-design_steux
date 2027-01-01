@@ -640,8 +640,8 @@ window.bildtext=function(src){var t=window.BT[String(src||"").split("/").pop()];
   function placeMap(){
     if(!map) return;
     const s=S, box=document.getElementById('mapbox'); if(!box) return; const hb=document.getElementById('holder').getBoundingClientRect(), r=box.getBoundingClientRect();
-    clip.style.cssText=`left:${225*s}px;top:${42}px;width:${1100*s}px;height:${hb.height-42}px`;
-    wrap.style.cssText=`left:${r.left-hb.left-225*s}px;top:${r.top-hb.top-42}px;width:${r.width}px;height:${r.height}px`;
+    clip.style.cssText=`left:${225*s}px;top:${36}px;width:${1100*s}px;height:${hb.height-36}px`;
+    wrap.style.cssText=`left:${r.left-hb.left-225*s}px;top:${r.top-hb.top-36}px;width:${r.width}px;height:${r.height}px`;
     const mz=document.getElementById('mz'); mz.style.cssText=`right:8px;top:${r.height/2-40}px`;   /* a little in from the map's right edge */
     mz.querySelectorAll('button').forEach(b=>{b.style.width=b.style.height='26px';});
   }
@@ -1079,7 +1079,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 if(m&&m.tagName!=="MAIN"&&!m.getAttribute("role"))m.setAttribute("role","main");
 if(!document.querySelector("h1")){var h=document.createElement("h1");h.textContent="dasein-design \u00b7 architecture + design \u00b7 Wien";h.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0";var t=m||document.body;t.insertBefore(h,t.firstChild);}
 document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||"").trim()&&!b.getAttribute("aria-label"))b.setAttribute("aria-label","show or hide the full text");});})();</script>
-<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20261230152914"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
+<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20270101042306"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
 .enT{position:fixed;z-index:9999;background:#333;color:#fff;font:600 13px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}.enT.on{opacity:1;transform:none}#ddlang button[data-l="en"]{color:#757571}
 </style><style id="rand-css">/* Wortmarke senkrecht etwas weiter weg vom Logo (Steuart 29.11.) */
 [class*="rotate-90"] > div > p.text-\[50px\]{padding-right:12px}
@@ -1366,6 +1366,37 @@ html body .rz-us::before,html body .rz-dl::before,html body .rz-ko::before{backg
 (()=>{const p=document.getElementById('dwpop'),x=document.getElementById('dwx');if(!p||!x)return;let vor=null;
 p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.setAttribute('aria-labelledby','dwk');
 new MutationObserver(()=>{if(!p.hidden){if(!p.contains(document.activeElement)){vor=document.activeElement;x.focus({preventScroll:true});}}else if(vor){if(vor.isConnected&&vor.checkVisibility())vor.focus({preventScroll:true});vor=null;}}).observe(p,{attributes:true,attributeFilter:['hidden']});})();
+</script><style id="karten">/* 01.01.2027 Karten (Steuart, Fassung A): jeder Abschnitt ist eine weiße Karte auf weißem Grund mit dem klaren Schatten L4, Ecken 8 px, Abstand 12 px.
+   Kein Grau (Steuart: zwischen Menü & Seitentitel gefällt es nicht). Die Karten (.kt aus 0370_karten.js) liegen hinter dem Inhalt; die fünf Spalten & ihre Linien bleiben. Startseite & Wunder ohne Karte. */
+html body .pg.rs:not(#z0):not(#z1){background:none!important}
+html body .rz:not(#z0):not(#z1)::before{display:none!important}
+.kt{position:absolute;grid-column:1/-1;left:0;right:0;top:42px;bottom:-30px;z-index:-1;border-radius:8px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);pointer-events:none}
+/* bottom −30: Die nächste Karte beginnt 42 px unter dem Anfang ihrer Seite (Platz für das Menü), so bleiben 12 px Abstand */
+.kt.oben{bottom:auto;height:calc(var(--k2) - 54px)}
+.kt.unten{top:var(--k2)}
+.rz-ko .kt.unten{bottom:12px}
+.rz-us{min-height:calc(1024px / var(--iz,1))!important}
+/* „Information“ ist nur so hoch wie ihr Inhalt, „Links“ rückt nach: 18 in der Karte, 12 Abstand, 12 in der nächsten */
+.rz .lkt,.rz .lks{margin-top:calc(24px + 18px)!important}
+/* Masken: Rand frei für den Schatten der Karten (die linke deckt alte Social-Media-Zeichen zu, nicht entfernen); oben so breit, dass kein Schatten neben dem Menü herausschaut */
+.stage>.mask[style*="left:0"]{clip-path:inset(0 24px 0 0)}
+.stage>.mask[style*="left:1325px"]{clip-path:inset(0 0 0 24px)}
+.stage>.mask[style*="height:32px"]:not(#z0){height:calc(36 * var(--u))!important;box-shadow:24px 0 #fff,-24px 0 #fff}
+/* Punktlinie unter jedem Titel */
+html body .rz h3:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){padding-bottom:12px!important}
+.rz h3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px)}
+</style><script>/* 01.01.2027 Karten: legt die weißen Karten hinter den Inhalt (Stil in 0370_karten.css). Downloads & Kontakt haben zwei Karten; --k2 = Anfang der zweiten */
+(function(){
+ const Z=[...document.querySelectorAll('.rz')],zwei={'rz-dl':'.lkt','rz-ko':'.imps'};
+ const karte=c=>{const i=document.createElement('i');i.className='kt'+c;i.setAttribute('aria-hidden','true');return i;};
+ const P=[];
+ Z.forEach(z=>{const k=Object.keys(zwei).find(x=>z.classList.contains(x)),t=k&&z.querySelector(zwei[k]);
+  if(t){z.prepend(karte(' oben'),karte(' unten'));P.push([z,t]);}else z.prepend(karte(''));});
+ const mess=()=>P.forEach(([z,t])=>{const y=Math.round(t.getBoundingClientRect().top-z.getBoundingClientRect().top-12)+'px';if(z.style.getPropertyValue('--k2')!==y)z.style.setProperty('--k2',y);});
+ mess();addEventListener('resize',mess);
+ if(window.ResizeObserver){const ro=new ResizeObserver(mess);P.forEach(([z])=>ro.observe(z));}
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mess);
+})();
 </script>
 </body>
 </html>

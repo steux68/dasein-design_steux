@@ -235,6 +235,16 @@
   "datei": "0360_feinschliff.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"karten\">",
+  "datei": "0370_karten.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script>",
+  "datei": "0370_karten.js"
+ },
+ {
   "art": "html",
   "text": "\n</body>\n</html>\n"
  }

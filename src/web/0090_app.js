@@ -46,8 +46,8 @@
   function placeMap(){
     if(!map) return;
     const s=S, box=document.getElementById('mapbox'); if(!box) return; const hb=document.getElementById('holder').getBoundingClientRect(), r=box.getBoundingClientRect();
-    clip.style.cssText=`left:${225*s}px;top:${42}px;width:${1100*s}px;height:${hb.height-42}px`;
-    wrap.style.cssText=`left:${r.left-hb.left-225*s}px;top:${r.top-hb.top-42}px;width:${r.width}px;height:${r.height}px`;
+    clip.style.cssText=`left:${225*s}px;top:${36}px;width:${1100*s}px;height:${hb.height-36}px`;
+    wrap.style.cssText=`left:${r.left-hb.left-225*s}px;top:${r.top-hb.top-36}px;width:${r.width}px;height:${r.height}px`;
     const mz=document.getElementById('mz'); mz.style.cssText=`right:8px;top:${r.height/2-40}px`;   /* a little in from the map's right edge */
     mz.querySelectorAll('button').forEach(b=>{b.style.width=b.style.height='26px';});
   }

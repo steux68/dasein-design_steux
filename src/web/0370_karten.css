@@ -1,0 +1,19 @@
+/* 01.01.2027 Karten (Steuart, Fassung A): jeder Abschnitt ist eine weiße Karte auf weißem Grund mit dem klaren Schatten L4, Ecken 8 px, Abstand 12 px.
+   Kein Grau (Steuart: zwischen Menü & Seitentitel gefällt es nicht). Die Karten (.kt aus 0370_karten.js) liegen hinter dem Inhalt; die fünf Spalten & ihre Linien bleiben. Startseite & Wunder ohne Karte. */
+html body .pg.rs:not(#z0):not(#z1){background:none!important}
+html body .rz:not(#z0):not(#z1)::before{display:none!important}
+.kt{position:absolute;grid-column:1/-1;left:0;right:0;top:42px;bottom:-30px;z-index:-1;border-radius:8px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);pointer-events:none}
+/* bottom −30: Die nächste Karte beginnt 42 px unter dem Anfang ihrer Seite (Platz für das Menü), so bleiben 12 px Abstand */
+.kt.oben{bottom:auto;height:calc(var(--k2) - 54px)}
+.kt.unten{top:var(--k2)}
+.rz-ko .kt.unten{bottom:12px}
+.rz-us{min-height:calc(1024px / var(--iz,1))!important}
+/* „Information“ ist nur so hoch wie ihr Inhalt, „Links“ rückt nach: 18 in der Karte, 12 Abstand, 12 in der nächsten */
+.rz .lkt,.rz .lks{margin-top:calc(24px + 18px)!important}
+/* Masken: Rand frei für den Schatten der Karten (die linke deckt alte Social-Media-Zeichen zu, nicht entfernen); oben so breit, dass kein Schatten neben dem Menü herausschaut */
+.stage>.mask[style*="left:0"]{clip-path:inset(0 24px 0 0)}
+.stage>.mask[style*="left:1325px"]{clip-path:inset(0 0 0 24px)}
+.stage>.mask[style*="height:32px"]:not(#z0){height:calc(36 * var(--u))!important;box-shadow:24px 0 #fff,-24px 0 #fff}
+/* Punktlinie unter jedem Titel */
+html body .rz h3:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){padding-bottom:12px!important}
+.rz h3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px)}

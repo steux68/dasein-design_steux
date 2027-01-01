@@ -21,3 +21,10 @@ html body #bmP .bmv:not(#z0):not(#z1){height:auto;min-height:58px;padding-top:12
 #bmP .bmv .bmtx b{display:block}
 #bmP .bmv .bmg{display:block;margin-top:4px;font-size:14px;font-weight:400;line-height:18px;color:#6e6e6a;white-space:normal}
 #bmP .bmv[aria-expanded=true] .bmg{display:none}
+/* Kante über der unteren Leiste (Steuart, 01.01.2027, 22:52), Spiegelbild zum Kopf: Was man sieht, endet immer als Karte mit Schatten auf Höhe des oberen Ticks, dann 12 px Weiß, dann schweben die fünf Felder.
+   ::after deckt den Inhalt dahinter zu, ::before ist die Unterkante (nur ihr Schatten ist zu sehen). Läuft gerade eine Lücke zwischen zwei Karten vorbei, ist sie aus (.luecke aus dem Skript daneben). Zurück: Branch vor-kante */
+html body.kheim nav.tabA:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20):not(#y1#y2#y3#y4#y5#y6#y7#y8)::after{content:"";position:absolute;top:-4px;right:calc(var(--kr,8px) - 8px);bottom:0;left:calc(var(--kl,8px) - 8px);z-index:-1;background:#fff;pointer-events:none}
+html body.kheim nav.tabA:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20):not(#y1#y2#y3#y4#y5#y6#y7#y8)::before{content:"";position:absolute;right:var(--kr,8px);bottom:calc(100% + 4px);left:var(--kl,8px);height:48px;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);clip-path:inset(48px -8px -12px);pointer-events:none;transition:opacity .12s}
+html body.kheim nav.tabA.luecke:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20):not(#y1#y2#y3#y4#y5#y6#y7#y8)::before{opacity:0}
+/* Titelseite: overflow:clip schnitt den Schatten der Unterkante ab (Steuarts Bild, 22:52) */
+html body.kheim main>section#start.pg:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20):not(#y1#y2#y3#y4#y5#y6#y7#y8){overflow:visible!important;clip-path:inset(0 0 -12px)!important}

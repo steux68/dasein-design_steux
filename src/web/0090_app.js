@@ -46,13 +46,16 @@
   function placeMap(){
     if(!map) return;
     const s=S, box=document.getElementById('mapbox'); if(!box) return; const hb=document.getElementById('holder').getBoundingClientRect(), r=box.getBoundingClientRect();
-    clip.style.cssText=`left:${225*s}px;top:${36}px;width:${1100*s}px;height:${hb.height-36}px`;
-    wrap.style.cssText=`left:${r.left-hb.left-225*s}px;top:${r.top-hb.top-36}px;width:${r.width}px;height:${r.height}px`;
+    const mt=document.querySelector('.stage>.mask[style*="height:32px"]').getBoundingClientRect().bottom-hb.top; /* Unterkante des Menüs, auch auf kleinen Bildschirmen */
+    clip.hidden=s/Math.max(s,.7)<.6; /* Handy mit Desktop-Ansicht: Die Live-Karte wäre riesig, dort bleibt das Kartenbild mit „Karte öffnen“ */
+    clip.style.cssText=`left:${225*s}px;top:${mt}px;width:${1100*s}px;height:${hb.height-mt}px`;
+    wrap.style.cssText=`left:${r.left-hb.left-225*s}px;top:${r.top-hb.top-mt}px;width:${r.width}px;height:${r.height}px`;
     const mz=document.getElementById('mz'); mz.style.cssText=`right:8px;top:${r.height/2-40}px`;   /* a little in from the map's right edge */
     mz.querySelectorAll('button').forEach(b=>{b.style.width=b.style.height='26px';});
   }
   const VIEW=[48.211114,16.337330], VIEW_ZOOM=17;   // default view chosen by Steuart
-  function homeView(z){ map.invalidateSize(); map.setView(VIEW,z||VIEW_ZOOM,{animate:false}); }
+  function homeView(z){ map.invalidateSize(); map.setView(VIEW,z||VIEW_ZOOM,{animate:false}); pinDa(); }
+  function pinDa(){ map.panInside(HOME,{paddingTopLeft:[40,60],paddingBottomRight:[40,40],animate:false}); }   /* kleine Fenster: die Nadel bleibt im Bild */
   function marker(){
     const s=S, W=34*s, H=44*s;
     return L.divIcon({className:'',iconSize:[W,H],iconAnchor:[W/2,H],
@@ -282,7 +285,7 @@
       pin=L.marker(HOME,{icon:marker(),keyboard:false}).addTo(map); map.on('move zoom resize',flipLabel); flipLabel();
       document.getElementById('zin').onclick=()=>map.zoomIn();
       document.getElementById('zout').onclick=()=>map.zoomOut();
-      document.getElementById('zhome').onclick=()=>map.flyTo(VIEW,VIEW_ZOOM,{duration:reduce?0:.6});   /* back to the start view */
+      document.getElementById('zhome').onclick=()=>{map.once('moveend',()=>setTimeout(pinDa,0));map.flyTo(VIEW,VIEW_ZOOM,{duration:reduce?0:.6});};   /* back to the start view */
       sc.addEventListener('scroll',placeMap,{passive:true});
       /* the map sits above the pages, so pass mouse-wheel scrolling on to the pages underneath */
       wrap.addEventListener('wheel',e=>{e.preventDefault(); sc.scrollBy({top:e.deltaY/S});},{passive:false});

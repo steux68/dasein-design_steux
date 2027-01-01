@@ -102,4 +102,6 @@ print('JS-Fehler:', len(errs)); [print(' ', e) for e in errs[:10]]
 print('Platzhalter:', len(hits)); [print(' ', h) for h in hits[:20]]
 print('Abläufe kaputt:', len(fails)); [print(' ', f) for f in fails]
 if notes: print('Bekannt offen (nur Hinweis):', ', '.join(sorted(notes)))
-sys.exit(1 if errs or hits or fails else 0)
+import subprocess
+karten = subprocess.call([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'karten_web_check.py')])  # 01.01.2027: Karten auch bei kleinen Fenstern
+sys.exit(1 if errs or hits or fails or karten else 0)

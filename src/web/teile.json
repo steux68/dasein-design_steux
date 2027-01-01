@@ -245,6 +245,11 @@
   "datei": "0370_karten.js"
  },
  {
+  "art": "script",
+  "tag": "<script>",
+  "datei": "0380_titel-stups.js"
+ },
+ {
   "art": "html",
   "text": "\n</body>\n</html>\n"
  }

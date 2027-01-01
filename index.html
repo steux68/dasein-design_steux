@@ -640,13 +640,16 @@ window.bildtext=function(src){var t=window.BT[String(src||"").split("/").pop()];
   function placeMap(){
     if(!map) return;
     const s=S, box=document.getElementById('mapbox'); if(!box) return; const hb=document.getElementById('holder').getBoundingClientRect(), r=box.getBoundingClientRect();
-    clip.style.cssText=`left:${225*s}px;top:${36}px;width:${1100*s}px;height:${hb.height-36}px`;
-    wrap.style.cssText=`left:${r.left-hb.left-225*s}px;top:${r.top-hb.top-36}px;width:${r.width}px;height:${r.height}px`;
+    const mt=document.querySelector('.stage>.mask[style*="height:32px"]').getBoundingClientRect().bottom-hb.top; /* Unterkante des Menüs, auch auf kleinen Bildschirmen */
+    clip.hidden=s/Math.max(s,.7)<.6; /* Handy mit Desktop-Ansicht: Die Live-Karte wäre riesig, dort bleibt das Kartenbild mit „Karte öffnen“ */
+    clip.style.cssText=`left:${225*s}px;top:${mt}px;width:${1100*s}px;height:${hb.height-mt}px`;
+    wrap.style.cssText=`left:${r.left-hb.left-225*s}px;top:${r.top-hb.top-mt}px;width:${r.width}px;height:${r.height}px`;
     const mz=document.getElementById('mz'); mz.style.cssText=`right:8px;top:${r.height/2-40}px`;   /* a little in from the map's right edge */
     mz.querySelectorAll('button').forEach(b=>{b.style.width=b.style.height='26px';});
   }
   const VIEW=[48.211114,16.337330], VIEW_ZOOM=17;   // default view chosen by Steuart
-  function homeView(z){ map.invalidateSize(); map.setView(VIEW,z||VIEW_ZOOM,{animate:false}); }
+  function homeView(z){ map.invalidateSize(); map.setView(VIEW,z||VIEW_ZOOM,{animate:false}); pinDa(); }
+  function pinDa(){ map.panInside(HOME,{paddingTopLeft:[40,60],paddingBottomRight:[40,40],animate:false}); }   /* kleine Fenster: die Nadel bleibt im Bild */
   function marker(){
     const s=S, W=34*s, H=44*s;
     return L.divIcon({className:'',iconSize:[W,H],iconAnchor:[W/2,H],
@@ -876,7 +879,7 @@ window.bildtext=function(src){var t=window.BT[String(src||"").split("/").pop()];
       pin=L.marker(HOME,{icon:marker(),keyboard:false}).addTo(map); map.on('move zoom resize',flipLabel); flipLabel();
       document.getElementById('zin').onclick=()=>map.zoomIn();
       document.getElementById('zout').onclick=()=>map.zoomOut();
-      document.getElementById('zhome').onclick=()=>map.flyTo(VIEW,VIEW_ZOOM,{duration:reduce?0:.6});   /* back to the start view */
+      document.getElementById('zhome').onclick=()=>{map.once('moveend',()=>setTimeout(pinDa,0));map.flyTo(VIEW,VIEW_ZOOM,{duration:reduce?0:.6});};   /* back to the start view */
       sc.addEventListener('scroll',placeMap,{passive:true});
       /* the map sits above the pages, so pass mouse-wheel scrolling on to the pages underneath */
       wrap.addEventListener('wheel',e=>{e.preventDefault(); sc.scrollBy({top:e.deltaY/S});},{passive:false});
@@ -1079,7 +1082,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 if(m&&m.tagName!=="MAIN"&&!m.getAttribute("role"))m.setAttribute("role","main");
 if(!document.querySelector("h1")){var h=document.createElement("h1");h.textContent="dasein-design \u00b7 architecture + design \u00b7 Wien";h.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0";var t=m||document.body;t.insertBefore(h,t.firstChild);}
 document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||"").trim()&&!b.getAttribute("aria-label"))b.setAttribute("aria-label","show or hide the full text");});})();</script>
-<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20270101042306"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
+<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20270101044724"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
 .enT{position:fixed;z-index:9999;background:#333;color:#fff;font:600 13px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}.enT.on{opacity:1;transform:none}#ddlang button[data-l="en"]{color:#757571}
 </style><style id="rand-css">/* Wortmarke senkrecht etwas weiter weg vom Logo (Steuart 29.11.) */
 [class*="rotate-90"] > div > p.text-\[50px\]{padding-right:12px}
@@ -1372,9 +1375,12 @@ html body .pg.rs:not(#z0):not(#z1){background:none!important}
 html body .rz:not(#z0):not(#z1)::before{display:none!important}
 .kt{position:absolute;grid-column:1/-1;left:0;right:0;top:42px;bottom:-30px;z-index:-1;border-radius:8px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);pointer-events:none}
 /* bottom −30: Die nächste Karte beginnt 42 px unter dem Anfang ihrer Seite (Platz für das Menü), so bleiben 12 px Abstand */
-.kt.oben{bottom:auto;height:calc(var(--k2) - 54px)}
-.kt.unten{top:var(--k2)}
+/* Zwei Karten (Downloads, Kontakt): Das Raster selbst sagt, wo sie liegen. Nichts messen: Auf kleinen Bildschirmen (unter 70 %) stimmt Gemessenes nicht mit dem Zoom der .rz überein (Fehler vom 01.01., 04:40). */
+.kt.oben{grid-row:auto/var(--z2);bottom:-18px}
+.kt.unten{grid-row:var(--z2)/auto;top:30px}
+.rz-dl{--z2:2}.rz-ko{--z2:3}
 .rz-ko .kt.unten{bottom:12px}
+.rz-ko .imps{margin-top:calc(24px + 18px)}
 .rz-us{min-height:calc(1024px / var(--iz,1))!important}
 /* „Information“ ist nur so hoch wie ihr Inhalt, „Links“ rückt nach: 18 in der Karte, 12 Abstand, 12 in der nächsten */
 .rz .lkt,.rz .lks{margin-top:calc(24px + 18px)!important}
@@ -1385,17 +1391,32 @@ html body .rz:not(#z0):not(#z1)::before{display:none!important}
 /* Punktlinie unter jedem Titel */
 html body .rz h3:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){padding-bottom:12px!important}
 .rz h3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px)}
-</style><script>/* 01.01.2027 Karten: legt die weißen Karten hinter den Inhalt (Stil in 0370_karten.css). Downloads & Kontakt haben zwei Karten; --k2 = Anfang der zweiten */
+/* Titel wie in den Apps (Steuart, 01.01.2027): Barlow Semi Condensed 35 px, gepunktete Hülle, innen Grau; das Grau bewegt sich (0380_titel-stups.js) */
+html body .rz h3:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4),html body .rz h3:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4) text{font-family:"Barlow Semi Condensed",Carlito,sans-serif!important;font-size:35px!important;font-weight:600!important;letter-spacing:.04em!important}
+.rz h3>svg.umf{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.rz h3>svg.umf text{fill:#b8b8b8}
+</style><script>/* 01.01.2027 Karten: legt die weißen Karten hinter den Inhalt; wo sie liegen, sagt das Raster (0370_karten.css). Downloads & Kontakt haben zwei */
+document.querySelectorAll('.rz').forEach(z=>{const zwei=z.matches('.rz-dl,.rz-ko');
+ (zwei?[' oben',' unten']:['']).forEach(c=>{const i=document.createElement('i');i.className='kt'+c;i.setAttribute('aria-hidden','true');z.prepend(i);});});
+</script><script>/* 01.01.2027 (Steuart): das Grau im Titel sinkt einmal 5 px & kommt zurück, wie in den Apps (src/phone/0990_titel-stups.js). Hier scrollt #scroller. */
 (function(){
- const Z=[...document.querySelectorAll('.rz')],zwei={'rz-dl':'.lkt','rz-ko':'.imps'};
- const karte=c=>{const i=document.createElement('i');i.className='kt'+c;i.setAttribute('aria-hidden','true');return i;};
- const P=[];
- Z.forEach(z=>{const k=Object.keys(zwei).find(x=>z.classList.contains(x)),t=k&&z.querySelector(zwei[k]);
-  if(t){z.prepend(karte(' oben'),karte(' unten'));P.push([z,t]);}else z.prepend(karte(''));});
- const mess=()=>P.forEach(([z,t])=>{const y=Math.round(t.getBoundingClientRect().top-z.getBoundingClientRect().top-12)+'px';if(z.style.getPropertyValue('--k2')!==y)z.style.setProperty('--k2',y);});
- mess();addEventListener('resize',mess);
- if(window.ResizeObserver){const ro=new ResizeObserver(mess);P.forEach(([z])=>ro.observe(z));}
- if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mess);
+ const sc=document.getElementById('scroller'),H=[...document.querySelectorAll('.rz h3')],mq=matchMedia('(prefers-reduced-motion: reduce)');if(!sc)return;
+ const F='600 35px "Barlow Semi Condensed",Carlito,sans-serif',cx=document.createElement('canvas').getContext('2d');
+ H.forEach(h=>{const u=h.querySelector(':scope>svg.umr');if(!u)return;u.querySelector('text').setAttribute('y','.89em');
+  const g=u.cloneNode(true);g.setAttribute('class','umf');h.insertBefore(g,u);});
+ /* erster Buchstabe bündig an der linken Kante */
+ const kante=()=>{cx.font=F;H.forEach(h=>h.querySelectorAll('svg text').forEach(t=>t.setAttribute('x',(cx.measureText(t.textContent.charAt(0)).actualBoundingBoxLeft+.6).toFixed(2))));};
+ kante();if(document.fonts)document.fonts.load(F).then(kante,()=>{});
+ const scharf=new Set();let sprung=0,wart=0,ruhe=0;
+ const aus=()=>document.getElementById('dwsw').getAttribute('aria-pressed')==='true';
+ function stups(h){const g=h&&h.querySelector('svg.umf');if(!g||!g.animate||mq.matches||aus())return;
+  g.animate([{transform:'translateY(0)',easing:'ease-out'},{transform:'translateY(5px)',offset:.35,easing:'ease-in-out'},{transform:'translateY(0)'}],{duration:420});}
+ function schau(){if(mq.matches||aus())return;const r=sc.getBoundingClientRect(),P=r.top+r.height*.41;
+  H.forEach(h=>{const y=h.getBoundingClientRect().top;if(y>P+4)scharf.add(h);else if(scharf.has(h)){scharf.delete(h);if(!sprung&&Date.now()>ruhe&&y>r.top)stups(h);}});}
+ /* Tipp auf das Menü: erst wenn die Seite angekommen ist */
+ document.querySelectorAll('.hot.tab').forEach(t=>t.addEventListener('click',()=>{if(mq.matches)return;const s=sprung=Date.now();ruhe=s+1500;clearInterval(wart);let still=0,y0=-1;
+  wart=setInterval(()=>{const y=sc.scrollTop;still=y===y0?still+1:0;y0=y;const d=Date.now()-s;if((d>250&&still>1)||d>1800){clearInterval(wart);sprung=0;stups(document.querySelector(t.getAttribute('href')+' .rz h3'));}},50);}));
+ sc.addEventListener('scroll',schau,{passive:true});schau();
 })();
 </script>
 </body>

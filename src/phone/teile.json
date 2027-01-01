@@ -440,6 +440,16 @@
   "datei": "1050_feinschliff.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"karten-css\">",
+  "datei": "1060_karten.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"karten-js\">",
+  "datei": "1060_karten.js"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

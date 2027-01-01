@@ -17,3 +17,5 @@
 #lb .top.tc .x svg{display:none}
 #lb .top.tc .x::before{content:"\00d7";font-size:22px;line-height:1;font-weight:400}
 #lb .top.tc .x::after{content:"";position:absolute;inset:-6px}
+/* 01.01.2027: Der Text ist nie gekürzt; die alte Kürzung (setCut in 0300) setzte bei jeder Größenänderung max-height:0, dann lag die Fußzeile über dem Text */
+html body #impPop #g-legal:not(#z0):not(#z1){max-height:none!important}

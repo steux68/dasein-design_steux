@@ -1,8 +1,8 @@
-/* 01.01.2027 Karten (Steuart, Fassung A): jeder Abschnitt ist eine weiße Karte auf weißem Grund mit dem klaren Schatten L4, Ecken 8 px, Abstand 12 px.
+/* 01.01.2027 Karten (Steuart, Fassung A): jeder Abschnitt ist eine weiße Karte auf weißem Grund mit dem klaren Schatten L4, eckig (Steuart, 04:51), Abstand 12 px.
    Kein Grau (Steuart: zwischen Menü & Seitentitel gefällt es nicht). Die Karten (.kt aus 0370_karten.js) liegen hinter dem Inhalt; die fünf Spalten & ihre Linien bleiben. Startseite & Wunder ohne Karte. */
 html body .pg.rs:not(#z0):not(#z1){background:none!important}
 html body .rz:not(#z0):not(#z1)::before{display:none!important}
-.kt{position:absolute;grid-column:1/-1;left:0;right:0;top:42px;bottom:-30px;z-index:-1;border-radius:8px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);pointer-events:none}
+.kt{position:absolute;grid-column:1/-1;left:0;right:0;top:42px;bottom:-30px;z-index:-1;border-radius:0;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);pointer-events:none}
 /* bottom −30: Die nächste Karte beginnt 42 px unter dem Anfang ihrer Seite (Platz für das Menü), so bleiben 12 px Abstand */
 /* Zwei Karten (Downloads, Kontakt): Das Raster selbst sagt, wo sie liegen. Nichts messen: Auf kleinen Bildschirmen (unter 70 %) stimmt Gemessenes nicht mit dem Zoom der .rz überein (Fehler vom 01.01., 04:40). */
 .kt.oben{grid-row:auto/var(--z2);bottom:-18px}

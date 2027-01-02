@@ -1,0 +1,23 @@
+/* 02.01.2027 (Steuart): niedrige & quer gehaltene Handys */
+/* 1 Projekt-Pop-up: Ort, Auftraggeber & Stand lagen hinter der unteren Leiste & waren nicht erreichbar (overflow:hidden).
+   Jetzt lässt sich das Fenster schieben, wenn etwas nicht passt (auch bei vergrößerter Schrift); × & Pfeile bleiben oben stehen.
+   --endpb misst 0670: die Höhe der unteren Leiste; mit 8 px dazu bleibt die letzte Zeile frei. */
+html body #lb[open]:not(#z0):not(#z1):not(#z2){overflow-y:auto!important;overscroll-behavior:contain}
+html body #lb .txt:not(#z0):not(#z1):not(#z2){overflow:visible!important;flex:none!important;padding-bottom:calc(var(--endpb) + 8px)!important}
+html body #lb .top.tc:not(#z0):not(#z1):not(#z2){position:sticky!important;top:0!important;z-index:3;background:#fff!important}
+/* Nur wo der Bildschirm niedrig ist: Foto 33 % statt 44 % der Höhe, dann passt auf dem Handy alles ohne Schieben */
+@media (max-height:700px){
+html body #lb .photos img:not(#z0):not(#z1):not(#z2){height:33svh!important}
+}
+/* 2 Handy quer: Das Logo wuchs mit der Breite aus dem Kopf; es bleibt so groß wie bei 384 px (RAHMEN § 7, ein Maß) */
+@media (min-width:485px){
+html body header .logo:not(#z0):not(#z1):not(#z2){gap:8px!important}
+html body header .logo img:not(#z0):not(#z1):not(#z2){width:calc(9.5 * 3.84px - 2.7px)!important;height:calc(9.5 * 3.84px - 2.7px)!important}
+html body header .logo span:not(#z0):not(#z1):not(#z2){font-size:calc(8.5 * 3.84px - 2.4px)!important}
+}
+/* Die senkrechte Leiste „© · [Impressum]“ ist länger als der Platz & lag über DE | EN; das Impressum bleibt im Kreis „§“ & im Menü */
+@media (max-height:500px){
+html body .crail:not(#z0):not(#z1):not(#z2){display:none!important}
+}
+/* 3 „Mehr Projekte · noch 1“: die Anzahl klein geschrieben */
+html body .more.mbar .mn:not(#z0){text-transform:none}

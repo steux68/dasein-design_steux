@@ -1,1 +1,1 @@
-(function(){document.querySelectorAll('.more.mbar').forEach(function(b){var g=document.getElementById(b.dataset.g),n=b.querySelector('.mn');if(g&&n)n.textContent='('+g.children.length+')';});})();
+(function(){document.querySelectorAll('.more.mbar').forEach(function(b){var g=document.getElementById(b.dataset.g),n=b.querySelector('.mn');if(!g||!n)return;var z=g.children.length-(+g.dataset.show||6);/* so viele sind noch verdeckt (RAHMEN § 11: „noch N“), gleiche Zahl wie setCut in 0300 */n.textContent=z>0?'· noch '+z:'';});})();

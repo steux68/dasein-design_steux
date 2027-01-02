@@ -26,7 +26,10 @@
   heads.forEach(h=>{h.textContent=TIT[h.dataset.t][i];});nav.setAttribute('aria-label',de()?'Bereiche':'Sections');}
  words();new MutationObserver(words).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  let tab='us',frei=true;/* frei: beim Öffnen ist noch kein Tab markiert */
- function mark(){nav.querySelectorAll('button').forEach(b=>{if(!frei&&b.dataset.k===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
+ /* im Wunder ist kein Kapitel offen, also auch keines markiert */
+ const imWunder=()=>{const w=$('wonder');return !!w&&!w.hidden;};
+ function mark(){const aus=frei||imWunder();nav.querySelectorAll('button').forEach(b=>{if(!aus&&b.dataset.k===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
+ if($('wonder'))new MutationObserver(mark).observe($('wonder'),{attributes:true,attributeFilter:['hidden']});
  const head=()=>{const h=document.querySelector('header');return h?h.getBoundingClientRect().bottom:0;};
  const oben=el=>el.getBoundingClientRect().top-head()-(document.body.classList.contains('kheim')&&el.matches('main>section.pg')?12:0);/* 12 px Lücke zwischen Kopf & Karte (01.01.2027) */
  const toEl=(el,sm)=>{if(!el)return;scrollTo({top:Math.max(0,oben(el)+scrollY),behavior:sm?'smooth':'auto'});};

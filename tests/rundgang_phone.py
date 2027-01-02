@@ -84,6 +84,19 @@ try:
    chk('projekt-%02d' % i, foto=i < 2)
    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
    must(not pg.evaluate("!!document.querySelector('dialog#lb[open]')"), 'Projekt-Pop-up %d geht zu' % i)
+  # Niedrige Handys (iPhone mit Browserleisten, 02.01.2027): jede Angabe jedes Projekts ist zu sehen oder durch Wischen zu erreichen, nichts bleibt hinter der unteren Leiste
+  for w0, h0 in [(390, 664), (320, 640), (844, 390)]:
+   pg.set_viewport_size({'width': w0, 'height': h0}); pg.wait_for_timeout(500)
+   for i in range(tiles):
+    pg.evaluate("i=>document.querySelectorAll('#projects .tile')[i].click()", i); pg.wait_for_timeout(150)
+    weg = pg.evaluate("""()=>{const L=document.getElementById('lb'),K=document.querySelector('.tabA button').getBoundingClientRect().top-8;
+     const schiebt=e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight;
+     return [...L.querySelectorAll('#lt,#tx p,#dl dt,#dl dd')].filter(x=>{
+      for(let e=x;e&&L.contains(e);e=e.parentElement)if(schiebt(e))e.scrollTop=Math.max(0,e.scrollTop+x.getBoundingClientRect().bottom-K);
+      const r=x.getBoundingClientRect();return r.bottom>K+1||r.top<L.getBoundingClientRect().top}).map(x=>x.textContent.slice(0,20))}""")
+    must(not weg, 'Projekt-Pop-up %d bei %d x %d: nicht erreichbar: %s' % (i, w0, h0, ', '.join(weg)))
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(50)
+  pg.set_viewport_size({'width': 390, 'height': 844}); pg.wait_for_timeout(500)
   # Impressum ganz
   pg.click('.tabA button[data-k="contact"]'); pg.wait_for_timeout(400)
   for b2 in pg.query_selector_all('#legal .more, #legal .cvb'):

@@ -10,7 +10,7 @@
   if(li.dataset.k==="projects"){const T=document.querySelectorAll("#projects .tile .cap");/* Namen wie auf der Seite (das Menü wird manchmal vor den deutschen Bildtiteln gebaut) */
    [...li.querySelectorAll(".bmt")].slice(1).forEach((x,i)=>{if(T[i])x.textContent=T[i].textContent.replace(/\s+/g," ").trim();});}
   const L=[...li.querySelectorAll(".bmt")].map(x=>x.textContent.trim()).filter(t=>t!=="Kapitel ansehen");
-  const s=alt||document.createElement("span");s.className="bmg";s.textContent=L.length>4?L.slice(0,3).join(" · ")+" … "+L.length+" Bilder":L.join(" · ");
+  const s=alt||document.createElement("span");s.className="bmg";s.textContent=L.length>4?L.slice(0,3).join(" · ")+" … "+L.length+" Projekte":L.join(" · ");
   if(alt)return;const t=v.querySelector("b"),w=document.createElement("span");w.className="bmtx";t.before(w);w.append(t,s);});
  fuell();new MutationObserver(()=>{if(P.classList.contains("an"))fuell();}).observe(P,{attributes:true,attributeFilter:["class"]});
 })(0);

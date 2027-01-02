@@ -18,9 +18,9 @@
         for(let i=1;i<k.length;i++){ const [a,b]=k[i-1],[e,f]=k[i], l=Math.hypot(e-a,f-b); if(l>.5) S.push({x:(a+e)/2,y:(b+f)/2,l,r:Math.atan2(f-b,e-a),w}); } }); });
     d.querySelectorAll('circle').forEach(p=>{ const [x,y]=um(+p.getAttribute('cx'),+p.getAttribute('cy')); P.push({x,y,r:+p.getAttribute('r')}); });
   }).catch(()=>{ S=null; });
-  /* Zeichenfläche: Handy = ganze Titelkarte, Website = Feld des Käfers, oben bis ans Menü */
+  /* Zeichenfläche: Handy = ganze Titelkarte, Website = Feld des Käfers, oben bis ans Menü; hochkant (0400_hochkant.css) das ganze Plakat, h = was oben & unten dazukommt */
   let M; const mass=()=>{ const F=handy?document.getElementById('start'):K.parentElement, o=L.offsetParent.getBoundingClientRect(), s=o.width/L.offsetParent.offsetWidth||1;
-    const a=L.getBoundingClientRect(), r=handy?F.getBoundingClientRect():{left:a.left,top:a.top-28*s,width:a.width,height:a.height+52*s}, d=Math.min(2,devicePixelRatio||1)*s, W=r.width/s, H=r.height/s;
+    const a=L.getBoundingClientRect(), h=document.documentElement.classList.contains('hoch')?(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ph'))-1024)/2*s:0, r=handy?F.getBoundingClientRect():{left:a.left,top:a.top-28*s-h,width:a.width,height:a.height+52*s+2*h}, d=Math.min(2,devicePixelRatio||1)*s, W=r.width/s, H=r.height/s;
     C.style.left=(r.left-o.left)/s+'px'; C.style.top=(r.top-o.top)/s+'px'; C.style.width=W+'px'; C.style.height=H+'px'; C.width=Math.round(W*d); C.height=Math.round(H*d);
     M={W,H,d,x:(a.left-r.left)/s,y:(a.top-r.top)/s,k:a.width/s/VW}; };
   const strich=(x,y,l,r,w)=>{ const u=Math.cos(r)*l/2, v=Math.sin(r)*l/2; c.lineWidth=w; c.beginPath(); c.moveTo(x-u,y-v); c.lineTo(x+u,y+v); c.stroke(); };

@@ -17,9 +17,14 @@
  const RUHE=700,MERK='menue_knopf_y';
  try{const v=+localStorage.getItem(MERK);if(v>0)wunsch=v;}catch(e){}
  let war=false,heim=(parseFloat(G.style.top)||innerHeight*.45)+14;
+ /* Titelseite: fester Platz; liegt dort ein Kreis mit Beschriftung (Handy quer), rückt er so wenig wie möglich weg. Ein selbst gewählter Platz bleibt, aber im Bild */
+ function titelplatz(x){const oben=68,unten=Math.max(oben,innerHeight-84-48);if(wunsch!==null)return Math.min(unten,wunsch);
+  const R=[...document.querySelectorAll('#start .pin b,#start .pin span')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.right>x&&r.left<x+44);
+  const frei=y=>y>=oben&&y<=unten&&!R.some(r=>r.bottom+scrollY>y&&r.top+scrollY<y+44);
+  for(let a=0;a<=unten;a+=4)for(const y of [heim-a,heim+a])if(frei(y))return y;return heim;}
  function platz(){if(finger||G.classList.contains('weg'))return;
   if(G.classList.contains('titel')){war=false;const li=G.classList.contains('li'),re=!li;if(G.classList.contains('rechts')!==re)G.classList.toggle('rechts');
-   G.style.left=(li?4:document.documentElement.clientWidth-48)+'px';G.style.top=(wunsch===null?heim:wunsch)+'px';if(G.classList.contains('voll'))G.classList.remove('voll');return;}
+   const tx=li?4:document.documentElement.clientWidth-48;G.style.left=tx+'px';G.style.top=titelplatz(tx)+'px';if(G.classList.contains('voll'))G.classList.remove('voll');return;}
   if(!war){war=true;neu=true;}
   const li=G.classList.contains('li'),W=document.documentElement.clientWidth,xs=li?[4,W-48]:[W-48,4],oben=68,unten=innerHeight-84-48;
   const w=Math.min(unten,Math.max(oben,wunsch===null?oben:wunsch));let best=null;

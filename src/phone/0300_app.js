@@ -239,7 +239,7 @@
   function bild(k){ const t=esc(bildtext(P[pi].imgs[k])), x=$('tx'); if(x.dataset.t!==t){ x.dataset.t=t; x.innerHTML='<p>'+t+'</p>'; } }
   function show(n){
     pi=(n+P.length)%P.length; const p=P[pi];
-    $('lk').innerHTML='projects <b>'+two(pi+1)+'</b> / '+two(P.length);
+    $('lk').innerHTML='Projekt <b>'+two(pi+1)+'</b> / '+two(P.length);
     ph.innerHTML=p.imgs.map(s=>'<img src="'+s+'" alt="" loading="lazy">').join(''); ph.scrollLeft=0;
     dots.innerHTML=p.imgs.map((s,k)=>'<i class="'+(k?'':'on')+'"></i>').join('');
     $('lt').textContent=p.t; bild(0);

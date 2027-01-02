@@ -1,5 +1,5 @@
-/* Käfer als Linienzeichnung (Steuart, 02.01.2027): liegt genau auf dem Foto. Weiß mit "difference" wie die Punktlinien: weiß auf dem dunklen Körper, schwarz auf der weißen Seite */
-#klin{display:block;z-index:3;mix-blend-mode:difference}
-#klin .ganz{position:absolute;width:1100px;height:940px;background:url(img/kaefer-linien-quer.svg) 0 0/1100px 940px no-repeat}
-#klin .bp{display:none;will-change:auto} #klin .bp i{background-image:url(img/kaefer-linien-quer.svg)}
-#klin.flug .bp{display:block} #klin.flug .ganz{visibility:hidden}
+/* Käfer als Linienzeichnung (Steuart, 02.01.2027): liegt genau auf dem Foto. Weiß mit "difference" wie die Punktlinien: weiß auf dem dunklen Körper, schwarz auf der weißen Seite.
+   Im Flug zeichnet #kstock die einzelnen Stöcke (src/kaefer_stoecke.js) */
+#klin,#kstock{position:absolute;z-index:3;pointer-events:none;mix-blend-mode:difference}
+#klin{background:url(img/kaefer-linien-quer.svg) 0 0/100% 100% no-repeat}
+#kstock{display:none} #klin.flug{visibility:hidden}

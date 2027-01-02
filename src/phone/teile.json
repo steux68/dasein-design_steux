@@ -457,7 +457,7 @@
  {
   "art": "script",
   "tag": "<script id=\"kaefer-linien-js\">",
-  "datei": "1070_kaefer-linien.js"
+  "datei": "../kaefer_stoecke.js"
  },
  {
   "art": "html",

@@ -47,7 +47,7 @@
     ph.forEach((t,k)=>{ if(k%5===3){ const e=document.createElement('i'); e.className=EMPTY; place(e,1,1); }
       let [w,h]=SZ[n%SZ.length]; n++; t.hidden=false; place(t,w,h); });
     /* fill the screen: with all categories on, the photos come round again (repeats open the same post) until the carpet is well over a screen deep */
-    if(only===null&&ph.length) for(let k=0; k<ph.length*3 && bottom*PITCH<sc.clientHeight*1.6; k++){ const t=ph[(k*7+3)%ph.length], e=t.cloneNode(true); e.classList.add('again'); e.hidden=false;
+    if(only===null&&ph.length) for(let k=0; k<ph.length*(document.documentElement.classList.contains('hoch')?8:3) && bottom*PITCH<sc.clientHeight*1.6; k++){ const t=ph[(k*7+3)%ph.length], e=t.cloneNode(true); e.classList.add('again'); e.hidden=false;
       e.addEventListener('click',()=>show(t)); if(k%5===3){ const x=document.createElement('i'); x.className=EMPTY; place(x,1,1); } let [w,h]=SZ[n%SZ.length]; n++; place(e,w,h); }
     grid.style.height=(bottom*PITCH)+'px'; }
   /* the beetle wanders over wonder in curves, quick but not frantic, leaving a dotted trail that slowly fades; it stays put while the photos scroll */
@@ -85,6 +85,8 @@
   function show(t){ const v=vis(); cur=v.indexOf(t); const d=t.dataset;
     body.innerHTML='<img src="'+d.img+'" alt=""><p class="d">'+wann(d.when)+'</p><p class="l">'+d.line+'</p>'+'<p class="dwt">'+bildtext(d.img)+'</p>';
     document.getElementById('dwk').innerHTML='wonder <b>'+String(cur+1).padStart(2,'0')+'</b> / '+v.length; pop.hidden=false; }
+  /* gedreht: der Teppich wird für die neue Höhe neu gelegt */
+  let hoch=document.documentElement.classList.contains('hoch'); addEventListener('resize',()=>{ const h=document.documentElement.classList.contains('hoch'); if(h===hoch) return; hoch=h; if(!wo.hidden){ carpet(); nxl(); } });
   const step=k=>{ const v=vis(); show(v[(cur+k+v.length)%v.length]); };
   tiles.forEach(t=>t.addEventListener('click',()=>show(t)));
   /* with a category chosen, a click anywhere outside the photos and labels brings all photos back */

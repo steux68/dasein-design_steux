@@ -1,0 +1,16 @@
+/* 02.01.2027 Hochkant (Steuart): Ist das Fenster höher als breit (Tablet, gedrehter Bildschirm), ist das Plakat so hoch wie das Fenster.
+   Die Höhe --ph & die Klasse .hoch setzt fit() in 0090_app.js. Breite, Spalten, Farben & Schriftgrößen bleiben. Querformat: keine dieser Regeln gilt. */
+.hoch{--pd:calc(var(--ph) - 1024px)}
+.hoch .holder,.hoch .lbh{height:calc(var(--ph) * var(--s))}
+.hoch .stage,.hoch .lbs,.hoch .stage>.mask[style*="height:1024px"]{height:var(--ph)!important}
+/* Startseite: ein ganzes Plakat, der Käfer in der Mitte */
+.hoch #intro{height:var(--ph)}
+.hoch #intro .frame{top:calc(var(--pd) / 2)}
+/* Die Karten folgen aufeinander; nur die letzte Seite füllt das Fenster, damit „kontakt“ ganz nach oben kann */
+.hoch #contact{min-height:var(--ph)}
+/* Logo & Name bleiben oben; Titel, Textblock, © & Pfeil stehen am Fuß */
+.hoch .chrome>[class*="top-[430px]"],.hoch .chrome>[class*="top-[1000px]"],.hoch .chrome>[class*="top-[1003px]"],.hoch .chrome>[class*="left-[1343px]"],.hoch .dwtitle>*,.hoch #nextp{margin-top:var(--pd)}
+/* Wunder & Projekt-Pop-up */
+.hoch .dwon{height:calc(var(--ph) - 58px)}
+.hoch .lbv,.hoch .lbg i{height:calc(var(--ph) - 32px)}
+.hoch .lbp{top:calc(168px + var(--pd) / 2)!important}

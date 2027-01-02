@@ -250,6 +250,11 @@
   "datei": "0380_titel-stups.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"hochkant\">",
+  "datei": "0390_hochkant.css"
+ },
+ {
   "art": "html",
   "text": "\n</body>\n</html>\n"
  }

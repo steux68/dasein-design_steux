@@ -91,6 +91,22 @@ try:
    pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
   pg.click('#dwsw'); pg.wait_for_timeout(1000)
   must(pg.evaluate("document.getElementById('dwsw').getAttribute('aria-pressed')") == 'false', 'Wunder geht zu')
+  # Hochkant (02.01.2027): das Plakat füllt die Höhe, jeder Reiter kommt an, nach dem Drehen ist alles wie vorher
+  MASS = "JSON.stringify(['holder','stage','gl','nextp','contact'].map(i=>{const r=document.getElementById(i).getBoundingClientRect();return [r.x,r.width,r.height].map(Math.round)}))"
+  pg.click('.hot.tab[href="#projects"]'); pg.wait_for_timeout(1000); quer = pg.evaluate(MASS)
+  OBEN = "Math.abs(document.getElementById('%s').getBoundingClientRect().top-document.getElementById('scroller').getBoundingClientRect().top)<4"
+  pg.set_viewport_size({'width': 820, 'height': 1180}); pg.wait_for_timeout(600)
+  must(pg.evaluate("['stage','gl','scroller'].every(i=>{const r=document.getElementById(i).getBoundingClientRect();return Math.abs(r.top)<1.5&&Math.abs(r.height-innerHeight)<1.5})"), 'Hochkant: Plakat füllt die Höhe')
+  must(pg.evaluate(OBEN % 'projects'), 'Hochkant: nach dem Drehen dieselbe Seite')
+  for a in ['services', 'projects', 'downloads', 'contact']:
+   pg.click(f'.hot.tab[href="#{a}"]'); pg.wait_for_timeout(1000)
+   must(pg.evaluate(OBEN % a) and pg.evaluate(f"document.querySelector('.hot.tab[href=\"#{a}\"]').classList.contains('cur')"), 'Hochkant: Seite ' + a)
+   chk('hoch-' + a)
+  pg.evaluate("document.getElementById('scroller').scrollTo(0,0)"); pg.wait_for_timeout(500); chk('hoch-start')
+  must(pg.evaluate("(()=>{const r=document.querySelector('#intro .frame').getBoundingClientRect();return Math.abs(r.top+r.height/2-innerHeight/2)<2})()"), 'Hochkant: Käfer in der Mitte')
+  pg.click('.hot.tab[href="#projects"]'); pg.wait_for_timeout(1000)
+  pg.set_viewport_size({'width': 1280, 'height': 800}); pg.wait_for_timeout(600)
+  must(pg.evaluate(MASS) == quer and pg.evaluate(OBEN % 'projects'), 'Zurückgedreht: Querformat wie vorher')
   pg.click('#ddlang button[data-l="en"]'); pg.wait_for_timeout(300)
   must(pg.evaluate("document.documentElement.lang") == 'de', 'bleibt Deutsch')
   must(pg.evaluate("!!document.querySelector('.enT.on')"), 'EN-Hinweis')

@@ -24,22 +24,26 @@
     const d={ArrowDown:1,PageDown:1,ArrowRight:1,' ':1,ArrowUp:-1,PageUp:-1,ArrowLeft:-1}[e.key]; if(!d) return;
     if(e.target.closest&&e.target.closest('input,textarea,select')) return; e.preventDefault(); const k=pgs.findIndex(p=>p.id===cur)+d; go(pgs[Math.max(0,Math.min(pgs.length-1,k))].id);
   });
-  let S=1, map=null;
+  let S=1, PH=1024, map=null;   /* PH: Höhe des Plakats; hochkant so hoch wie das Fenster (0390_hochkant.css) */
   function fit(){
-    const s=Math.min(innerWidth/1440,innerHeight/1024); S=s;
+    const s=Math.min(innerWidth/1440,innerHeight/1024), hoch=innerHeight>innerWidth; S=s;
+    /* beim Drehen bleibt man auf derselben Seite an derselben Stelle (die Startseite ist hochkant höher) */
+    const ph=hoch?innerHeight/s:1024, seite=ph!==PH&&document.getElementById(cur), rest=seite?sc.scrollTop-seite.offsetTop:0; PH=ph;
+    document.documentElement.classList.toggle('hoch',hoch); document.documentElement.style.setProperty('--ph',ph+'px');
     document.documentElement.style.setProperty('--s',s); document.documentElement.style.setProperty('--iz',1/Math.max(s,.7)); document.documentElement.style.setProperty('--cpf',s<.6?.6:1);   /* echte Schriftgröße; auf sehr kleinen Bildschirmen (Handy mit ?desktop=1) wird sie mit dem Plakat kleiner */
     /* light grey dashed guide lines and tick marks, drawn on a canvas over everything in whole screen pixels,
        so every line is exactly one pixel thin and every dash is the same length */
     const dpr=devicePixelRatio||1, cv=document.getElementById('gl');
     document.documentElement.style.setProperty('--dpr',dpr);
-    const W=Math.round(1440*s*dpr), H=Math.round(1024*s*dpr);
+    const W=Math.round(1440*s*dpr), H=Math.round(PH*s*dpr), d=PH-1024;
     cv.width=W; cv.height=H; cv.style.width=(W/dpr)+'px'; cv.style.height=(H/dpr)+'px';
     const g=cv.getContext('2d'); g.clearRect(0,0,W,H); g.fillStyle='#c4c4c4';
     const k=s*dpr, dash=Math.max(2,Math.round(5*k)), gap=Math.max(1,Math.round(2.5*k));
     [115,225,445,665,885,1105,1325].forEach(x=>{const X=Math.round(x*k); for(let y=0;y<H;y+=dash+gap) g.fillRect(X,y,1,Math.min(dash,H-y));});
-    [25,50,60,240,250,430,440,620,630,810,820,1000,1010].forEach(y=>[105,1325].forEach(x=>{
+    [25,50,60,240,250,430+d,440+d,620+d,630+d,810+d,820+d,1000+d,1010+d].forEach(y=>[105,1325].forEach(x=>{
       const Y=Math.round(y*k), X0=Math.round(x*k), X1=Math.round((x+10)*k);
       for(let X=X0;X<X1;X+=dash+gap) g.fillRect(X,Y,Math.min(dash,X1-X),1);}));
+    if(seite) sc.scrollTop=seite.offsetTop+rest;
   }
   /* live map: positioned over the contact page's map area, scrolling with it, clipped to the content area */
   const HOME=[48.211431,16.333964], clip=document.getElementById('mapclip'), wrap=document.getElementById('mapwrap'), contact=document.getElementById('contact');
@@ -176,7 +180,7 @@
       }
       addEventListener('mousemove',e=>{
         if(cur!=='intro'||playing){ if(isOpen&&!playing) setOpen(false); return; }
-        const r=st.getBoundingClientRect(), s=r.width/1440, x=(e.clientX-r.left)/s, y=(e.clientY-r.top)/s+sc.scrollTop-intro.offsetTop;
+        const r=st.getBoundingClientRect(), s=r.width/1440, x=(e.clientX-r.left)/s, y=(e.clientY-r.top)/s+sc.scrollTop-intro.offsetTop-fr.offsetTop;   /* hochkant steht der Käfer tiefer */
         setOpen(RECTS.some(q=>x>=q[0]&&x<q[0]+q[2]&&y>=q[1]&&y<q[1]+q[3]));
       },{passive:true});
       document.addEventListener('mouseleave',()=>setOpen(false));
@@ -193,7 +197,7 @@
       addEventListener('mousemove',e=>{
         const r=st.getBoundingClientRect(), s=r.width/1440, x=(e.clientX-r.left)/s, y=(e.clientY-r.top)/s;
         const lbOpen=document.getElementById('lb')&&document.getElementById('lb').open;
-        const inMain=x>225&&x<1325&&y>32&&y<1024, onLink=e.target.closest('a,button');
+        const inMain=x>225&&x<1325&&y>32&&y<PH, onLink=e.target.closest('a,button');
         if(cur!=='intro'||lbOpen||!inMain||onLink){ hide(); return; }
         ih.style.transform=`translate(${e.clientX}px,${e.clientY}px)`; ih.classList.add('on'); document.body.classList.add('ihoff');
         const lw=lab.offsetWidth, lh=lab.offsetHeight, right=r.left+1325*s, top=r.top+32*s;
@@ -211,7 +215,7 @@
       const C=pins.map(a=>[a.offsetLeft+15,a.offsetTop+15]);
       addEventListener('mousemove',e=>{
         if(cur!=='intro'){ pins.forEach(a=>a.classList.remove('near')); return; }
-        const r=st.getBoundingClientRect(), s=r.width/1440, x=(e.clientX-r.left)/s, y=(e.clientY-r.top)/s+sc.scrollTop-intro.offsetTop;
+        const r=st.getBoundingClientRect(), s=r.width/1440, x=(e.clientX-r.left)/s, y=(e.clientY-r.top)/s+sc.scrollTop-intro.offsetTop-pins[0].offsetParent.offsetTop;
         let any=false; pins.forEach((a,i)=>{ const n=Math.hypot(x-C[i][0],y-C[i][1])<80; a.classList.toggle('near',n); any=any||n; });
         document.body.classList.toggle('pinnear',any);   /* near a circle its own label says it all: the hint note steps aside */
       },{passive:true});

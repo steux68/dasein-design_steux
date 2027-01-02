@@ -418,7 +418,7 @@ img[src^="img/m-lg-"]{box-sizing:border-box;padding:6px 12px;background:#fff}   
 .dwfb b{font-weight:700} .dwfb small{font-size:9px;opacity:.7} .dwfb:hover{filter:brightness(1.08)}
 .dwfb{background:#ebebeb;color:#3a3c37}   /* 12.12.2026 colour pass: grey, neon only for the chosen one */
 .dwfb.on{background:#cdff3e;color:#1a1a1a;box-shadow:none}
-.dwfb.on small{display:none} .dwfb.on::after{content:"× all";margin-left:4px;font-size:11px;font-weight:700;opacity:.85}   /* the chosen category offers the way back to all photos */
+.dwfb.on small{display:none} .dwfb.on::after{content:"× alle";font-size:11px;font-weight:700;opacity:.85}   /* the chosen category offers the way back to all photos */
 .dwpop{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.62);backdrop-filter:blur(1.5px)}
 .dwpop[hidden]{display:none}
 .dwcard{width:560px;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.18);--w:calc(1px / (var(--s,1) * var(--dpr,1)));border:1px solid transparent;background:#fff;background-origin:border-box;background-repeat:no-repeat;background-image:repeating-linear-gradient(to right,#b8b8b8 0 var(--w),transparent var(--w) calc(var(--w)*3)),repeating-linear-gradient(to right,#b8b8b8 0 var(--w),transparent var(--w) calc(var(--w)*3)),repeating-linear-gradient(to bottom,#b8b8b8 0 var(--w),transparent var(--w) calc(var(--w)*3)),repeating-linear-gradient(to bottom,#b8b8b8 0 var(--w),transparent var(--w) calc(var(--w)*3));background-position:left top,left bottom,left top,right top;background-size:100% var(--w),100% var(--w),var(--w) 100%,var(--w) 100%;font-family:Carlito,Calibri,sans-serif}

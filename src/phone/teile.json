@@ -450,6 +450,16 @@
   "datei": "1060_karten.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"kaefer-linien-css\">",
+  "datei": "1070_kaefer-linien.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"kaefer-linien-js\">",
+  "datei": "1070_kaefer-linien.js"
+ },
+ {
   "art": "html",
   "text": "</body>\n</html>\n"
  }

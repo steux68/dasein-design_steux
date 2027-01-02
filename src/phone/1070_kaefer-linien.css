@@ -1,0 +1,4 @@
+/* Käfer als Linienzeichnung (Steuart, 02.01.2027): liegt genau auf dem Foto. Weiß mit "difference" wie die Punktlinien: weiß auf dem dunklen Körper, schwarz auf der weißen Karte */
+#klin{pointer-events:none;mix-blend-mode:difference}
+#klin .whole,#klin .bp{background-image:url(../img/kaefer-linien.svg)}
+#klin.flug .bp{display:block;will-change:auto} #klin.flug .whole{visibility:hidden}

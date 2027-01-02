@@ -735,7 +735,7 @@ window.bildtext=function(src){var t=window.BT[String(src||"").split("/").pop()];
       let anims=[], run=0, playing=false, hov=[], isOpen=false;
       const play=()=>{
         anims.forEach(a=>a.cancel()); hov.forEach(a=>a.cancel()); hov=[]; isOpen=false; playing=true; const me=++run;
-        fr.classList.add('bugplay');
+        fr.classList.add('bugplay'); bug.dispatchEvent(new CustomEvent('kaefer'));
         anims=ps.map(p=>{
           const ang=R(0,Math.PI*2), dist=R(700,1100), r=R(-160,160), d=R(0,750), fly=R(1500,1850);
           /* resting place before the lock: pushed outwards from the beetle's middle by a different amount each */
@@ -1082,7 +1082,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 if(m&&m.tagName!=="MAIN"&&!m.getAttribute("role"))m.setAttribute("role","main");
 if(!document.querySelector("h1")){var h=document.createElement("h1");h.textContent="dasein-design \u00b7 architecture + design \u00b7 Wien";h.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0";var t=m||document.body;t.insertBefore(h,t.firstChild);}
 document.querySelectorAll("button.cvb").forEach(function(b){if(!(b.innerText||"").trim()&&!b.getAttribute("aria-label"))b.setAttribute("aria-label","show or hide the full text");});})();</script>
-<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20270101045202"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
+<script id="de-only">try{localStorage.setItem("dd-lang","de")}catch(e){}</script><script src="lang.js?v=20270102112906"></script><style id="en-hinweis-css">/* vorerst nur Deutsch (Steuart 29.11.): EN zeigt kurz einen Hinweis, wie in der App */
 .enT{position:fixed;z-index:9999;background:#333;color:#fff;font:600 13px/1.2 Carlito,Calibri,sans-serif;padding:7px 11px;border-radius:6px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}.enT.on{opacity:1;transform:none}#ddlang button[data-l="en"]{color:#757571}
 </style><style id="rand-css">/* Wortmarke senkrecht etwas weiter weg vom Logo (Steuart 29.11.) */
 [class*="rotate-90"] > div > p.text-\[50px\]{padding-right:12px}
@@ -1417,6 +1417,30 @@ document.querySelectorAll('.rz').forEach(z=>{const zwei=z.matches('.rz-dl,.rz-ko
  document.querySelectorAll('.hot.tab').forEach(t=>t.addEventListener('click',()=>{if(mq.matches)return;const s=sprung=Date.now();ruhe=s+1500;clearInterval(wart);let still=0,y0=-1;
   wart=setInterval(()=>{const y=sc.scrollTop;still=y===y0?still+1:0;y0=y;const d=Date.now()-s;if((d>250&&still>1)||d>1800){clearInterval(wart);sprung=0;stups(document.querySelector(t.getAttribute('href')+' .rz h3'));}},50);}));
  sc.addEventListener('scroll',schau,{passive:true});schau();
+})();
+</script><style id="kaefer-linien-css">/* Käfer als Linienzeichnung (Steuart, 02.01.2027): liegt genau auf dem Foto. Weiß mit "difference" wie die Punktlinien: weiß auf dem dunklen Körper, schwarz auf der weißen Seite */
+#klin{display:block;z-index:3;mix-blend-mode:difference}
+#klin .ganz{position:absolute;width:1100px;height:940px;background:url(img/kaefer-linien-quer.svg) 0 0/1100px 940px no-repeat}
+#klin .bp{display:none;will-change:auto} #klin .bp i{background-image:url(img/kaefer-linien-quer.svg)}
+#klin.flug .bp{display:block} #klin.flug .ganz{visibility:hidden}
+</style><script id="kaefer-linien-js">/* Käfer als Linienzeichnung über dem Foto (Steuart, 02.01.2027). Bild: img/kaefer-linien-quer.svg, gezeichnet von tools/kaefer_linien.py */
+(function(){ const K=document.getElementById('bug'); if(!K) return; const fr=K.parentElement;
+  const L=K.cloneNode(true); L.id='klin'; L.setAttribute('aria-hidden','true'); K.after(L);
+  const G=document.createElement('div'); G.className='ganz'; G.style.cssText='left:'+(225-parseFloat(K.style.left))+'px;top:'+(60-parseFloat(K.style.top))+'px'; L.prepend(G);
+  const MASS=()=>L.offsetHeight*.6;
+  const E=(a,b)=>a+Math.random()*(b-a), ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches||!L.animate;
+  let an=[], lauf=0;
+  const los=f=>{ an.forEach(a=>a.cancel()); const ich=++lauf; L.classList.add('flug'); const W=L.offsetWidth, H=L.offsetHeight;
+    an=[...L.querySelectorAll('.bp')].map(p=>{ const x=p.offsetLeft+p.offsetWidth/2-W/2, y=p.offsetTop+p.offsetHeight/2-H/2, n=Math.hypot(x,y)||1; return f(p,x,y,x/n,y/n); });
+    Promise.all(an.map(a=>a.finished)).then(()=>{ if(ich===lauf){ an.forEach(a=>a.cancel()); an=[]; L.classList.remove('flug'); } }).catch(()=>{}); };
+  /* Flug: groß & schwarz aus der Nähe herein, in Stücken; kurz vor dem Foto-Käfer offen stehen; einrasten, dann weiß auf dem Körper */
+  const flug=()=>{ if(ruhig) return; const T=5000, M=MASS();
+    los((p,x,y,ux,uy)=>{ const S=E(3,4.4), d=E(700,1300), l=E(3500,3850), w=E(.5,1)*M, g=E(.03,.085)*M;
+      const fern=`translate(${x*(S-1)+ux*w}px,${y*(S-1)+uy*w}px) rotate(${E(-50,50)}deg) scale(${S})`, nah=`translate(${ux*g+x*.06}px,${uy*g+y*.06}px) scale(1.06)`;
+      return p.animate([{offset:0,transform:fern,opacity:0},{offset:d/T,transform:fern,opacity:0,easing:'cubic-bezier(.3,.55,.25,1)'},{offset:(d+500)/T,opacity:1},
+        {offset:l/T,transform:nah,opacity:1},{offset:4300/T,transform:nah,opacity:1,easing:'cubic-bezier(.6,0,.4,1.4)'},{offset:4580/T,transform:'none',opacity:1},{offset:1,transform:'none',opacity:1}],{duration:T,fill:'both'}); }); };
+  K.addEventListener('kaefer',flug);
+  if(fr.classList.contains('bugplay')) flug();
 })();
 </script>
 </body>

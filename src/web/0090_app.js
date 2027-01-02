@@ -141,7 +141,7 @@
       let anims=[], run=0, playing=false, hov=[], isOpen=false;
       const play=()=>{
         anims.forEach(a=>a.cancel()); hov.forEach(a=>a.cancel()); hov=[]; isOpen=false; playing=true; const me=++run;
-        fr.classList.add('bugplay');
+        fr.classList.add('bugplay'); bug.dispatchEvent(new CustomEvent('kaefer'));
         anims=ps.map(p=>{
           const ang=R(0,Math.PI*2), dist=R(700,1100), r=R(-160,160), d=R(0,750), fly=R(1500,1850);
           /* resting place before the lock: pushed outwards from the beetle's middle by a different amount each */

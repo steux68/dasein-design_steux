@@ -250,6 +250,16 @@
   "datei": "0380_titel-stups.js"
  },
  {
+  "art": "style",
+  "tag": "<style id=\"kaefer-linien-css\">",
+  "datei": "0390_kaefer-linien.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"kaefer-linien-js\">",
+  "datei": "0390_kaefer-linien.js"
+ },
+ {
   "art": "html",
   "text": "\n</body>\n</html>\n"
  }

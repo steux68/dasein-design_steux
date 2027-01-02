@@ -24,7 +24,7 @@
     const d={ArrowDown:1,PageDown:1,ArrowRight:1,' ':1,ArrowUp:-1,PageUp:-1,ArrowLeft:-1}[e.key]; if(!d) return;
     if(e.target.closest&&e.target.closest('input,textarea,select')) return; e.preventDefault(); const k=pgs.findIndex(p=>p.id===cur)+d; go(pgs[Math.max(0,Math.min(pgs.length-1,k))].id);
   });
-  let S=1, PH=1024, map=null;   /* PH: Höhe des Plakats; hochkant so hoch wie das Fenster (0390_hochkant.css) */
+  let S=1, PH=1024, map=null;   /* PH: Höhe des Plakats; hochkant so hoch wie das Fenster (0400_hochkant.css) */
   function fit(){
     const s=Math.min(innerWidth/1440,innerHeight/1024), hoch=innerHeight>innerWidth; S=s;
     /* beim Drehen bleibt man auf derselben Seite an derselben Stelle (die Startseite ist hochkant höher) */
@@ -145,7 +145,7 @@
       let anims=[], run=0, playing=false, hov=[], isOpen=false;
       const play=()=>{
         anims.forEach(a=>a.cancel()); hov.forEach(a=>a.cancel()); hov=[]; isOpen=false; playing=true; const me=++run;
-        fr.classList.add('bugplay');
+        fr.classList.add('bugplay'); bug.dispatchEvent(new CustomEvent('kaefer'));
         anims=ps.map(p=>{
           const ang=R(0,Math.PI*2), dist=R(700,1100), r=R(-160,160), d=R(0,750), fly=R(1500,1850);
           /* resting place before the lock: pushed outwards from the beetle's middle by a different amount each */

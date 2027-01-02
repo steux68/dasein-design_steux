@@ -451,8 +451,18 @@
  },
  {
   "art": "style",
+  "tag": "<style id=\"kaefer-linien-css\">",
+  "datei": "1070_kaefer-linien.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"kaefer-linien-js\">",
+  "datei": "../kaefer_stoecke.js"
+  },
+  {
+   "art": "style",
   "tag": "<style id=\"niedrig-css\">",
-  "datei": "1070_niedrig.css"
+  "datei": "1080_niedrig.css"
  },
  {
   "art": "html",

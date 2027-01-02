@@ -251,8 +251,18 @@
  },
  {
   "art": "style",
+  "tag": "<style id=\"kaefer-linien-css\">",
+  "datei": "0390_kaefer-linien.css"
+ },
+ {
+  "art": "script",
+  "tag": "<script id=\"kaefer-linien-js\">",
+  "datei": "../kaefer_stoecke.js"
+  },
+  {
+   "art": "style",
   "tag": "<style id=\"hochkant\">",
-  "datei": "0390_hochkant.css"
+  "datei": "0400_hochkant.css"
  },
  {
   "art": "html",

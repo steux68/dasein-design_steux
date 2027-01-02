@@ -174,7 +174,7 @@
   const bug=document.getElementById('beetle'), ps=[...bug.querySelectorAll('.bp')], R=(a,b)=>a+Math.random()*(b-a);
   let anims=[], run=0, flying=false;
   function play(){
-    if(reduce||!bug.animate) return; anims.forEach(a=>a.cancel()); const me=++run; flying=true; bug.classList.add('fly');
+    if(reduce||!bug.animate) return; anims.forEach(a=>a.cancel()); const me=++run; flying=true; bug.classList.add('fly'); bug.dispatchEvent(new CustomEvent('kaefer',{detail:'flug'}));
     const W=bug.offsetWidth, T=3600, LOCK=3150, SNAP=260;
     anims=ps.map(p=>{
       const ang=R(0,Math.PI*2), dist=R(1.6,2.6)*W, r=R(-160,160), d=R(0,750), fly=R(1500,1850);
@@ -193,7 +193,7 @@
   play();
   /* one tap: the beetle opens to the moment before the pieces lock - uneven white gaps - holds, then snaps shut */
   function openUp(){
-    if(flying||!bug.animate) return; anims.forEach(a=>a.cancel()); const me=++run; bug.classList.add('fly'); const W=bug.offsetWidth;
+    if(flying||!bug.animate) return; anims.forEach(a=>a.cancel()); const me=++run; bug.classList.add('fly'); const W=bug.offsetWidth; bug.dispatchEvent(new CustomEvent('kaefer',{detail:'auf'}));
     anims=ps.map(p=>{ const dx=+p.dataset.dx, dy=+p.dataset.dy, n=Math.hypot(dx,dy)||1, g=R(.025,.075)*W, k=Math.max(.55,Math.min(1,n*1.4)), t=`translate(${dx/n*g*k}px,${dy/n*g*k}px)`;
       return p.animate([{transform:'none',offset:0,easing:'cubic-bezier(.2,.7,.3,1)'},{transform:t,offset:.2},{transform:t,offset:.78,easing:'cubic-bezier(.6,0,.4,1.4)'},{transform:'none',offset:1}],{duration:1900,fill:'both'}); });
     Promise.all(anims.map(a=>a.finished)).then(()=>{ if(me===run) bug.classList.remove('fly'); }).catch(()=>{});
